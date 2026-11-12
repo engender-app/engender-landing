@@ -830,7 +830,7 @@
           {
             "heading": "Backups and exports",
             "paragraphs": [
-              "An encrypted backup (.ttbackup) can only be opened with the password you chose for it, and nobody can recover that password. On Android, Scheduled backups writes one to a folder you pick every week or month, and Merge backups from other devices merges in newer ones your other devices saved there.",
+              "An encrypted backup (.ttbackup) can only be opened with the password you chose for it, and nobody can recover that password. On Android, Scheduled backups write one to a folder you pick every week or month, and Merge backups from other devices merges in newer ones your other devices saved there.",
               "Other exports are meant to be read and are not encrypted: CSV and JSON, journal books, clinician summaries, collages and timelapses, PDFs and calendar files. The app asks before it makes one."
             ],
             "images": [
