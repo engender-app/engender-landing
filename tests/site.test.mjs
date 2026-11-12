@@ -1806,7 +1806,7 @@ const TAB_TOUR = {
     stats: [
       "osi czasu", "Dzień po dniu", "Dwie skale naraz", "O czym piszesz",
       "Tagi a zmiany na skali", "Mapa ciała", "Porównanie okresów",
-      "Ile to kosztowało", "Bilans", "Wspomnienia", "Licznik",
+      "Ile to kosztowało", "Wrapped", "Wspomnienia", "Licznik",
     ],
   },
 };
@@ -1878,7 +1878,7 @@ const GROUP_TOUR = {
     health: [
       "Leki", "Kuracja", "Dawki", "Wyniki badań", "pobranie krwi", "Zapas leków",
       "Cykl", "Śledzenia cyklu", "Operacje", "Rozszerzanie", "Wizyty", "Co poruszyć",
-      "Na wizycie", "Za tobą", "Kolejkach", "Do kogo chodzisz", "Podsumowanie dla osoby lekarskiej",
+      "Na wizycie", "Za tobą", "Kolejkach", "Do kogo chodzisz", "Zestawienie dla lekarza",
       "Zdjęcia postępów", "Zauważone zmiany", "skutki uboczne", "Zmiany włosów",
       "Depilacja", "Czas noszenia", "Głos", "Próbka",
     ],
@@ -1944,7 +1944,7 @@ const PRIVACY_CLAIMS = {
     "INTERNET permission",
     "no network connections",
     ".ttbackup",
-    "Auto-export",
+    "Scheduled backups",
     "calendar files",
     "private vulnerability reporting",
   ],
@@ -1955,7 +1955,7 @@ const PRIVACY_CLAIMS = {
     "uprawnienie INTERNET",
     "połączeń sieciowych",
     ".ttbackup",
-    "Eksport automatyczny",
+    "Zaplanowane kopie",
     "pliki kalendarza",
     "prywatny formularz podatności",
   ],
@@ -4150,7 +4150,7 @@ test("the motion system ships no animation runtime at all", async () => {
    its group, and the two corrections the fact check made to the copy. */
 const HOLDS = {
   en: ["Journal", "Look back", "HRT", "Surgeries", "Tryouts", "Eras", "Voice", "Clinician summary"],
-  pl: ["Dziennik", "Statystyki", "HRT", "Operacje", "Próbowanie", "Ery", "Głos", "Podsumowanie do lekarza"],
+  pl: ["Dziennik", "Statystyki", "HRT", "Operacje", "Próbowanie", "Ery", "Głos", "Zestawienie dla lekarza"],
 };
 const PALETTE_LEAD = { en: "Sixteen palettes", pl: "Szesnaście palet" };
 

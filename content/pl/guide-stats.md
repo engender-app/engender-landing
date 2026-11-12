@@ -55,10 +55,10 @@ jest rozdział.
 >
 > **Ile to kosztowało.** Wydatki według obszaru i tego, czy zostały zwrócone, każda waluta osobno.
 
-### Bilans i Wspomnienia
+### Wrapped i Wspomnienia
 
 *Gate: shipped.*
 
-> **Bilans.** Podsumowanie zamkniętego tygodnia, miesiąca albo roku.
+> **Wrapped.** Podsumowanie zamkniętego tygodnia, miesiąca albo roku.
 >
 > **Wspomnienia.** Dobry dzień albo dzień z listem sprzed miesiąca, pół roku, roku lub kilku lat.

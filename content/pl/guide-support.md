@@ -32,7 +32,7 @@ jest rozdział.
 
 *Gate: shipped.*
 
-> Bezpieczna przestrzeń jest na chwile, kiedy dysforii jest za dużo. Jest w niej Co pomaga, czyli twoja lista: do kogo napisać, czego posłuchać. Jest ćwiczenie oddechu pudełkowego, są Dobre chwile, czyli wpisy z dobrym tagiem albo z gwiazdką, i przejście do spisu Wsparcie i kontakty. Otwarcie jej niczego nie zapisuje w dzienniku.
+> Bezpieczna przestrzeń jest na chwile, kiedy dysforii jest za dużo. Jest w niej Co pomaga, czyli twoja lista: do kogo napisać, czego posłuchać. Jest ćwiczenie oddechu pudełkowego, są Dobre chwile, czyli wpisy z dobrym tagiem albo ulubione, i przejście do spisu Wsparcie i kontakty. Otwarcie jej niczego nie zapisuje w dzienniku.
 
 ### Wsparcie i kontakty
 

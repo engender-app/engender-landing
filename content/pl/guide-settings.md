@@ -56,4 +56,4 @@ jest rozdział.
 
 > W Blokadzie i odzyskiwaniu ustawiasz, jak otwiera się dziennik i kiedy się blokuje, i tam jest klucz odzyskiwania. Tu są też Uprawnienia i Kamuflaż aplikacji.
 >
-> W Eksporcie / imporcie robisz lub przywracasz kopię zapasową, importujesz dane z Daylio, a na Androidzie wybierasz folder na kopie. Dziennik do druku obejmuje wybrany okres. Kosz przechowuje usunięte wpisy przez 30 dni. Usuń wszystko kasuje dziennik z tego urządzenia.
+> W Eksporcie i imporcie robisz lub przywracasz kopię zapasową, importujesz dane z Daylio, a na Androidzie wybierasz folder na kopie. Dziennik do druku obejmuje wybrany okres. Kosz przechowuje usunięte wpisy przez 30 dni. Usuń wszystko kasuje dziennik z tego urządzenia.

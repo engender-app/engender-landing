@@ -102,7 +102,7 @@ until then. The Acquisition section below has the earlier reasoning.
 
 > **Wszystko w jednym miejscu.** Dziennik, statystyki, HRT, operacje, próby genderowe
 > (zaimki, imię, prezentacja), ery (np przed coming out, po HRT), ćwiczenia głosu i
-> podsumowanie do lekarza, które można wydrukować. To tylko wierzchołek góry lodowej!
+> zestawienie dla lekarza, które można wydrukować. To tylko wierzchołek góry lodowej!
 
 > **Od osób trans dla osób trans.** Aplikacja jest napisana przez pojedynczą trans
 > programistkę z Warszawy. Nie stoi za nią żadna korporacja.
@@ -241,7 +241,7 @@ address the reader in the past tense, "a day where all you managed was a mood" a
 > wcześniejszymi nagraniami. Wysokość, rezonans i tempo mówienia opisują nagranie, ale
 > nie oceniają głosu.
 
-> **Podsumowanie do lekarza** Dawki, wyniki badań, skutki uboczne i zauważone zmiany na
+> **Zestawienie dla lekarza** Dawki, wyniki badań, skutki uboczne i zauważone zmiany na
 > jednym wydruku na wizytę, za wybrany okres i tylko z wybranymi sekcjami.
 
 ### Also in there
@@ -259,17 +259,16 @@ address the reader in the past tense, "a day where all you managed was a mood" a
 > miejsce na skierowania i postanowienia sądu. Rok zapisków w Daylio da się
 > zaimportować.
 
-### Archiwa i eksport
+### Kopie zapasowe i eksport
 
 *Gate: shipped.*
 
-> **Archiwa.** Eksport pakuje dziennik do jednego pliku i szyfruje go wybranym przez
+> **Kopie zapasowe.** Eksport pakuje dziennik do jednego pliku i szyfruje go wybranym przez
 > ciebie hasłem. Import działa w jednym z dwóch trybów - dopisanie (dopisuje
 > zaimportowane wpisy do istniejącego dziennika) lub nadpisanie
 >
-> **Automatyczne kopie.** Na Androidzie zaszyfrowane archiwum trafia co tydzień albo co
-> miesiąc do wybranego folderu. Aplikacja pokazuje, kiedy ostatnia kopia się udała, a
-> kiedy nie.
+> **Zaplanowane kopie.** Na Androidzie zaszyfrowana kopia trafia co tydzień albo co miesiąc
+> do wybranego folderu. Aplikacja pokazuje, kiedy ostatnia kopia się udała, a kiedy nie.
 >
 > **Przejście z Daylio.** Import z pliku CSV lub kopii zapasowej z Daylio. Zanim
 > cokolwiek zapisze, pokazuje podsumowanie.
@@ -302,17 +301,16 @@ address the reader in the past tense, "a day where all you managed was a mood" a
 
 *Gate: shipped.*
 
-> W sekcji Prywatność i dane wybierasz, jak otwierać dziennik. Może być stale
-> odblokowany, ale może również korzystać z PINu, hasła czy odcisku palca. Możesz
-> również skorzystać z opcji kamuflażu, który zmieni ekran blokady, ikonę oraz nazwę
-> aplikacji w systemie na neutralną.
+> W sekcji Prywatność i dane wybierasz, jak otwierać dziennik. Może być stale odblokowany,
+> ale może również korzystać z PIN-u, hasła czy odcisku palca. Możesz również skorzystać z
+> opcji kamuflażu, który zmieni ekran blokady, ikonę oraz nazwę aplikacji w systemie na
+> neutralną.
 >
 > **Dostęp.** Hasło, PIN lub biometria.
 >
 > **Kamuflaż.** Karta przeglądarki pokazuje „Notatki” zamiast engender. Na Androidzie
-> aplikacja dostaje neutralną nazwę i ikonę, a ekran blokady, widżety i powiadomienia
-> zmieniają nazwy na neutralne. Po odblokowaniu dziennika w środku aplikacja nie zmienia
-> się w ogóle.
+> aplikacja dostaje neutralną nazwę i ikonę. Po odblokowaniu dziennika w środku aplikacja
+> nie zmienia się w ogóle.
 >
 > **Ponowna blokada.** Dziennik może się blokować od razu po wyjściu z aplikacji, po
 > minucie, pięciu minutach albo dopiero po ponownym uruchomieniu.

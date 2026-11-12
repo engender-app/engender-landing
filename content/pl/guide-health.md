@@ -60,7 +60,7 @@ jest rozdział.
 
 > Wizyty zaczynają się od najbliższej wizyty. Co poruszyć to twoja lista spraw, a ekran Na wizycie prowadzi przez nią w gabinecie i ma miejsce na odpowiedzi. Minione wizyty są w sekcji Za tobą. W Kolejkach są skierowania bez terminu i to, jak długo już czekasz. Do kogo chodzisz to twoje notatki o osobach, do których chodzisz.
 >
-> Podsumowanie dla osoby lekarskiej to strona do wydrukowania. Wybierasz okres i sekcje.
+> Zestawienie dla lekarza to strona do wydrukowania. Wybierasz okres i sekcje.
 
 ### Ciało
 

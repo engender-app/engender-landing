@@ -62,6 +62,6 @@ jest rozdział.
 >
 > **Kamuflaż.** Czy na ekranie głównym i ekranie blokady aplikacja ma się nazywać Notatki i mieć inną ikonę. Jest wyłączony, dopóki go nie włączysz.
 >
-> **Gotowe.** „Otwórz Dziś” przenosi cię do dziennika.
+> **Gotowe.** „Przejdź do ekranu Dzień dzisiejszy” przenosi cię do dziennika.
 >
 > Każdy krok oprócz Blokady można pominąć, a „Od razu do aplikacji” kończy konfigurację wcześniej i zachowuje to, co już wybrano. Po przywróceniu kopii zapasowej aplikacja pyta tylko o blokadę, uprawnienia i kamuflaż.

@@ -266,7 +266,7 @@ screenshots still use invented data; the page no longer says so.
 
 **Export**
 
-> Export packs everything into one Archive, encrypted with a password you choose.
+> Export packs everything into one backup, encrypted with a password you choose.
 
 ---
 
@@ -325,25 +325,25 @@ pitch figure may not be presented as a target.
 *Gate: shipped.*
 
 > Also in there: search across your notes and tags, a tally of the times you were
-> misgendered and gendered right, milestones with countdowns ahead and anniversaries
-> behind, letters that open on a date you choose, a roadmap of the legal steps in Poland
-> with room for your own, the offices to update after a name change, binder and tucking
-> wear time, hair removal sessions, waiting lists, notes on the people you see, what
-> each visit or prescription cost, appointment prep, Safe Space with your good days and
-> your own comfort list, a directory of trans organisations and helplines you can read
-> offline, one photo library across all of it, and a place for referrals and court
-> orders. If you already have a diary in Daylio, it imports.
+> misgendered and gendered right, milestones with countdowns ahead and anniversaries behind,
+> letters that open on a date you choose, a roadmap of the legal steps in Poland with room
+> for your own, the offices to update after a name change, binder and tucking wear time,
+> hair removal sessions, waiting lists, notes on the people you see, what each visit or
+> prescription cost, appointment prep, Safe space with your good days and your own comfort
+> list, a directory of trans organisations and helplines you can read offline, one photo
+> library across all of it, and a place for referrals and court orders. If you already have
+> a diary in Daylio, it imports.
 
 ### Keeping it
 
 *Gate: shipped.*
 
-> **Archives.** Export packs your journal into one file, encrypted with a password you
-> choose Import puts it back, either merged into what is here or replacing it.
+> **Backups.** Export packs your journal into one file, encrypted with a password you
+> choose. Import puts it back, either merged into what is here or replacing it.
 >
-> **Automatic backups.** On Android, an encrypted Archive saved weekly or monthly to a
-> folder you pick, on the phone or with a cloud provider. The app shows when the last
-> one worked and when one failed.
+> **Scheduled backups.** On Android, an encrypted backup saved weekly or monthly to a folder
+> you pick, on the phone or with a cloud provider. The app shows when the last one worked
+> and when one failed.
 >
 > **Coming from Daylio.** Import a Daylio CSV or a Daylio backup. It shows you the
 > counts and how the moods will map before it writes anything.
@@ -375,18 +375,15 @@ pitch figure may not be presented as a target.
 
 *Gate: shipped.*
 
-> Choose how to unlock the journal in Privacy and data. The journal can stay fully
-> unlocked, but you can also lock it with PIN, password or a fingerprint. You can also
-> use a disguise function that changes your lock screen, the app icon and it's name in
-> the app drawer to neutral ones.
+> Choose how to unlock the journal in Privacy and data. The journal can stay fully unlocked,
+> but you can also lock it with a PIN, passphrase or fingerprint. You can also use Disguise,
+> which changes the app icon and its name to neutral ones.
 >
 > **Access.** Use a passphrase, a PIN with a device key, supported biometrics or a
 > device-bound key.
 >
-> **Disguise.** The browser tab says Notes instead of engender. On Android, the
-> app takes a neutral name and icon, and the lock screen, widgets and
-> notifications stop naming it. Once the journal is unlocked, nothing inside
-> changes.
+> **Disguise.** The browser tab says Notes instead of engender. On Android, the app takes a
+> neutral name and icon. Once the journal is unlocked, nothing inside changes.
 >
 > **Locking again.** The journal can lock as soon as you switch away, after one or five
 > minutes away, or only when the app restarts.
@@ -483,9 +480,9 @@ the most literal way this page has.*
 
 > **You can read it.** engender is free software under the GPLv3. The source is public.
 >
-> The licence means you can run it, change it and pass it on, and it cannot be taken
-> back. If I stop, someone else is free to pick the code up, and your Archives are a
-> documented format rather than something only this app can open.
+> The licence means you can run it, change it and pass it on, and it cannot be taken back.
+> If I stop, someone else is free to pick the code up, and your backups are a documented
+> format rather than something only this app can open.
 
 No Ko-fi line. Settings has a Ko-fi row, but its link is not live yet, so a
 sentence pointing at it would be false. It can come back once the link works.
