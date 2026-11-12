@@ -37,7 +37,7 @@
     },
     {
       "heading": "Wszystko w jednym miejscu.",
-      "body": "Dziennik, statystyki, HRT, operacje, próby genderowe (zaimki, imię, prezentacja), ery (np przed coming out, po HRT), ćwiczenia głosu i podsumowanie do lekarza, które można wydrukować. To tylko wierzchołek góry lodowej!"
+      "body": "Dziennik, statystyki, HRT, operacje, próby genderowe (zaimki, imię, prezentacja), ery (np przed coming out, po HRT), ćwiczenia głosu i zestawienie dla lekarza, które można wydrukować. To tylko wierzchołek góry lodowej!"
     },
     {
       "heading": "Od osób trans dla osób trans.",
@@ -99,15 +99,15 @@
   "features": [
     {
       "id": "keeping",
-      "group": "Archiwa i eksport",
+      "group": "Kopie zapasowe i eksport",
       "paragraphs": [
         {
-          "lead": "Archiwa.",
+          "lead": "Kopie zapasowe.",
           "rest": " Eksport pakuje dziennik do jednego pliku i szyfruje go wybranym przez ciebie hasłem. Import działa w jednym z dwóch trybów - dopisanie (dopisuje zaimportowane wpisy do istniejącego dziennika) lub nadpisanie"
         },
         {
-          "lead": "Automatyczne kopie.",
-          "rest": " Na Androidzie zaszyfrowane archiwum trafia co tydzień albo co miesiąc do wybranego folderu. Aplikacja pokazuje, kiedy ostatnia kopia się udała, a kiedy nie."
+          "lead": "Zaplanowane kopie.",
+          "rest": " Na Androidzie zaszyfrowana kopia trafia co tydzień albo co miesiąc do wybranego folderu. Aplikacja pokazuje, kiedy ostatnia kopia się udała, a kiedy nie."
         },
         {
           "lead": "Przejście z Daylio.",
@@ -153,14 +153,14 @@
       "id": "careful",
       "group": "Jeśli potrzebujesz prywatności",
       "paragraphs": [
-        "W sekcji Prywatność i dane wybierasz, jak otwierać dziennik. Może być stale odblokowany, ale może również korzystać z PINu, hasła czy odcisku palca. Możesz również skorzystać z opcji kamuflażu, który zmieni ekran blokady, ikonę oraz nazwę aplikacji w systemie na neutralną.",
+        "W sekcji Prywatność i dane wybierasz, jak otwierać dziennik. Może być stale odblokowany, ale może również korzystać z PIN-u, hasła czy odcisku palca. Możesz również skorzystać z opcji kamuflażu, który zmieni ekran blokady, ikonę oraz nazwę aplikacji w systemie na neutralną.",
         {
           "lead": "Dostęp.",
           "rest": " Hasło, PIN lub biometria."
         },
         {
           "lead": "Kamuflaż.",
-          "rest": " Karta przeglądarki pokazuje „Notatki” zamiast engender. Na Androidzie aplikacja dostaje neutralną nazwę i ikonę, a ekran blokady, widżety i powiadomienia zmieniają nazwy na neutralne. Po odblokowaniu dziennika w środku aplikacja nie zmienia się w ogóle."
+          "rest": " Karta przeglądarki pokazuje „Notatki” zamiast engender. Na Androidzie aplikacja dostaje neutralną nazwę i ikonę. Po odblokowaniu dziennika w środku aplikacja nie zmienia się w ogóle."
         },
         {
           "lead": "Ponowna blokada.",
@@ -375,7 +375,7 @@
               },
               {
                 "lead": "Gotowe.",
-                "rest": " „Otwórz Dziś” przenosi cię do dziennika."
+                "rest": " „Przejdź do ekranu Dzień dzisiejszy” przenosi cię do dziennika."
               },
               "Każdy krok oprócz Blokady można pominąć, a „Od razu do aplikacji” kończy konfigurację wcześniej i zachowuje to, co już wybrano. Po przywróceniu kopii zapasowej aplikacja pyta tylko o blokadę, uprawnienia i kamuflaż."
             ],
@@ -490,7 +490,7 @@
       },
       "stats": {
         "title": "Statystyki",
-        "description": "Wybór okresu, odczyty, licznik, Bilans i Wspomnienia.",
+        "description": "Wybór okresu, odczyty, licznik, Wrapped i Wspomnienia.",
         "sections": [
           {
             "heading": "Wybór okresu",
@@ -544,10 +544,10 @@
             ]
           },
           {
-            "heading": "Bilans i Wspomnienia",
+            "heading": "Wrapped i Wspomnienia",
             "paragraphs": [
               {
-                "lead": "Bilans.",
+                "lead": "Wrapped.",
                 "rest": " Podsumowanie zamkniętego tygodnia, miesiąca albo roku."
               },
               {
@@ -612,7 +612,7 @@
             "heading": "Wizyty",
             "paragraphs": [
               "Wizyty zaczynają się od najbliższej wizyty. Co poruszyć to twoja lista spraw, a ekran Na wizycie prowadzi przez nią w gabinecie i ma miejsce na odpowiedzi. Minione wizyty są w sekcji Za tobą. W Kolejkach są skierowania bez terminu i to, jak długo już czekasz. Do kogo chodzisz to twoje notatki o osobach, do których chodzisz.",
-              "Podsumowanie dla osoby lekarskiej to strona do wydrukowania. Wybierasz okres i sekcje."
+              "Zestawienie dla lekarza to strona do wydrukowania. Wybierasz okres i sekcje."
             ]
           },
           {
@@ -694,7 +694,7 @@
           {
             "heading": "Bezpieczna przestrzeń",
             "paragraphs": [
-              "Bezpieczna przestrzeń jest na chwile, kiedy dysforii jest za dużo. Jest w niej Co pomaga, czyli twoja lista: do kogo napisać, czego posłuchać. Jest ćwiczenie oddechu pudełkowego, są Dobre chwile, czyli wpisy z dobrym tagiem albo z gwiazdką, i przejście do spisu Wsparcie i kontakty. Otwarcie jej niczego nie zapisuje w dzienniku."
+              "Bezpieczna przestrzeń jest na chwile, kiedy dysforii jest za dużo. Jest w niej Co pomaga, czyli twoja lista: do kogo napisać, czego posłuchać. Jest ćwiczenie oddechu pudełkowego, są Dobre chwile, czyli wpisy z dobrym tagiem albo ulubione, i przejście do spisu Wsparcie i kontakty. Otwarcie jej niczego nie zapisuje w dzienniku."
             ],
             "images": [
               {
@@ -786,7 +786,7 @@
             "heading": "Prywatność i dane",
             "paragraphs": [
               "W Blokadzie i odzyskiwaniu ustawiasz, jak otwiera się dziennik i kiedy się blokuje, i tam jest klucz odzyskiwania. Tu są też Uprawnienia i Kamuflaż aplikacji.",
-              "W Eksporcie / imporcie robisz lub przywracasz kopię zapasową, importujesz dane z Daylio, a na Androidzie wybierasz folder na kopie. Dziennik do druku obejmuje wybrany okres. Kosz przechowuje usunięte wpisy przez 30 dni. Usuń wszystko kasuje dziennik z tego urządzenia."
+              "W Eksporcie i imporcie robisz lub przywracasz kopię zapasową, importujesz dane z Daylio, a na Androidzie wybierasz folder na kopie. Dziennik do druku obejmuje wybrany okres. Kosz przechowuje usunięte wpisy przez 30 dni. Usuń wszystko kasuje dziennik z tego urządzenia."
             ]
           }
         ]
@@ -812,7 +812,7 @@
           {
             "heading": "Co widzą inni",
             "paragraphs": [
-              "Kamuflaż aplikacji zmienia jej nazwę na Notatki w launcherze, na ekranie blokady, w widżetach, powiadomieniach i na karcie przeglądarki, a na Androidzie blokuje zrzuty ekranu. To nie szyfrowanie, a Android nadal pokazuje prawdziwą nazwę w informacjach o aplikacji. Powiadomienia ukrywają wrażliwe tytuły, dopóki tego nie wyłączysz."
+              "Kamuflaż aplikacji zmienia jej nazwę na Notatki w launcherze, na ekranie blokady i na karcie przeglądarki, a na Androidzie blokuje zrzuty ekranu. To nie szyfrowanie, a Android nadal pokazuje prawdziwą nazwę w informacjach o aplikacji, przy prośbach o uprawnienia, w nagłówkach powiadomień i w wyborze widżetów. Powiadomienia ukrywają wrażliwe tytuły, dopóki tego nie wyłączysz."
             ],
             "images": [
               {
@@ -830,8 +830,8 @@
           {
             "heading": "Kopie zapasowe i eksporty",
             "paragraphs": [
-              "Zaszyfrowaną kopię zapasową (.ttbackup) otwiera tylko hasło, które dla niej ustalasz, i nikt tego hasła nie odzyska. Na Androidzie Eksport automatyczny zapisuje ją w wybranym folderze co tydzień albo co miesiąc, a „Dołączaj kopie z innych urządzeń” dołącza nowsze kopie zapisane tam przez twoje inne urządzenia.",
-              "Pozostałe eksporty służą do czytania i nie są szyfrowane: CSV i JSON, książka dziennika, podsumowanie dla osoby lekarskiej, kolaże i filmy poklatkowe, pliki PDF i pliki kalendarza. Aplikacja pyta, zanim taki plik utworzy."
+              "Zaszyfrowaną kopię zapasową (.ttbackup) otwiera tylko hasło, które dla niej ustalasz, i nikt tego hasła nie odzyska. Na Androidzie Zaplanowane kopie zapisują ją w wybranym folderze co tydzień albo co miesiąc, a „Dołączaj kopie z innych urządzeń” dołącza nowsze kopie zapisane tam przez twoje inne urządzenia.",
+              "Pozostałe eksporty służą do czytania i nie są szyfrowane: CSV i JSON, dziennik do druku, zestawienie dla lekarza, kolaże i filmy poklatkowe, pliki PDF i pliki kalendarza. Aplikacja pyta, zanim taki plik utworzy."
             ],
             "images": [
               {
@@ -921,7 +921,7 @@
       "body": "Ćwicz, nagrywaj za każdym razem ten sam tekst i porównuj go z własnymi wcześniejszymi nagraniami. Wysokość, rezonans i tempo mówienia opisują nagranie, ale nie oceniają głosu."
     },
     {
-      "heading": "Podsumowanie do lekarza",
+      "heading": "Zestawienie dla lekarza",
       "body": "Dawki, wyniki badań, skutki uboczne i zauważone zmiany na jednym wydruku na wizytę, za wybrany okres i tylko z wybranymi sekcjami."
     }
   ],

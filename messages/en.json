@@ -88,7 +88,7 @@
     },
     {
       "screen": "Export",
-      "caption": "Export packs everything into one Archive, encrypted with a password you choose."
+      "caption": "Export packs everything into one backup, encrypted with a password you choose."
     },
     {
       "screen": "Voice",
@@ -102,12 +102,12 @@
       "group": "Keeping it",
       "paragraphs": [
         {
-          "lead": "Archives.",
-          "rest": " Export packs your journal into one file, encrypted with a password you choose Import puts it back, either merged into what is here or replacing it."
+          "lead": "Backups.",
+          "rest": " Export packs your journal into one file, encrypted with a password you choose. Import puts it back, either merged into what is here or replacing it."
         },
         {
-          "lead": "Automatic backups.",
-          "rest": " On Android, an encrypted Archive saved weekly or monthly to a folder you pick, on the phone or with a cloud provider. The app shows when the last one worked and when one failed."
+          "lead": "Scheduled backups.",
+          "rest": " On Android, an encrypted backup saved weekly or monthly to a folder you pick, on the phone or with a cloud provider. The app shows when the last one worked and when one failed."
         },
         {
           "lead": "Coming from Daylio.",
@@ -153,14 +153,14 @@
       "id": "careful",
       "group": "If you need privacy",
       "paragraphs": [
-        "Choose how to unlock the journal in Privacy and data. The journal can stay fully unlocked, but you can also lock it with PIN, password or a fingerprint. You can also use a disguise function that changes your lock screen, the app icon and it's name in the app drawer to neutral ones.",
+        "Choose how to unlock the journal in Privacy and data. The journal can stay fully unlocked, but you can also lock it with a PIN, passphrase or fingerprint. You can also use Disguise, which changes the app icon and its name to neutral ones.",
         {
           "lead": "Access.",
           "rest": " Use a passphrase, a PIN with a device key, supported biometrics or a device-bound key."
         },
         {
           "lead": "Disguise.",
-          "rest": " The browser tab says Notes instead of engender. On Android, the app takes a neutral name and icon, and the lock screen, widgets and notifications stop naming it. Once the journal is unlocked, nothing inside changes."
+          "rest": " The browser tab says Notes instead of engender. On Android, the app takes a neutral name and icon. Once the journal is unlocked, nothing inside changes."
         },
         {
           "lead": "Locking again.",
@@ -213,7 +213,7 @@
       "lead": "You can read it.",
       "rest": " engender is free software under the GPLv3. The source is public."
     },
-    "The licence means you can run it, change it and pass it on, and it cannot be taken back. If I stop, someone else is free to pick the code up, and your Archives are a documented format rather than something only this app can open."
+    "The licence means you can run it, change it and pass it on, and it cannot be taken back. If I stop, someone else is free to pick the code up, and your backups are a documented format rather than something only this app can open."
   ],
   "privacyPage": {
     "title": "Privacy policy",
@@ -786,7 +786,7 @@
             "heading": "Privacy & data",
             "paragraphs": [
               "Lock & recovery sets how your journal opens, when it locks and the recovery key. Permissions and Disguise app are here too.",
-              "Export / import makes or restores a backup, imports from Daylio and, on Android, sets a backup folder. Journal book prints a range. Trash keeps deleted entries for 30 days. Delete everything erases the journal from this device."
+              "Export & import makes or restores a backup, imports from Daylio and, on Android, sets a backup folder. Journal book prints a range. Trash keeps deleted entries for 30 days. Delete everything erases the journal from this device."
             ]
           }
         ]
@@ -812,7 +812,7 @@
           {
             "heading": "What other people can see",
             "paragraphs": [
-              "Disguise app renames the app to Notes on the launcher, lock screen, widgets, notifications and the browser tab, and on Android it blocks screenshots. It is not encryption, and Android still shows the real name in App info. Notifications hide sensitive titles unless you turn that off."
+              "Disguise app renames the app to Notes on the launcher, lock screen and browser tab, and on Android it blocks screenshots. It is not encryption, and Android still shows the real name in App info, permission prompts, notification headers and the widget picker. Notifications hide sensitive titles unless you turn that off."
             ],
             "images": [
               {
@@ -830,7 +830,7 @@
           {
             "heading": "Backups and exports",
             "paragraphs": [
-              "An encrypted backup (.ttbackup) can only be opened with the password you chose for it, and nobody can recover that password. On Android, Auto-export writes one to a folder you pick every week or month, and Merge backups from other devices merges in newer ones your other devices saved there.",
+              "An encrypted backup (.ttbackup) can only be opened with the password you chose for it, and nobody can recover that password. On Android, Scheduled backups writes one to a folder you pick every week or month, and Merge backups from other devices merges in newer ones your other devices saved there.",
               "Other exports are meant to be read and are not encrypted: CSV and JSON, journal books, clinician summaries, collages and timelapses, PDFs and calendar files. The app asks before it makes one."
             ],
             "images": [
@@ -925,5 +925,5 @@
       "body": "Bring your doses, labs, side effects and changes to an appointment as one printed summary, over a range you choose, with only the sections you choose."
     }
   ],
-  "holdsAlso": "Also in there: search across your notes and tags, a tally of the times you were misgendered and gendered right, milestones with countdowns ahead and anniversaries behind, letters that open on a date you choose, a roadmap of the legal steps in Poland with room for your own, the offices to update after a name change, binder and tucking wear time, hair removal sessions, waiting lists, notes on the people you see, what each visit or prescription cost, appointment prep, Safe Space with your good days and your own comfort list, a directory of trans organisations and helplines you can read offline, one photo library across all of it, and a place for referrals and court orders. If you already have a diary in Daylio, it imports."
+  "holdsAlso": "Also in there: search across your notes and tags, a tally of the times you were misgendered and gendered right, milestones with countdowns ahead and anniversaries behind, letters that open on a date you choose, a roadmap of the legal steps in Poland with room for your own, the offices to update after a name change, binder and tucking wear time, hair removal sessions, waiting lists, notes on the people you see, what each visit or prescription cost, appointment prep, Safe space with your good days and your own comfort list, a directory of trans organisations and helplines you can read offline, one photo library across all of it, and a place for referrals and court orders. If you already have a diary in Daylio, it imports."
 }
