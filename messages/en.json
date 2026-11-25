@@ -186,6 +186,7 @@
   "sectionAcquisition": "How to get it",
   "acquisitionIntro": "engender runs in a browser. It opens straight away, with nothing to install and no account to make.",
   "startJournal": "Start today",
+  "installJournal": "Install (PWA)",
   "acquisitionAndroid": "The Android app is the same journal as an app. These are the four places to get it, and each becomes a link as it goes live. Google Play is last for a reason.",
   "channelStatus": "Not available yet.",
   "channels": [

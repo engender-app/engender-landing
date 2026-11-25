@@ -26,6 +26,10 @@ const SITE_ORIGIN = "https://engender.app";
   src/lib/site.ts, and changing it there means changing it here. */
 const JOURNAL_URL = "https://journal.engender.app/";
 
+/* The Journal again, asked to offer to install itself: a browser installs an
+   app only from its own origin, so the install has to happen there. */
+const JOURNAL_INSTALL_URL = `${JOURNAL_URL}?install`;
+
 /* The public source, written out here for the same reason as the Journal above:
    the string is the assertion. It is the only link on the site that goes
    anywhere but this origin and the Journal's. */
@@ -478,7 +482,10 @@ for (const locale of ["en", "pl"]) {
          leaves it: the support section's copy says the source is public and to
          go and look, and it said so without a link, which asked a reader to go
          and find the thing the sentence is about. It is last because the
-         sentence it belongs to is. */
+         sentence it belongs to is.
+
+         The install link (2026-11-25) sits second, after Start journal: the
+         splash's ways of getting the app are one set, the browser first. */
       const links = await page
         .locator("main a")
         .evaluateAll((found) => found.map((a) => a.href));
@@ -486,6 +493,7 @@ for (const locale of ["en", "pl"]) {
         links,
         [
           JOURNAL_URL,
+          JOURNAL_INSTALL_URL,
           ...CHANNELS.map(() => `${base}/${locale}/`),
           SOURCE_URL,
           `${base}/${locale}/privacy/`,
@@ -661,13 +669,15 @@ test("the site keeps to its own origin and its own storage", async () => {
        it carries rel="noopener" and no referrer - the document-wide referrer
        policy in app.html is what makes that true of every link here, so
        following it tells GitHub nothing about which page it came from. */
-    /* Four, and every one deliberate: Start journal twice, and the source
-       beside the channels and again in the footer. Both destinations carry
+    /* Five, and every one deliberate: Start journal twice, the install link
+       beside the first, and the source beside the channels and again in the
+       footer. Both destinations carry
        rel="noopener", and the document-wide referrer policy in app.html means
        following either tells the far end nothing about which page it came
        from. */
     assert.deepEqual(outbound, [
       JOURNAL_URL,
+      JOURNAL_INSTALL_URL,
       SOURCE_URL,
       JOURNAL_URL,
       SOURCE_URL,

@@ -6,7 +6,7 @@
   import Mark from '$lib/Mark.svelte';
   import { FLAGS } from '$lib/flags';
   import { flagCycle } from '$lib/flagCycle.svelte';
-  import { JOURNAL_URL, SOURCE_URL, messages, pathFor, type Locale } from '$lib/site';
+  import { JOURNAL_INSTALL_URL, JOURNAL_URL, SOURCE_URL, messages, pathFor, type Locale } from '$lib/site';
 
   let { locale }: { locale: Locale } = $props();
 
@@ -150,11 +150,27 @@
   <div class="after-field">
     <div class="sheet">
       <div class="actions enter" style:--enter={4}>
-        <a class="cta" href={JOURNAL_URL}>{m.startJournal}</a>
-        <ul class="badges">
+        <!-- Every way of getting the app, as one set: the same shape, size and
+             weight, so none reads as an afterthought (Alicja, 2026-11-25). The
+             Journal in a browser leads and is the one in the live flag's
+             accent; installing it as a web app comes next, then the Android
+             channels, then the source. -->
+        <ul class="ways">
+          <li>
+            <a class="way primary" href={JOURNAL_URL}>
+              <Mark name="web" size="1.6em" />
+              {m.startJournal}
+            </a>
+          </li>
+          <li>
+            <a class="way" href={JOURNAL_INSTALL_URL}>
+              <Mark name="install" size="1.6em" />
+              {m.installJournal}
+            </a>
+          </li>
           {#each m.channels as channel (channel.name)}
             <li>
-              <a class="badge" href={pathFor(locale)}>
+              <a class="way" href={pathFor(locale)}>
                 {#if CHANNEL_MARKS[channel.name]}
                   <Mark name={CHANNEL_MARKS[channel.name]} size="1.6em" />
                 {/if}
@@ -162,15 +178,8 @@
               </a>
             </li>
           {/each}
-            <!-- The source, beside the channels rather than at the foot of the
-                 page: it is one of the places a reader can go from here, and
-                 the support copy's "go and look" is easier to act on when the
-                 way to look is where the other destinations are (Alicja's
-                 note, 2026-08-28). Labelled with the host's name rather than
-                 the URL, which is a brand name and identical in both
-                 languages. -->
           <li>
-            <a class="badge" href={SOURCE_URL} rel="noopener">
+            <a class="way" href={SOURCE_URL} rel="noopener">
               <Mark name="github" size="1.6em" />
               github
             </a>
@@ -724,7 +733,7 @@
     gap: 1.25rem 2rem;
   }
 
-  .badges {
+  .ways {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
@@ -733,19 +742,18 @@
     padding: 0;
   }
 
-  .badge {
+  .way {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    /* Bigger than the target floor. These are the page's secondary
-       destinations and they carry a mark, which at badge scale was almost
-       invisible (Alicja's note, 2026-08-28); the mark grew and the pill had to
-       grow with it or the label would have been squeezed against it. */
+    /* Bigger than the target floor. Each carries a mark, which at the old
+       badge scale was almost invisible (Alicja's note, 2026-08-28); the mark
+       grew and the pill had to grow with it or the label would have been
+       squeezed against it. */
     min-height: 3.25rem;
     padding: 0.7rem 1.25rem;
-    /* The pill survives here and in one other place, for the app's own
-       reason: a badge is a capsule, one word and a mark, which is the shape
-       its --radius-pill is reserved for. */
+    /* A capsule, one or two words and a mark, which is the shape the app's
+       --radius-pill is reserved for. */
     border-radius: var(--radius-pill);
     border: 1px solid var(--outline);
     background: var(--surface);
@@ -757,24 +765,33 @@
       background-color var(--dur-fast);
   }
 
-  .badge:hover {
+  .way:hover {
     border-color: var(--accent-2);
     background: var(--surface-2);
   }
 
+  /* The one in colour: the live flag's accent, as the action was. */
+  .way.primary,
+  .way.primary:hover {
+    background: var(--flag-accent);
+    border-color: transparent;
+    color: var(--on-accent);
+    font-weight: var(--weight-bold);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    .badge {
+    .way {
       transition:
         border-color var(--dur-fast),
         background-color var(--dur-fast),
         transform var(--dur-fast) var(--ease-out);
     }
 
-    .badge:hover {
+    .way:hover {
       transform: translateY(-2px);
     }
 
-    .badge:active {
+    .way:active {
       transform: scale(0.97);
     }
   }
