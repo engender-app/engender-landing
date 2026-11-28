@@ -1378,7 +1378,7 @@ for (const locale of ["en", "pl"]) {
     }
   });
 
-  test(`${locale}: the tour is nine captions and no picture`, async () => {
+  test(`${locale}: the tour pairs nine captions with local screenshots`, async () => {
     const { context, page } = await visitor({});
     try {
       await page.goto(`${base}/${locale}/`);
@@ -1392,16 +1392,21 @@ for (const locale of ["en", "pl"]) {
         .evaluateAll((found) => found.map((h) => h.textContent.trim()));
       assert.deepEqual([...screens].sort(), [...TOUR[locale]].sort());
 
-      /* The screenshots do not exist yet: each card reserves the frame its
-         screenshot will occupy, and ticket 06 captures them from invented
-         data. Until it does, no card shows a picture or an alt text claiming
-         one - the frame is inked in its own flag instead, which is decoration
-         and carries no alt text to mistake for a caption. */
-      assert.equal(
-        await page.locator(".frames img").count(),
-        0,
-        "a frame claimed a picture",
-      );
+      const images = page.locator(".frames img");
+      const imageOrder = ["home", "entry", "month", "day", "search", "scale", "voice", "milestones", "export"];
+      assert.equal(await images.count(), imageOrder.length);
+      for (const [index, image] of (await images.all()).entries()) {
+        const src = `/screens/${locale}-${imageOrder[index]}.webp`;
+        assert.equal(await image.getAttribute("src"), src);
+        assert.ok((await image.getAttribute("alt"))?.length >= 30, `${src} has no descriptive alt text`);
+        assert.equal(await image.getAttribute("loading"), "lazy");
+        assert.equal(await image.getAttribute("width"), "864");
+        assert.equal(await image.getAttribute("height"), "1536");
+        const response = await page.request.get(`${base}${src}`);
+        assert.equal(response.status(), 200, `${src} is missing`);
+        assert.match(response.headers()["content-type"], /image\/webp/);
+        assert.ok((await response.body()).length < 100_000, `${src} exceeds 100 KB`);
+      }
     } finally {
       await context.close();
     }

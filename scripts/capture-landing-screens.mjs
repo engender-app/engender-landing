@@ -1,0 +1,168 @@
+/* Capture only the app's synthetic fixture in fresh browser contexts.
+   See docs/landing-screenshots.md for the build and serving commands. */
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { mkdir, writeFile, unlink } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { chromium } from 'playwright-core';
+
+const run = promisify(execFile);
+const origin = process.argv[2] ?? 'http://localhost:5199';
+const out = fileURLToPath(new URL('../static/screens/', import.meta.url));
+const fixedTime = new Date('2026-10-09T10:00:00Z');
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const screens = [
+  ['home', '/', '[data-home-hello]'],
+  ['entry', '/entry/new/today?seedMood=4', '[data-entry-step="today"]'],
+  ['month', '/calendar', '[data-cal-cell]'],
+  ['day', '/day/today', '[data-entry-card]'],
+  ['search', '/search', '.search-input'],
+  ['scale', '/stats/day-by-day?from=2026-04-09&to=2026-10-09', '[data-values-list]'],
+  ['milestones', '/transition/milestones', '.screen'],
+  ['export', '/settings/export', '[data-export]'],
+  ['voice', '/voice?tab=compare', '[data-voice-cell]'],
+];
+
+async function open(page, route, locale) {
+  const response = await page.goto(`${origin}${route}`, { waitUntil: 'networkidle' });
+  assert.equal(response.status(), 200);
+  await page.locator('[data-app-root][data-boot="ready"]').waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'), locale);
+  await page.locator('[data-hide-demo-bar]').click();
+}
+
+async function capture(page, path) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((image) => image.decode()));
+    document.activeElement?.blur();
+  });
+  const deadline = Date.now() + 30000;
+  let previous = '';
+  let stillSince = Date.now();
+  while (Date.now() < deadline) {
+    const state = await page.evaluate(() => {
+      const visible = (node) => {
+        const r = node.getBoundingClientRect();
+        return node.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+      };
+      const warnings = [...document.querySelectorAll('[role="alert"], .notice-warn, .notice-danger, [data-storage-notice], [data-backup-notice], [data-stock-notice], [data-wear-running-tile], [data-toast], .demo-bar')].filter(visible).map((node) => node.textContent.trim());
+      // Decorative breathing and blinking loop forever. Hold their neutral
+      // frame; let finite entrances and chart animations finish naturally.
+      for (const animation of document.getAnimations()) {
+        if (animation.effect?.getTiming().iterations === Infinity) {
+          animation.pause();
+          animation.currentTime = 0;
+        }
+      }
+      const moving = document.getAnimations().some((animation) => animation.effect?.getTiming().iterations !== Infinity && (animation.pending || animation.playState === 'running'));
+      const loading = [...document.querySelectorAll('.skeleton-stack, .skeleton-block, [aria-busy="true"]')].some(visible);
+      const boxes = [...document.querySelectorAll('body *')].filter(visible).map((node) => {
+        const r = node.getBoundingClientRect();
+        return [r.x, r.y, r.width, r.height].join(',');
+      }).join('|');
+      return { warnings, moving, loading, boxes };
+    });
+    if (state.moving || state.loading || state.boxes !== previous) stillSince = Date.now();
+    previous = state.boxes;
+    if (!state.moving && !state.loading && Date.now() - stillSince >= 700) {
+      assert.deepEqual(state.warnings, [], `${path}: visible warnings`);
+      const first = await page.screenshot({ caret: 'hide' });
+      await pause(500);
+      const second = await page.screenshot({ caret: 'hide' });
+      if (first.equals(second)) {
+        await writeFile(path, second);
+        return;
+      }
+      stillSince = Date.now();
+    }
+    await pause(100);
+  }
+  throw new Error(`${path}: screen did not reach a stable final frame`);
+}
+
+await mkdir(out, { recursive: true });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium-browser', headless: true, args: ['--disable-crash-reporter', '--disable-breakpad'] });
+try {
+  for (const locale of ['en', 'pl']) {
+    const context = await browser.newContext({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 2, locale, timezoneId: 'Europe/Warsaw', colorScheme: 'light', reducedMotion: 'no-preference' });
+    await context.addInitScript((language) => {
+      localStorage.setItem('PARAGLIDE_LOCALE', language);
+      // The capture profile represents a browser that granted persistence.
+      navigator.storage.persist = async () => true;
+      navigator.storage.persisted = async () => true;
+    }, locale);
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.clock.setFixedTime(fixedTime);
+    await page.goto(origin, { waitUntil: 'networkidle' });
+    await page.locator('[data-fill-every-feature]').click();
+    await page.locator('.demo-bar[data-demo-busy]').waitFor({ state: 'attached' });
+    await page.locator('.demo-bar[data-demo-busy]').waitFor({ state: 'detached', timeout: 180000 });
+    // Resolve the fixture's overdue backup and running binder session through the app.
+    await open(page, '/settings/export', locale);
+    await page.locator('#exp-pass').fill('synthetic-screenshot-archive');
+    await page.locator('[data-export]').click();
+    const download = page.waitForEvent('download', { timeout: 120000 });
+    await page.locator('[data-confirm-export]').click();
+    await (await download).delete();
+    await open(page, '/body/wear', locale);
+    await page.locator('[data-wear-stop]').click();
+    await page.locator('[data-wear-running]').waitFor({ state: 'detached' });
+    await open(page, '/day/today', locale);
+    await page.locator('a[data-entry-card]').first().click();
+    await page.locator('#ed-note').fill(locale === 'en' ? 'Practised saying my name before leaving home. A quiet start.' : 'Rano trochę ćwiczeń z nowym imieniem, jeszcze przed wyjściem z domu.');
+    await page.locator('[data-save]').click();
+    await page.waitForURL((url) => !url.pathname.startsWith('/entry/'));
+    for (const [name, route, ready] of screens) {
+      await open(page, route, locale);
+      await page.locator(ready).first().waitFor();
+      if (name === 'entry') {
+        for (const slider of await page.locator('.dim-slider [role="slider"]').all()) await slider.press('ArrowRight');
+      }
+      if (name === 'search') {
+        await page.locator('.search-input').fill(locale === 'en' ? 'name' : 'imię');
+        await page.locator('[data-search-count]').waitFor();
+      }
+      if (name === 'month') {
+        await page.locator('[data-cal-open]').click();
+        await page.locator('[data-cal-step="prev"]').click();
+      }
+      if (name === 'day') assert.equal(await page.locator('[data-entry-card]').count(), 2);
+      if (name === 'scale') await page.locator('[data-chart-picker="stats-metric"]').selectOption('euphoria_dysphoria');
+      if (name === 'voice') {
+        const takes = page.locator('[data-voice-cell] .kit-row-main');
+        await takes.nth((await takes.count()) - 2).click();
+        await takes.last().click();
+        await page.locator('[data-compare]').click();
+        await page.locator('[data-vc-pair]').waitFor();
+        await page.locator('.screen').evaluate((node) => node.scrollIntoView({ block: 'start' }));
+      }
+      await page.locator('[data-toast]').waitFor({ state: 'detached', timeout: 15000 });
+      const png = `${out}${locale}-${name}.png`;
+      await capture(page, png);
+      assert.deepEqual(errors, [], `${locale}/${name}: page errors`);
+      await run('cwebp', ['-quiet', '-q', '88', '-m', '6', png, '-o', `${out}${locale}-${name}.webp`]);
+      await unlink(png);
+      console.log(`${locale}/${name}`);
+      if (name === 'entry') {
+        const activeStep = page.locator('[data-entry-step]');
+        for (let index = 0; index < 3 && !await page.locator('#ed-note').isVisible(); index++) {
+          const step = await activeStep.getAttribute('data-entry-step');
+          await page.locator('[data-entry-continue]').click();
+          await page.locator(`[data-entry-step="${step}"]`).waitFor({ state: 'detached' });
+        }
+        await page.locator('#ed-note').fill(locale === 'en'
+          ? 'The barista called out my new name today and it sounded right.'
+          : 'W kawiarni zawołali mnie nowym imieniem. Dobrze to brzmiało.');
+        await page.locator('[data-save]').click();
+        await page.waitForURL((url) => !url.pathname.startsWith('/entry/'));
+      }
+    }
+    await context.close();
+  }
+} finally {
+  await browser.close();
+}

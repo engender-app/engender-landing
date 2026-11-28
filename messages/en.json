@@ -60,38 +60,47 @@
   "tour": [
     {
       "screen": "Home",
+      "alt": "Today view with mood buttons below the greeting and upcoming reminders.",
       "caption": "The greeting, what is coming up, and the parts of the app you pinned there. The mood faces log an entry for right now in one action, so on a day when you cannot face writing, you can still log something."
     },
     {
       "screen": "An entry",
+      "alt": "The first step of a new entry, with mood buttons and sliders for gender scales.",
       "caption": "Mood, your scales, tags, a note, photos. Only the mood is required, so a day where all you managed was a mood is still a day you logged."
     },
     {
       "screen": "The month",
+      "alt": "A month of journal entries, with each day coloured by mood.",
       "caption": "Coloured by mood, or by any scale you choose."
     },
     {
       "screen": "One day, twice",
+      "alt": "Two entries on the same day, each with its own time and mood.",
       "caption": "Gender can shift through a day, so a day holds as many entries as it needs and stamps each one with its time. The day's own colour is their average."
     },
     {
       "screen": "Search",
+      "alt": "Search results for notes that mention a name.",
       "caption": "Search your notes and your tags as you type."
     },
     {
       "screen": "Six months of one scale",
+      "alt": "A chart of daily ratings on the dysphoria-to-euphoria scale over six months.",
       "caption": "Every scale gets its own chart and its own average over however many days you pick."
     },
     {
       "screen": "Milestones",
+      "alt": "Past milestones on a timeline with coloured bands for eras.",
       "caption": "Dated days that matter, in order. The ones ahead count down. The ones behind come back each year as a reminder of good times."
     },
     {
       "screen": "Export",
+      "alt": "The Archive export screen with a field for the backup password.",
       "caption": "Export packs everything into one Archive, encrypted with a password you choose."
     },
     {
       "screen": "Voice",
+      "alt": "A pitch chart compares two voice recordings, with a waveform for each take.",
       "caption": "The same passage recorded today and a month ago, side by side. Pitch, resonance and speaking rate describe each take."
     }
   ],
@@ -495,7 +504,7 @@
             "images": [
               {
                 "src": "/guide/en-calendar-month.webp",
-                "alt": "Journal month view shows a mood heat map above recent entries."
+                "alt": "A strip of mood colours for October sits above recent journal entries."
               }
             ]
           },
@@ -697,7 +706,7 @@
             "images": [
               {
                 "src": "/guide/en-steps.webp",
-                "alt": "Transition roadmap shows the Polish legal steps switch and a Coming out list with one step ticked."
+                "alt": "The transition roadmap shows the Polish legal steps switch and completed coming-out steps."
               }
             ]
           },

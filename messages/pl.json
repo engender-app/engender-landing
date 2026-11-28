@@ -60,38 +60,47 @@
   "tour": [
     {
       "screen": "Ekran główny",
+      "alt": "Pod powitaniem widać przyciski nastroju i nadchodzące przypomnienia.",
       "caption": "Powitanie, co przed tobą (dawki leków, wizyty, kamienie milowe), szybkie dodanie nastroju oraz przypięte moduły aplikacji."
     },
     {
       "screen": "Wpis",
+      "alt": "Pierwszy krok nowego wpisu pokazuje przyciski nastroju i suwaki skal płci.",
       "caption": "Nastrój, twoje skale, tagi, notatka, zdjęcia. Nastrój jest obowiązkowy, reszta nie, więc dzień, w którym energii starczyło tylko na nastrój, i tak się liczy."
     },
     {
       "screen": "Miesiąc",
+      "alt": "W kalendarzu kolor każdego dnia zależy od zapisanego nastroju.",
       "caption": "Dni pokolorowane według nastroju lub innej skali, którą wybierzesz."
     },
     {
       "screen": "Jeden dzień, dwa wpisy",
+      "alt": "Dwa wpisy z tego samego dnia, każdy z własną godziną i nastrojem.",
       "caption": "Gender jest zmienny w czasie, czasem mniej lub bardziej dynamicznie, więc możesz dodać tyle wpisów w ciągu dnia, ile potrzebujesz. Przy wyświetlaniu dnia aplikacja uśrednia do jednej wartości."
     },
     {
       "screen": "Wyszukiwanie",
+      "alt": "Wyniki wyszukiwania notatek ze słowem „imię”.",
       "caption": "Szukaj w notatkach i tagach w trakcie pisania."
     },
     {
       "screen": "Pół roku jednej skali",
+      "alt": "Wykres pokazuje pół roku dziennych ocen na skali od dysforii do euforii.",
       "caption": "Każda skala ma swój wykres i swoją średnią z okresu, który wybierzesz."
     },
     {
       "screen": "Kamienie milowe",
+      "alt": "Minione kamienie milowe na osi czasu z kolorowymi pasami epok.",
       "caption": "Twoje ważne dni. Te przed tobą odliczają czas. Te za tobą wracają co roku jako przypomnienia dobrych chwil."
     },
     {
       "screen": "Eksport",
+      "alt": "Ekran eksportu archiwum z miejscem na hasło kopii zapasowej.",
       "caption": "Eksport pakuje dziennik do jednego pliku i szyfruje go wybranym hasłem."
     },
     {
       "screen": "Głos",
+      "alt": "Wykres porównuje wysokość głosu w dwóch nagraniach. Poniżej widać przebieg obu nagrań.",
       "caption": "Ten sam tekst przeczytany dziś i miesiąc temu, obok siebie. Wysokość, rezonans i tempo mówienia opisują każde nagranie."
     }
   ],
@@ -495,7 +504,7 @@
             "images": [
               {
                 "src": "/guide/pl-calendar-month.webp",
-                "alt": "Widok miesiąca w Dzienniku pokazuje mapę nastrojów nad ostatnimi wpisami."
+                "alt": "Nad ostatnimi wpisami widać pasek z kolorami nastrojów z października."
               }
             ]
           },
@@ -697,7 +706,7 @@
             "images": [
               {
                 "src": "/guide/pl-steps.webp",
-                "alt": "Mapa tranzycji pokazuje przełącznik kroków prawnych w Polsce i odhaczone kroki sądowej zmiany oznaczenia płci."
+                "alt": "Mapa tranzycji pokazuje przełącznik Kroków prawnych w Polsce i odhaczone kroki coming outu."
               }
             ]
           },

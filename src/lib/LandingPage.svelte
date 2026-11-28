@@ -46,6 +46,7 @@
      together after it (ticket 10); Export stays in the group whose sentences
      it proves. */
   const TOUR_FRAMES = [0, 1, 2, 3, 4, 5, 8, 6];
+  const TOUR_SCREENS = ['home', 'entry', 'month', 'day', 'search', 'scale', 'milestones', 'export', 'voice'];
   const GROUP_FRAMES: Record<string, number[]> = {
     keeping: [7],
   };
@@ -357,10 +358,6 @@
 </PageShell>
 
 {#snippet frames(screens: number[], across: number)}
-  <!-- The frames a run of sentences is about. Each declares the aspect ratio
-       its screenshot will have, so ticket 06 drops the pictures in and moves
-       no layout. Until then the frame is not empty and not a grey
-       placeholder: it is inked in its own flag. -->
   <ol class="frames" style:--across={across}>
     {#each screens as screen, at (screen)}
       <li class="wipe" style:--reveal-index={screen}>
@@ -379,10 +376,17 @@
              repeats rather than leaving a frame with no colour. -->
         <div
           class="frame"
-          aria-hidden="true"
           style:--frame-ink={flagCycle.flag.stripes[at % flagCycle.flag.stripes.length]}
           style:--frame-delay="{at * 130}ms"
-        ></div>
+        >
+          <img
+            src="/screens/{locale}-{TOUR_SCREENS[screen]}.webp"
+            alt={m.tour[screen].alt}
+            width="864"
+            height="1536"
+            loading="lazy"
+          />
+        </div>
         <h4>{m.tour[screen].screen}</h4>
         <p>{m.tour[screen].caption}</p>
       </li>
@@ -982,10 +986,6 @@
     max-width: calc(var(--across) * 15rem + (var(--across) - 1) * 2rem);
   }
 
-  /* A phone, waiting for its screenshot: a thick bezel in this frame's own
-     flag colour and a screen-shaped surface inside it. The radius is a device's
-     rather than a card's, which is the whole of what makes it read as a phone
-     and not as an empty box. */
   .frame {
     position: relative;
     aspect-ratio: 9 / 16;
@@ -998,6 +998,13 @@
     background: var(--surface-2);
     overflow: clip;
     margin-bottom: 1rem;
+  }
+
+  .frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   /* A content title, so the body face at 750 - the app's rule 2 again, and

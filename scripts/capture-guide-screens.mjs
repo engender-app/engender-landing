@@ -1,18 +1,14 @@
-/* Capture the Journal's built-in synthetic fixture for the Guide.
-   Build ../gender-diary with VITE_DEMO=1, serve it locally, then run:
-   node scripts/capture-guide-screens.mjs http://127.0.0.1:5199
-
-   Each new browser context starts empty. "Fill every feature" writes only
-   the Journal's demo fixture. The demo's Phone control supplies a 390x844
-   frame; no visitor data or screenshot from a personal profile is read. */
+/* Capture the Journal's synthetic fixture in its 390×844 phone frame.
+   See docs/landing-screenshots.md for the demo build and serving commands. */
 import { execFile } from 'node:child_process';
 import { mkdir, unlink } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import { chromium } from 'playwright-core';
 
 const run = promisify(execFile);
-const origin = process.argv[2] ?? 'http://127.0.0.1:5199';
+const origin = process.argv[2] ?? 'http://localhost:5199';
 const out = new URL('../static/guide/', import.meta.url).pathname;
+const splash = new URL('../static/splash/', import.meta.url).pathname;
 
 const screens = [
   ['home', '/'],
@@ -31,10 +27,11 @@ const screens = [
 ];
 
 await mkdir(out, { recursive: true });
+await mkdir(splash, { recursive: true });
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium-browser',
   headless: true,
-  args: ['--disable-crash-reporter']
+  args: ['--disable-crash-reporter', '--hide-scrollbars']
 });
 
 // Settles by condition, as the app's store capture does: finite animations
@@ -71,6 +68,16 @@ async function save(page, locale, name) {
     if (first.equals(second)) break;
   }
   await run('cwebp', ['-quiet', '-q', '82', '-m', '6', png, '-o', webp]);
+  if (name === 'home') {
+    const masked = `${splash}${locale}-home.png`;
+    await run('magick', [
+      png, '(', '+clone', '-alpha', 'extract', '-fill', 'black', '-colorize', '100%',
+      '-fill', 'white', '-draw', 'roundrectangle 0,0 389,843 44,44', ')',
+      '-alpha', 'off', '-compose', 'CopyOpacity', '-composite', masked
+    ]);
+    await run('cwebp', ['-quiet', '-q', '88', '-m', '6', masked, '-o', `${splash}${locale}-home.webp`]);
+    await unlink(masked);
+  }
   await unlink(png);
   console.log(webp);
 }
@@ -108,7 +115,12 @@ try {
     const page = await context.newPage();
     page.on('pageerror', (error) => console.error(`${locale}: ${error.message}`));
 
-    await open(page, '/onboarding', locale);
+    await page.clock.setFixedTime(new Date('2026-10-09T10:00:00Z'));
+    await open(page, '/', locale);
+    await page.locator('#demo-jump').selectOption('first-run');
+    await page.waitForURL('**/onboarding');
+    await page.locator('[data-next]').waitFor();
+    await page.locator('.demo-bar[data-demo-busy]').waitFor({ state: 'detached' });
     await save(page, locale, 'getting-started-welcome');
     await page.locator('[data-next]').click();
     await save(page, locale, 'getting-started-name');
@@ -118,6 +130,16 @@ try {
     await page.waitForSelector('.demo-bar[data-demo-busy]', { timeout: 30_000 });
     await page.waitForSelector('.demo-bar:not([data-demo-busy])', { timeout: 180_000 });
     await page.waitForURL('**/more', { timeout: 30_000 });
+    await open(page, '/settings/export', locale);
+    await page.locator('#exp-pass').fill('synthetic-screenshot-archive');
+    await page.locator('[data-export]').click();
+    const download = page.waitForEvent('download', { timeout: 120_000 });
+    await page.locator('[data-confirm-export]').click();
+    await (await download).delete();
+
+    await open(page, '/body/wear', locale);
+    await page.locator('[data-wear-stop]').click();
+    await page.locator('[data-wear-running]').waitFor({ state: 'detached' });
     console.log(`${locale}: synthetic fixture ready`);
 
     for (const [name, route] of screens) {
