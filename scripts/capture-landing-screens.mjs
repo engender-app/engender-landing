@@ -6,11 +6,11 @@ import { mkdir, writeFile, unlink } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { chromium } from 'playwright-core';
+import { demoTime, startDemoTimer, waitForDemoPanels } from './demo-live-panels.mjs';
 
 const run = promisify(execFile);
 const origin = process.argv[2] ?? 'http://localhost:5199';
 const out = fileURLToPath(new URL('../static/screens/', import.meta.url));
-const fixedTime = new Date('2026-10-09T10:00:00Z');
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const screens = [
   ['home', '/', '[data-home-hello]'],
@@ -47,7 +47,7 @@ async function capture(page, path) {
         const r = node.getBoundingClientRect();
         return node.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
       };
-      const warnings = [...document.querySelectorAll('[role="alert"], .notice-warn, .notice-danger, [data-storage-notice], [data-backup-notice], [data-stock-notice], [data-wear-running-tile], [data-toast], .demo-bar')].filter(visible).map((node) => node.textContent.trim());
+      const warnings = [...document.querySelectorAll('[role="alert"], .notice-warn, .notice-danger, [data-storage-notice], [data-backup-notice], [data-stock-notice], [data-wear-duration-cue], [data-toast], .demo-bar')].filter(visible).map((node) => node.textContent.trim());
       // Decorative breathing and blinking loop forever. Hold their neutral
       // frame; let finite entrances and chart animations finish naturally.
       for (const animation of document.getAnimations()) {
@@ -96,21 +96,18 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    await page.clock.setFixedTime(fixedTime);
+    await page.clock.setFixedTime(demoTime);
     await page.goto(origin, { waitUntil: 'networkidle' });
     await page.locator('[data-fill-every-feature]').click();
     await page.locator('.demo-bar[data-demo-busy]').waitFor({ state: 'attached' });
     await page.locator('.demo-bar[data-demo-busy]').waitFor({ state: 'detached', timeout: 180000 });
-    // Resolve the fixture's overdue backup and running binder session through the app.
+    // Resolve the fixture's overdue backup through the app.
     await open(page, '/settings/export', locale);
     await page.locator('#exp-pass').fill('synthetic-screenshot-archive');
     await page.locator('[data-export]').click();
     const download = page.waitForEvent('download', { timeout: 120000 });
     await page.locator('[data-confirm-export]').click();
     await (await download).delete();
-    await open(page, '/body/wear', locale);
-    await page.locator('[data-wear-stop]').click();
-    await page.locator('[data-wear-running]').waitFor({ state: 'detached' });
     await open(page, '/day/today', locale);
     await page.locator('a[data-entry-card]').first().click();
     await page.locator('#ed-note').fill(locale === 'en' ? 'Practised saying my name before leaving home. A quiet start.' : 'Rano trochę ćwiczeń z nowym imieniem, jeszcze przed wyjściem z domu.');
@@ -119,6 +116,11 @@ try {
     for (const [name, route, ready] of screens) {
       await open(page, route, locale);
       await page.locator(ready).first().waitFor();
+      if (name === 'home') {
+        await startDemoTimer(page);
+        await open(page, route, locale);
+        await waitForDemoPanels(page);
+      }
       if (name === 'entry') {
         for (const slider of await page.locator('.dim-slider [role="slider"]').all()) await slider.press('ArrowRight');
       }
@@ -147,6 +149,10 @@ try {
       await run('cwebp', ['-quiet', '-q', '88', '-m', '6', png, '-o', `${out}${locale}-${name}.webp`]);
       await unlink(png);
       console.log(`${locale}/${name}`);
+      if (name === 'home') {
+        await page.locator('[data-wear-stop]').click();
+        await page.locator('[data-wear-running-tile]').waitFor({ state: 'detached' });
+      }
       if (name === 'entry') {
         const activeStep = page.locator('[data-entry-step]');
         for (let index = 0; index < 3 && !await page.locator('#ed-note').isVisible(); index++) {

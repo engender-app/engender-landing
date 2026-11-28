@@ -1,9 +1,10 @@
 # Journal screenshots
 
-The landing tour, hero and guide were captured from Journal commit
-`707dd682be4de236e6b1cb77b17b5a073aabb4e1`. Both languages use the built-in
-demo journal with its clock set to 9 October 2026. Each capture starts in a
-fresh Chromium profile.
+The Today screenshots in the tour, hero and guide come from Journal commit
+`d52f37acc2786ed73248cf17b83f2a514cd56ef1`. They show the built-in demo on
+12 October 2026, with a 42-minute binder timer and a dose logged that evening.
+The other screenshots come from `707dd682be4de236e6b1cb77b17b5a073aabb4e1`,
+using 9 October 2026. Both languages use fresh Chromium profiles.
 
 Build the Journal with its demo controls and serve it locally from the Journal
 checkout:

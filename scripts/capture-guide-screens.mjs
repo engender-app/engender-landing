@@ -4,6 +4,7 @@ import { execFile } from 'node:child_process';
 import { mkdir, unlink } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import { chromium } from 'playwright-core';
+import { demoTime, startDemoTimer, waitForDemoPanels } from './demo-live-panels.mjs';
 
 const run = promisify(execFile);
 const origin = process.argv[2] ?? 'http://localhost:5199';
@@ -101,6 +102,7 @@ try {
     const context = await browser.newContext({
       viewport: { width: 430, height: 1200 },
       locale: locale === 'en' ? 'en-US' : 'pl-PL',
+      timezoneId: 'Europe/Warsaw',
       colorScheme: 'light',
       deviceScaleFactor: 1,
       reducedMotion: 'reduce'
@@ -115,7 +117,7 @@ try {
     const page = await context.newPage();
     page.on('pageerror', (error) => console.error(`${locale}: ${error.message}`));
 
-    await page.clock.setFixedTime(new Date('2026-10-09T10:00:00Z'));
+    await page.clock.setFixedTime(demoTime);
     await open(page, '/', locale);
     await page.locator('#demo-jump').selectOption('first-run');
     await page.waitForURL('**/onboarding');
@@ -137,13 +139,15 @@ try {
     await page.locator('[data-confirm-export]').click();
     await (await download).delete();
 
-    await open(page, '/body/wear', locale);
-    await page.locator('[data-wear-stop]').click();
-    await page.locator('[data-wear-running]').waitFor({ state: 'detached' });
     console.log(`${locale}: synthetic fixture ready`);
 
     for (const [name, route] of screens) {
       await open(page, route, locale);
+      if (name === 'home') {
+        await startDemoTimer(page);
+        await open(page, route, locale);
+        await waitForDemoPanels(page);
+      }
       if (name === 'privacy-controls') {
         await page.getByText(
           locale === 'en' ? 'Disguise app' : 'Kamuflaż aplikacji',
@@ -152,6 +156,10 @@ try {
         await page.getByRole('dialog').waitFor({ state: 'visible' });
       }
       await save(page, locale, name);
+      if (name === 'home') {
+        await page.locator('[data-wear-stop]').click();
+        await page.locator('[data-wear-running-tile]').waitFor({ state: 'detached' });
+      }
     }
     await context.close();
   }

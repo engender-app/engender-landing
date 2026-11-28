@@ -60,7 +60,7 @@
   "tour": [
     {
       "screen": "Home",
-      "alt": "Today view with mood buttons below the greeting and upcoming reminders.",
+      "alt": "Today shows a running binder timer and a logged dose above the next appointment.",
       "caption": "The greeting, what is coming up, and the parts of the app you pinned there. The mood faces log an entry for right now in one action, so on a day when you cannot face writing, you can still log something."
     },
     {
@@ -473,7 +473,7 @@
             "images": [
               {
                 "src": "/guide/en-home.webp",
-                "alt": "Today shows a binder timer, upcoming appointment and milestone, and the mood question."
+                "alt": "A running binder timer and a dose logged at 21:00 appear above the Coming up section."
               }
             ]
           },

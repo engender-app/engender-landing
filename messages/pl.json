@@ -60,7 +60,7 @@
   "tour": [
     {
       "screen": "Ekran główny",
-      "alt": "Pod powitaniem widać przyciski nastroju i nadchodzące przypomnienia.",
+      "alt": "Karta Dzisiaj pokazuje licznik noszenia bindera i zapisaną dawkę leku.",
       "caption": "Powitanie, co przed tobą (dawki leków, wizyty, kamienie milowe), szybkie dodanie nastroju oraz przypięte moduły aplikacji."
     },
     {
@@ -473,7 +473,7 @@
             "images": [
               {
                 "src": "/guide/pl-home.webp",
-                "alt": "Karta Dzisiaj pokazuje licznik noszenia bindera, nadchodzącą wizytę i kamień milowy oraz pytanie o nastrój."
+                "alt": "Nad sekcją Nadchodzące widać licznik noszenia bindera i dawkę zapisaną o 21:00."
               }
             ]
           },
