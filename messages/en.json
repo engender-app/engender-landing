@@ -60,7 +60,7 @@
   "tour": [
     {
       "screen": "Home",
-      "alt": "Today shows a running binder timer and a logged dose above the next appointment.",
+      "alt": "Today shows a running binder timer above what is coming up.",
       "caption": "The greeting, what is coming up, and the parts of the app you pinned there. The mood faces log an entry for right now in one action, so on a day when you cannot face writing, you can still log something."
     },
     {
@@ -71,7 +71,7 @@
     {
       "screen": "The month",
       "alt": "A month of journal entries, with each day coloured by mood.",
-      "caption": "Coloured by mood, or by any scale you choose."
+      "caption": "Coloured by mood, or by any scale you choose, with easy browsing by date and search."
     },
     {
       "screen": "One day, twice",
@@ -95,8 +95,8 @@
     },
     {
       "screen": "Export",
-      "alt": "The Archive export screen with a field for the backup password.",
-      "caption": "Export packs everything into one Archive, encrypted with a password you choose."
+      "alt": "The export screen with a field for the backup password.",
+      "caption": "Export packs everything into one backup, encrypted with a password you choose."
     },
     {
       "screen": "Voice",
@@ -111,12 +111,12 @@
       "group": "Keeping it",
       "paragraphs": [
         {
-          "lead": "Archives.",
+          "lead": "Backups.",
           "rest": " Export packs your journal into one file, encrypted with a password you choose Import puts it back, either merged into what is here or replacing it."
         },
         {
           "lead": "Automatic backups.",
-          "rest": " On Android, an encrypted Archive saved weekly or monthly to a folder you pick, on the phone or with a cloud provider. The app shows when the last one worked and when one failed."
+          "rest": " On Android, an encrypted backup saved weekly or monthly to a folder you pick, on the phone or with a cloud provider. The app shows when the last one worked and when one failed."
         },
         {
           "lead": "Coming from Daylio.",
@@ -154,7 +154,7 @@
         },
         {
           "lead": "Works offline.",
-          "rest": " Once it is installed it does not need the network to open."
+          "rest": " After the first visit it opens without the network."
         }
       ]
     },
@@ -162,7 +162,7 @@
       "id": "careful",
       "group": "If you need privacy",
       "paragraphs": [
-        "Choose how to unlock the journal in Privacy and data. The journal can stay fully unlocked, but you can also lock it with PIN, password or a fingerprint. You can also use a disguise function that changes your lock screen, the app icon and it's name in the app drawer to neutral ones.",
+        "Choose how to unlock the journal in Privacy and data. The journal can stay fully unlocked, but you can also lock it with a PIN, a passphrase or a fingerprint. You can also use a disguise function that changes your lock screen, the app icon and its name in the app drawer to neutral ones.",
         {
           "lead": "Access.",
           "rest": " Use a passphrase, a PIN with a device key, supported biometrics or a device-bound key."
@@ -174,6 +174,18 @@
         {
           "lead": "Locking again.",
           "rest": " The journal can lock as soon as you switch away, after one or five minutes away, or only when the app restarts."
+        },
+        {
+          "lead": "Photo metadata.",
+          "rest": " When you add a photo to the journal, engender saves a copy without embedded location or device details."
+        },
+        {
+          "lead": "Screen capture.",
+          "rest": " On Android, turn on Block screenshots to stop screenshots and screen recording and hide the journal preview in Recents."
+        },
+        {
+          "lead": "Encryption.",
+          "rest": " engender encrypts the journal database with a random key and uses AES-256-GCM for photos and recordings. Android Keystore protects the journal key."
         }
       ]
     },
@@ -198,6 +210,7 @@
   "installJournal": "Install (PWA)",
   "acquisitionAndroid": "The Android app is the same journal as an app. These are the four places to get it, and each becomes a link as it goes live. Google Play is last for a reason.",
   "channelStatus": "Not available yet.",
+  "channelReleased": "Released.",
   "channels": [
     {
       "name": "Aurora",
@@ -216,7 +229,6 @@
       "note": "Works, and tells Google you have a trans app on your phone. Nothing in engender changes that."
     }
   ],
-  "signatureLead": "A copy can take the name and the icon, but not the signature. The real app is dev.engender.app, and the SHA-256 of its signing certificate is:",
   "signatures": [
     {
       "source": "GitHub, Obtainium and F-Droid",
@@ -227,7 +239,6 @@
       "sha256": "8fa369eb5555ade56c58622738f4f3f6f79b74926ac042340374dc73c86f0f05"
     }
   ],
-  "signatureCheck": "AppVerifier compares them on the phone.",
   "sectionQuestions": "Questions",
   "questions": [
     {
@@ -240,15 +251,15 @@
     },
     {
       "question": "Does engender work on iPhone?",
-      "answer": "There is no iPhone app and none is planned. engender is an Android app and a web app that opens in a browser."
+      "answer": "Yes, in the browser. There is no iPhone app and none is planned, but the web version is essentially the same app, with almost the same features. Apple users can open it in Safari or put it on the Home Screen as a PWA: tap Share, then Add to Home Screen."
     },
     {
       "question": "What happens if I lose my phone or forget my PIN?",
-      "answer": "I cannot recover either. A journal on a lost phone is gone unless you exported an Archive, an encrypted file you keep somewhere else. A forgotten PIN needs the recovery key, if you made one beforehand."
+      "answer": "I cannot recover either. A journal on a lost phone is gone unless you exported a backup, an encrypted file you keep somewhere else. A forgotten PIN needs the recovery key, if you made one beforehand."
     },
     {
       "question": "Does engender need an internet connection?",
-      "answer": "No. The Android app does not even ask for internet permission. The web app loads from the server the first time, and once installed it opens offline."
+      "answer": "No. The Android app does not even ask for internet permission. The web app loads from the server on your first visit. After that it opens offline, installed or not."
     },
     {
       "question": "Does engender give medical advice?",
@@ -258,11 +269,7 @@
   "sectionSupport": "Who made this",
   "support": [
     "I'm Alicja Barankiewicz, a data engineer in Warsaw. I also run nazwozbior.pl, which searches every name in the Polish PESEL registry for anyone looking for the one that fits.",
-    {
-      "lead": "You can read it.",
-      "rest": " engender is free software under the GPLv3. The source is public."
-    },
-    "The licence means you can run it, change it and pass it on, and it cannot be taken back. If I stop, someone else is free to pick the code up, and your Archives are a documented format rather than something only this app can open."
+    "Even if I drop the project, your data stays within reach. It lives on your device, and the Android app needs no server, so it keeps working. At any time you can export your journal to CSV, which any spreadsheet opens, or to JSON; an encrypted backup also carries your photos and recordings. The code and the backup format are open, so anyone can host their own copy of the app or write a tool that reads your backup. The GPLv3 licence cannot be taken back."
   ],
   "privacyPage": {
     "title": "Privacy policy",
@@ -376,7 +383,7 @@
           {
             "heading": "Installing",
             "paragraphs": [
-              "engender runs in a browser or as an Android app. In a browser there is nothing to download: open it and start writing. You can install it from the browser's menu, so it opens in its own window and works offline. The home page says where to get the Android app.",
+              "engender runs in a browser or as an Android app. In a browser there is nothing to download: open it and start writing. After the first visit it works offline, and you can install it from the browser's menu so it opens in its own window. The home page says where to get the Android app.",
               "Your journal lives where you start it. The Android app and each browser hold separate journals. To move one, export a backup and choose \"I already have a backup\" when you first open engender in the new place."
             ]
           },
@@ -966,7 +973,7 @@
     },
     {
       "heading": "Clinician summary",
-      "body": "Bring your doses, labs, side effects and changes to an appointment as one printed summary, over a range you choose, with only the sections you choose."
+      "body": "Never forget a thing at your endo appointment again. Show your doses, labs, side effects and noticed changes on one printout, over a range you choose, with only the sections you choose."
     }
   ],
   "holdsAlso": "Also in there: search across your notes and tags, milestones with countdowns ahead and anniversaries behind, letters that open on a date you choose, a roadmap of the legal steps in Poland with room for your own, the offices to update after a name change, binder and tucking wear time, hair removal sessions, waiting lists, notes on the people you see, what each visit or prescription cost, appointment prep, Safe Space with your good days and your own comfort list, a directory of trans organisations and helplines you can read offline, one photo library across all of it, and a place for referrals and court orders. If you already have a diary in Daylio, it imports."

@@ -58,7 +58,7 @@ Plain lines are headings; Play shows the text without markup.
 >
 > Keep a copy, take it with you
 >
-> Save a password-encrypted backup or schedule backups to a folder you choose. If another phone saves its backups to the same folder, engender can merge in the newer one when you open it. An archive lets you move your journal to another device or the web app. You can bring in entries from Daylio, too.
+> Save a password-encrypted backup or schedule backups to a folder you choose. If another phone saves its backups to the same folder, engender can merge in the newer one when you open it. A backup lets you move your journal to another device or the web app. You can bring in entries from Daylio, too.
 >
 > CSV, JSON, printable journal books and other readable exports are not encrypted. Anyone with those files can read them. Keep a backup off your device if you want to be able to restore your journal after losing it.
 >

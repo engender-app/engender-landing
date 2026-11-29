@@ -6,7 +6,7 @@
   import Mark from '$lib/Mark.svelte';
   import { FLAGS } from '$lib/flags';
   import { flagCycle } from '$lib/flagCycle.svelte';
-  import { JOURNAL_INSTALL_URL, JOURNAL_URL, SOURCE_URL, messages, pathFor, type Locale } from '$lib/site';
+  import { JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, SOURCE_URL, messages, pathFor, type Locale } from '$lib/site';
 
   let { locale }: { locale: Locale } = $props();
 
@@ -37,6 +37,11 @@
     Aurora: 'aurora',
     Obtainium: 'obtainium',
     'Google Play': 'play',
+  };
+
+  /* A channel is live once it has a URL here; until then it is status text. */
+  const CHANNEL_URLS: Record<string, string> = {
+    Obtainium: RELEASES_URL
   };
 
   /* By index into `m.tour`, whose order is ticket 02's: Home, An entry, The
@@ -136,7 +141,9 @@
            picture placed. Hidden from assistive tech: it is an illustration
            of the words beside it, and its own text is a screenshot's. -->
       <div class="screen enter" style:--enter={2} aria-hidden="true">
-        <img src="/splash/{locale}-home.webp" alt="" width="390" height="844" />
+        <!-- Lazy so the theme that is not showing is never fetched. -->
+        <img class="light" src="/splash/{locale}-home.webp" alt="" width="390" height="844" loading="lazy" />
+        <img class="dark" src="/splash/{locale}-home-dark.webp" alt="" width="390" height="844" loading="lazy" />
       </div>
     </div>
   </div>
@@ -170,13 +177,16 @@
             </a>
           </li>
           {#each m.channels as channel (channel.name)}
+            {@const url = CHANNEL_URLS[channel.name]}
             <li>
-              <a class="way" href={pathFor(locale)}>
+              <!-- A channel with nothing behind it is greyed and is not a link. -->
+              <svelte:element this={url ? 'a' : 'span'} class={['way', !url && 'soon']} href={url} rel={url && 'noopener'} title={url ? undefined : m.channelStatus}>
                 {#if CHANNEL_MARKS[channel.name]}
                   <Mark name={CHANNEL_MARKS[channel.name]} size="1.6em" />
                 {/if}
                 {channel.name}
-              </a>
+                {#if !url}<span class="unheard">{m.channelStatus}</span>{/if}
+              </svelte:element>
             </li>
           {/each}
           <li>
@@ -306,15 +316,19 @@
            ticket 18). -->
       <ul class="channels">
         {#each m.channels as channel, index (channel.name)}
-          <li class="wipe" style:--reveal-index={index}>
+          <li class={['wipe', !CHANNEL_URLS[channel.name] && 'soon']} style:--reveal-index={index}>
             <div class="channel-head">
               <strong>
                 {#if CHANNEL_MARKS[channel.name]}
                   <Mark name={CHANNEL_MARKS[channel.name]} size="1.3em" />
                 {/if}
-                {channel.name}
+                {#if CHANNEL_URLS[channel.name]}
+                  <a href={CHANNEL_URLS[channel.name]} rel="noopener">{channel.name}</a>
+                {:else}
+                  {channel.name}
+                {/if}
               </strong>
-              <span class="status">{m.channelStatus}</span>
+              <span class="status">{CHANNEL_URLS[channel.name] ? m.channelReleased : m.channelStatus}</span>
             </div>
             <p>{channel.note}</p>
           </li>
@@ -325,14 +339,12 @@
            re-signs with its own key; content/en/landing.md says why the
            fingerprints are spelled out here rather than linked. -->
       <div class="signature reveal">
-        <p>{m.signatureLead}</p>
         <dl>
           {#each m.signatures as signature (signature.sha256)}
             <dt>{signature.source}</dt>
             <dd><code>{signature.sha256}</code></dd>
           {/each}
         </dl>
-        <p>{m.signatureCheck}</p>
       </div>
     </div>
   </section>
@@ -769,6 +781,35 @@
       background-color var(--dur-fast);
   }
 
+  /* Grey by colour rather than by opacity, so the name stays readable. */
+  .way.soon,
+  .way.soon:hover {
+    border-color: var(--hairline);
+    background: transparent;
+    color: var(--text-2);
+    cursor: default;
+    transform: none;
+  }
+
+  .unheard {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .channels strong a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+  }
+
+  .channels li.soon strong {
+    color: var(--text-2);
+  }
+
   .way:hover {
     border-color: var(--accent-2);
     background: var(--surface-2);
@@ -1095,8 +1136,8 @@
     margin-bottom: clamp(1.75rem, 4vh, 2.5rem);
   }
 
+  /* Full width, level with the four frames above it (Alicja, 2026-11-29). */
   .also {
-    max-width: 62ch;
     margin: 0 0 clamp(3.5rem, 10vh, 7rem);
     font-size: 1.0625rem;
     line-height: 1.6;
@@ -1267,10 +1308,6 @@
     font-size: 1rem;
   }
 
-  .signature p {
-    margin: 0;
-  }
-
   .signature dl {
     margin: 0.9rem 0;
   }
@@ -1328,6 +1365,15 @@
      padding goes to "Who made this", which opens with its own. */
   .questions-section {
     padding-bottom: 0;
+  }
+
+  /* The heading stays on one line: the column grows to fit it. */
+  .support-section {
+    grid-template-columns: minmax(max-content, 0.6fr) minmax(0, 1.4fr);
+  }
+
+  .support-section h2 {
+    white-space: nowrap;
   }
 
   .question p,
@@ -1425,6 +1471,30 @@
     display: block;
     width: 100%;
     height: auto;
+  }
+
+  /* The same cascade as the theme itself in base.css: the system decides
+     unless data-theme says otherwise, so it holds without scripting. */
+  .screen .dark {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .screen .light {
+      display: none;
+    }
+
+    :global(:root:not([data-theme='light'])) .screen .dark {
+      display: block;
+    }
+  }
+
+  :global(:root[data-theme='dark']) .screen .light {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .screen .dark {
+    display: block;
   }
 
   /* On a wide window it takes the second column, over the motif - it is a

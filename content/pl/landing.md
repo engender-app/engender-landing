@@ -166,17 +166,15 @@ screenshots still use invented data; the page no longer says so.
 
 **Ekran główny**
 
-> Powitanie, co przed tobą (dawki leków, wizyty, kamienie milowe), szybkie dodanie
-> nastroju oraz przypięte moduły aplikacji.
+> Powitanie, co przed tobą (dawki leków, wizyty, kamienie milowe), szybkie zaznaczenie nastroju oraz przypięte moduły aplikacji.
 
 **Wpis**
 
-> Nastrój, twoje skale, tagi, notatka, zdjęcia. Nastrój jest obowiązkowy, reszta nie,
-> więc dzień, w którym energii starczyło tylko na nastrój, i tak się liczy.
+> Nastrój, twoje skale, tagi, notatka, zdjęcia. Jedynie nastrój jest obowiązkowy, więc dzień, w którym energii starczyło tylko na nastrój, i tak się liczy.
 
 **Miesiąc**
 
-> Dni pokolorowane według nastroju lub innej skali, którą wybierzesz.
+> Dni pokolorowane według nastroju lub innej skali, którą wybierzesz, a do tego proste przeglądanie wpisów po dacie i wyszukiwanie.
 
 **Jeden dzień, dwa wpisy**
 
@@ -220,12 +218,12 @@ address the reader in the past tense, "a day where all you managed was a mood" a
 *Gate: shipped.*
 
 > **Dziennik** Jak minął twój dzień. Nastrój, notatka, własne skale, tagi, zdjęcia,
-> notatka głosowa i miejsce na ciele, w którym odczułeś dysforię albo euforię. Wymagany
-> jest tylko nastrój.
+> notatka głosowa i miejsce na ciele, w którym pojawiła się dysforia albo euforia.
+> Aby dodać wpis, wystarczy zaznaczyć nastrój.
 
 > **Statystyki** Z dnia na dzień trudno zobaczyć, czy coś się zmienia. Patrząc na kilka
 > miesięcy widać to od razu. Statystyki są właśnie po to - pozwalają spojrzeć na swój
-> gender analitycznie, aby zrozumieć go jak najlepiej. Statystyki pozwalają na
+> gender analitycznie, aby zrozumieć go lepiej. Statystyki pozwalają na
 > dostrzeżenie korelacji, np zależności poziomów dysforii od różnych czynników.
 
 > **HRT** Harmonogram przyjmowanych leków z przypomnieniem o następnej dawce i kończącym
@@ -246,8 +244,7 @@ address the reader in the past tense, "a day where all you managed was a mood" a
 > wcześniejszymi nagraniami. Wysokość, rezonans i tempo mówienia opisują nagranie, ale
 > nie oceniają głosu.
 
-> **Podsumowanie do lekarza** Dawki, wyniki badań, skutki uboczne i zauważone zmiany na
-> jednym wydruku na wizytę, za wybrany okres i tylko z wybranymi sekcjami.
+> **Podsumowanie do lekarza** Już nic nie umknie ci na wizycie u endo. Dawki, wyniki badań, skutki uboczne i zauważone zmiany pokażesz na jednym wydruku, za wybrany okres i tylko z tymi sekcjami, które wybierzesz.
 
 ### Also in there
 
@@ -263,15 +260,15 @@ address the reader in the past tense, "a day where all you managed was a mood" a
 > miejsce na skierowania i postanowienia sądu. Rok zapisków w Daylio da się
 > zaimportować.
 
-### Archiwa i eksport
+### Kopie i eksport
 
 *Gate: shipped.*
 
-> **Archiwa.** Eksport pakuje dziennik do jednego pliku i szyfruje go wybranym przez
+> **Kopie zapasowe.** Eksport pakuje dziennik do jednego pliku i szyfruje go wybranym przez
 > ciebie hasłem. Import działa w jednym z dwóch trybów - dopisanie (dopisuje
 > zaimportowane wpisy do istniejącego dziennika) lub nadpisanie
 >
-> **Automatyczne kopie.** Na Androidzie zaszyfrowane archiwum trafia co tydzień albo co
+> **Automatyczne kopie.** Na Androidzie zaszyfrowana kopia zapasowa trafia co tydzień albo co
 > miesiąc do wybranego folderu. Aplikacja pokazuje, kiedy ostatnia kopia się udała, a
 > kiedy nie.
 >
@@ -300,7 +297,7 @@ address the reader in the past tense, "a day where all you managed was a mood" a
 >
 > **Instalacja.** Dodaj aplikację do ekranu głównego i otwieraj ją stamtąd.
 >
-> **Działa bez sieci.** Po instalacji otworzysz dziennik także bez internetu.
+> **Działa bez sieci.** Po pierwszej wizycie otworzysz dziennik także bez internetu.
 
 ### Jeśli potrzebujesz prywatności
 
@@ -320,6 +317,16 @@ address the reader in the past tense, "a day where all you managed was a mood" a
 >
 > **Ponowna blokada.** Dziennik może się blokować od razu po wyjściu z aplikacji, po
 > minucie, pięciu minutach albo dopiero po ponownym uruchomieniu.
+>
+> **Metadane zdjęć.** Gdy dodasz zdjęcie do dziennika, engender zapisze kopię bez
+> informacji o miejscu zrobienia zdjęcia i o urządzeniu.
+>
+> **Zrzuty i nagrania ekranu.** Na Androidzie włącz Blokuj zrzuty ekranu, żeby
+> zablokować zrzuty i nagrania oraz ukryć podgląd dziennika na liście ostatnich aplikacji.
+>
+> **Szyfrowanie.** engender szyfruje bazę dziennika losowym kluczem, a do
+> szyfrowania zdjęć i nagrań używa AES-256-GCM. Na Androidzie klucz dziennika
+> chroni Android Keystore.
 
 ### Wygląd
 
@@ -398,13 +405,13 @@ tłumaczone. Źródła twierdzeń są w `faq-copy.md` tego ticketu.*
 > Na twoim urządzeniu, zaszyfrowany. engender nie ma kont ani serwera, na którym leżałyby wpisy, więc nie mogę ich przeczytać.
 
 > **Czy engender działa na iPhonie?**
-> Aplikacji na iPhone'a nie ma i nie jest planowana. Jest aplikacja na Androida i wersja, którą otwiera się w przeglądarce.
+> Tak, przez przeglądarkę. Aplikacji na iPhone'a nie ma i nie jest planowana, ale wersja webowa to w zasadzie ta sama aplikacja, z prawie tymi samymi funkcjami. Na sprzęcie Apple można ją otworzyć w Safari albo zainstalować jako PWA: Udostępnij, potem „Do ekranu początkowego”.
 
 > **Co, jeśli zgubię telefon albo zapomnę PIN-u?**
-> Nie odzyskam ani dziennika, ani PIN-u. Dziennik ze zgubionego telefonu przepada, chyba że masz archiwum: zaszyfrowany plik wyeksportowany wcześniej i trzymany gdzie indziej. Na zapomniany PIN pomaga klucz odzyskiwania, ale trzeba go utworzyć zawczasu.
+> Nie odzyskam ani dziennika, ani PIN-u. Dziennik ze zgubionego telefonu przepada, chyba że masz kopię zapasową: zaszyfrowany plik wyeksportowany wcześniej i trzymany gdzie indziej. Na zapomniany PIN pomaga klucz odzyskiwania, ale trzeba go utworzyć zawczasu.
 
 > **Czy engender potrzebuje internetu?**
-> Nie. Aplikacja na Androida nawet nie prosi o dostęp do internetu. Wersja w przeglądarce pobiera się z serwera za pierwszym razem, a po instalacji otwiera się bez sieci.
+> Nie. Aplikacja na Androida nawet nie prosi o dostęp do internetu. Wersja w przeglądarce pobiera się z serwera przy pierwszej wizycie, a potem otwiera się bez sieci, także bez instalacji.
 
 > **Czy engender udziela porad medycznych?**
 > Nie. engender nie podpowiada dawek i nie pokazuje norm laboratoryjnych. Wyniki badań rysuje na wykresie i ich nie interpretuje.
@@ -427,12 +434,7 @@ the heading does not gender the author.*
 *Gate: shipped. The Journal repository is public now, which was the condition this
 block waited on.*
 
-> **Otwarty kod** engender jest wolnym oprogramowaniem na licencji GPLv3. Kod jest
-> publiczny.
->
-> Licencja pozwala ten kod uruchamiać, zmieniać i przekazywać dalej, i nie da się jej
-> cofnąć. Jeśli przestanę, kod może przejąć ktoś inny, a twój dziennik ma udokumentowany
-> format, a nie taki, który otwiera tylko ta jedna aplikacja.
+> Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Są na twoim urządzeniu, a aplikacja na Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. W każdej chwili możesz wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON; zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są otwarte, więc każdy może postawić własną wersję aplikacji albo napisać narzędzie, które odczyta twoją kopię. Licencji GPLv3 nie da się cofnąć.
 
 ### Support
 

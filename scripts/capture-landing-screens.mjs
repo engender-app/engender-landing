@@ -6,7 +6,7 @@ import { mkdir, writeFile, unlink } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { chromium } from 'playwright-core';
-import { demoTime, startDemoTimer, waitForDemoPanels } from './demo-live-panels.mjs';
+import { demoTime, startDemoTimer, toggleDosePanel } from './demo-live-panels.mjs';
 
 const run = promisify(execFile);
 const origin = process.argv[2] ?? 'http://localhost:5199';
@@ -119,7 +119,10 @@ try {
       if (name === 'home') {
         await startDemoTimer(page);
         await open(page, route, locale);
-        await waitForDemoPanels(page);
+        await toggleDosePanel(page);
+        await open(page, route, locale);
+        await page.locator('[data-wear-running-tile]').waitFor();
+        await page.locator('[data-dose-panel-tile]').waitFor({ state: 'detached' });
       }
       if (name === 'entry') {
         for (const slider of await page.locator('.dim-slider [role="slider"]').all()) await slider.press('ArrowRight');
@@ -150,6 +153,7 @@ try {
       await unlink(png);
       console.log(`${locale}/${name}`);
       if (name === 'home') {
+        await toggleDosePanel(page);
         await page.locator('[data-wear-stop]').click();
         await page.locator('[data-wear-running-tile]').waitFor({ state: 'detached' });
       }

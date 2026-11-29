@@ -45,7 +45,7 @@ what is current.
 
 *Gate: shipped.*
 
-> engender runs in a browser or as an Android app. In a browser there is nothing to download: open it and start writing. You can install it from the browser's menu, so it opens in its own window and works offline. The home page says where to get the Android app.
+> engender runs in a browser or as an Android app. In a browser there is nothing to download: open it and start writing. After the first visit it works offline, and you can install it from the browser's menu so it opens in its own window. The home page says where to get the Android app.
 >
 > Your journal lives where you start it. The Android app and each browser hold separate journals. To move one, export a backup and choose "I already have a backup" when you first open engender in the new place.
 

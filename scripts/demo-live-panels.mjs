@@ -11,6 +11,15 @@ export async function startDemoTimer(page) {
   await page.clock.setFixedTime(new Date(demoTime.getTime() + 42 * 60_000));
 }
 
+/* The landing page shows one live panel. Today's own editor holds the switch
+   for each; calling this twice puts the dose panel back. Starts on Today. */
+export async function toggleDosePanel(page) {
+  await page.locator('[data-edit-today]').click();
+  await page.locator('[data-edit-tile="dose-panel"]').getByRole('switch').click();
+  await new Promise((done) => setTimeout(done, 500));
+  await page.locator('[data-edit-done]').click();
+}
+
 export async function waitForDemoPanels(page) {
   await page.locator('[data-wear-running-tile]').waitFor();
   await page.locator('[data-dose-panel-tile][data-weight="row"]').waitFor();

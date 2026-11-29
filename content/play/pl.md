@@ -58,7 +58,7 @@ Plain lines are headings; Play shows the text without markup.
 >
 > Kopia na później albo na nowy telefon
 >
-> Zrób kopię zapasową zaszyfrowaną hasłem albo ustaw automatyczne kopie do wybranego folderu. Jeśli inny telefon zapisuje kopie w tym samym folderze, engender po otwarciu dołączy nowszą z nich. Z archiwum przeniesiesz dziennik na inne urządzenie albo do wersji w przeglądarce. Wpisy z Daylio też da się przenieść.
+> Zrób kopię zapasową zaszyfrowaną hasłem albo ustaw automatyczne kopie do wybranego folderu. Jeśli inny telefon zapisuje kopie w tym samym folderze, engender po otwarciu dołączy nowszą z nich. Z kopią zapasową przeniesiesz dziennik na inne urządzenie albo do wersji w przeglądarce. Wpisy z Daylio też da się przenieść.
 >
 > CSV, JSON i dziennik do druku nie są szyfrowane: każdy, kto dostanie taki plik, może go przeczytać.
 >
