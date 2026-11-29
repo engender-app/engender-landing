@@ -20,6 +20,11 @@ export const SITE_ORIGIN = 'https://engender.app';
     deliberate edit here as well as in tests/site.test.mjs. */
   export const JOURNAL_URL = 'https://journal.engender.app/';
 
+/** The Journal reads `?install` and offers to install itself: a browser only
+    installs an app from its own origin, and this site is a different one
+    (ADR-0019 in the Journal repository). */
+export const JOURNAL_INSTALL_URL = `${JOURNAL_URL}?install`;
+
 /** The public source, which the support section's copy invites a reader to go
     and read. Named in `.agents/product-marketing.md` under Evidence, and the
     reason the privacy claims on this site are checkable rather than asserted.

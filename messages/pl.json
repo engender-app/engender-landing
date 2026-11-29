@@ -195,6 +195,7 @@
   "sectionAcquisition": "Jak pobrać",
   "acquisitionIntro": "engender działa w przeglądarce. Otwiera się od razu, bez instalacji i bez konta.",
   "startJournal": "Zacznij dziś",
+  "installJournal": "Zainstaluj (PWA)",
   "acquisitionAndroid": "Aplikacja na Androida ma te same funkcje, co appka webowa. Poniżej są cztery miejsca pobrania; odnośniki pojawią się, gdy wydania będą dostępne.",
   "channelStatus": "Jeszcze niedostępne.",
   "channels": [
