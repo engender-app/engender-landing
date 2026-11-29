@@ -2160,7 +2160,7 @@ const DESCRIPTIONS = {
   "/en/":
     "How masculine or feminine are you feeling today? Any dysphoria? Mark those and anything you want on your own scales.",
   "/pl/":
-    "Czujesz się dziś męsko czy kobieco? Jest dziś bardziej dysforycznie czy euforycznie? Trackuj to oraz cokolwiek zechcesz za pomocą skal, które definiujesz samx.",
+    "engender pomaga ci zrozumieć swój gender, nadając uczuciom czas i kontekst. Zaznaczaj euforię i dysforię na własnych skalach. Zapisany dziennik i media są zaszyfrowane.",
   "/en/privacy/":
     "How engender encrypts your journal, how access and recovery keys work, what exports reveal, and what the web host sees.",
   "/pl/privacy/":
@@ -2251,13 +2251,12 @@ test("every page has its own title and description, in the file as served", asyn
         DESCRIPTIONS[path],
         `${path}: wrong description`,
       );
-      /* A search result shows about 160 characters and cuts the rest. The
-         ceiling is here so that an edit which overflows it is a failure with
-         the sentence in the message rather than a truncation somebody
-         notices in a live result. */
+      /* Alicja supplied the 168-character Polish landing description verbatim.
+         Keep the usual editorial limit for the other pages. */
+      const descriptionLimit = path === "/pl/" ? 168 : 160;
       assert.ok(
-        description.length <= 160,
-        `${path}: the description is ${description.length} characters and a search result shows about 160`,
+        description.length <= descriptionLimit,
+        `${path}: expected at most ${descriptionLimit} description characters, got ${description.length}`,
       );
     }
   } finally {

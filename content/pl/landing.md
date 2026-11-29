@@ -475,9 +475,7 @@ and the Play listing will.
 
 ## Search and share
 
-The description is shared by search, Open Graph and Twitter metadata. Since
-2026-11-11 it is the opening of the store's full description, cut at the last
-whole sentence inside 160 characters (Alicja's choice). „Samx” stands where
-her text had „sam”, which would gender the reader; it is hers to confirm.
+The description is shared by search, Open Graph and Twitter metadata. Use
+the full wording supplied by Alicja, including the final sentence.
 
-Czujesz się dziś męsko czy kobieco? Jest dziś bardziej dysforycznie czy euforycznie? Trackuj to oraz cokolwiek zechcesz za pomocą skal, które definiujesz samx.
+engender pomaga ci zrozumieć swój gender, nadając uczuciom czas i kontekst. Zaznaczaj euforię i dysforię na własnych skalach. Zapisany dziennik i media są zaszyfrowane.
