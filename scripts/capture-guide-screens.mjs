@@ -4,7 +4,7 @@ import { execFile } from 'node:child_process';
 import { mkdir, unlink } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import { chromium } from 'playwright-core';
-import { demoTime, startDemoTimer, waitForDemoPanels } from './demo-live-panels.mjs';
+import { demoTime, startDemoTimer, toggleDosePanel, waitForDemoPanels } from './demo-live-panels.mjs';
 
 const run = promisify(execFile);
 const origin = process.argv[2] ?? 'http://localhost:5199';
@@ -41,7 +41,7 @@ const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 const boxes = (page) => page.evaluate(() => [...document.querySelectorAll('body *')]
   .map((node) => { const r = node.getBoundingClientRect(); return `${r.x},${r.y},${r.width},${r.height}`; }).join('|'));
 
-async function save(page, locale, name) {
+async function save(page, locale, name, dir = out) {
   await page.evaluate(() => document.fonts.ready);
   await page.locator('[data-toast]').waitFor({ state: 'hidden', timeout: 10_000 });
   await page.evaluate(() => { document.querySelector('.demo-bar').style.display = 'none'; });
@@ -50,8 +50,8 @@ async function save(page, locale, name) {
   if (!box || Math.round(box.width) !== 390 || Math.round(box.height) !== 844) {
     throw new Error(`${locale}/${name}: phone frame is ${box?.width}x${box?.height}, expected 390x844`);
   }
-  const png = `${out}${locale}-${name}.png`;
-  const webp = `${out}${locale}-${name}.webp`;
+  const png = `${dir}${locale}-${name}.png`;
+  const webp = `${dir}${locale}-${name}.webp`;
   for (let attempt = 0; ; attempt++) {
     if (attempt === 20) throw new Error(`${locale}/${name}: never settled`);
     await page.waitForFunction(() => document.getAnimations()
@@ -69,14 +69,14 @@ async function save(page, locale, name) {
     if (first.equals(second)) break;
   }
   await run('cwebp', ['-quiet', '-q', '82', '-m', '6', png, '-o', webp]);
-  if (name === 'home') {
-    const masked = `${splash}${locale}-home.png`;
+  if (dir === splash) {
+    const masked = `${splash}${locale}-${name}-masked.png`;
     await run('magick', [
       png, '(', '+clone', '-alpha', 'extract', '-fill', 'black', '-colorize', '100%',
       '-fill', 'white', '-draw', 'roundrectangle 0,0 389,843 44,44', ')',
       '-alpha', 'off', '-compose', 'CopyOpacity', '-composite', masked
     ]);
-    await run('cwebp', ['-quiet', '-q', '88', '-m', '6', masked, '-o', `${splash}${locale}-home.webp`]);
+    await run('cwebp', ['-quiet', '-q', '88', '-m', '6', masked, '-o', webp]);
     await unlink(masked);
   }
   await unlink(png);
@@ -157,6 +157,22 @@ try {
       }
       await save(page, locale, name);
       if (name === 'home') {
+        // The hero shows one live panel, in both of the site's themes.
+        const dosePanel = async () => {
+          await open(page, '/', locale);
+          await toggleDosePanel(page);
+        };
+        await dosePanel();
+        for (const [theme, file] of [['light', 'home'], ['dark', 'home-dark']]) {
+          await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+          await open(page, '/', locale);
+          await page.locator('[data-wear-running-tile]').waitFor();
+          await page.locator('[data-dose-panel-tile]').waitFor({ state: 'detached' });
+          await save(page, locale, file, splash);
+        }
+        await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+        await dosePanel();
+        await open(page, '/', locale);
         await page.locator('[data-wear-stop]').click();
         await page.locator('[data-wear-running-tile]').waitFor({ state: 'detached' });
       }

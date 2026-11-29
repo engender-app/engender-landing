@@ -30,7 +30,7 @@ jest rozdział.
 
 *Gate: shipped.*
 
-> engender działa w przeglądarce albo jako aplikacja na Androida. W przeglądarce niczego nie pobierasz: otwierasz dziennik i piszesz. Możesz go zainstalować z menu przeglądarki, wtedy otwiera się we własnym oknie i działa bez internetu. Skąd pobrać aplikację na Androida, przeczytasz na stronie głównej.
+> engender działa w przeglądarce albo jako aplikacja na Androida. W przeglądarce niczego nie pobierasz: otwierasz dziennik i piszesz. Po pierwszej wizycie działa bez internetu, a z menu przeglądarki możesz go zainstalować, żeby otwierał się we własnym oknie. Skąd pobrać aplikację na Androida, przeczytasz na stronie głównej.
 >
 > Dziennik zostaje tam, gdzie go zaczniesz. Aplikacja na Androida i każda przeglądarka mają osobne dzienniki. Żeby przenieść dziennik, wyeksportuj kopię zapasową, a przy pierwszym uruchomieniu engender w nowym miejscu wybierz „Mam już kopię zapasową”.
 

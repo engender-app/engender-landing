@@ -245,7 +245,7 @@ screenshots still use invented data; the page no longer says so.
 
 **The month**
 
-> Coloured by mood, or by any scale you choose.
+> Coloured by mood, or by any scale you choose, with easy browsing by date and search.
 
 **One day, twice**
 
@@ -272,7 +272,7 @@ screenshots still use invented data; the page no longer says so.
 
 **Export**
 
-> Export packs everything into one Archive, encrypted with a password you choose.
+> Export packs everything into one backup, encrypted with a password you choose.
 
 ---
 
@@ -315,9 +315,7 @@ The screenshot tour follows it, then one paragraph for the rest.
 > earlier takes. Pitch, resonance and speaking rate describe the recording without
 > grading your voice.
 
-> **Clinician summary** Bring your doses, labs, side effects and changes to an
-> appointment as one printed summary, over a range you choose, with only the
-> sections you choose.
+> **Clinician summary** Never forget a thing at your endo appointment again. Show your doses, labs, side effects and noticed changes on one printout, over a range you choose, with only the sections you choose.
 
 Checked against the Journal spec on 2026-09-29. There is a month heat map and no
 year one. On this day brings back only good days, from a month, six months and a
@@ -343,10 +341,10 @@ pitch figure may not be presented as a target.
 
 *Gate: shipped.*
 
-> **Archives.** Export packs your journal into one file, encrypted with a password you
+> **Backups.** Export packs your journal into one file, encrypted with a password you
 > choose Import puts it back, either merged into what is here or replacing it.
 >
-> **Automatic backups.** On Android, an encrypted Archive saved weekly or monthly to a
+> **Automatic backups.** On Android, an encrypted backup saved weekly or monthly to a
 > folder you pick, on the phone or with a cloud provider. The app shows when the last
 > one worked and when one failed.
 >
@@ -374,15 +372,15 @@ pitch figure may not be presented as a target.
 >
 > **Install it.** Add it to your home screen and open it without a browser in the way.
 >
-> **Works offline.** Once it is installed it does not need the network to open.
+> **Works offline.** After the first visit it opens without the network.
 
 ### If you need privacy
 
 *Gate: shipped.*
 
 > Choose how to unlock the journal in Privacy and data. The journal can stay fully
-> unlocked, but you can also lock it with PIN, password or a fingerprint. You can also
-> use a disguise function that changes your lock screen, the app icon and it's name in
+> unlocked, but you can also lock it with a PIN, a passphrase or a fingerprint. You can also
+> use a disguise function that changes your lock screen, the app icon and its name in
 > the app drawer to neutral ones.
 >
 > **Access.** Use a passphrase, a PIN with a device key, supported biometrics or a
@@ -395,6 +393,16 @@ pitch figure may not be presented as a target.
 >
 > **Locking again.** The journal can lock as soon as you switch away, after one or five
 > minutes away, or only when the app restarts.
+>
+> **Photo metadata.** When you add a photo to the journal, engender saves a copy
+> without embedded location or device details.
+>
+> **Screen capture.** On Android, turn on Block screenshots to stop screenshots and
+> screen recording and hide the journal preview in Recents.
+>
+> **Encryption.** engender encrypts the journal database with a random key and
+> uses AES-256-GCM for photos and recordings. Android Keystore protects the journal
+> key.
 
 ### How it looks
 
@@ -456,7 +464,7 @@ and there will not be one, since a reader who uses Aurora already has Aurora.
 
 **The signing fingerprints are spelled out under the channels.** A copy of the app can
 reuse the name and the icon; it cannot reuse the certificate. The strings are
-`signatureLead`, `signatures` and `signatureCheck` in `messages/*.json`. There are two
+`signatures` in `messages/*.json`. There are two
 because Play re-signs with Google's key (`8fa369eb...`), while GitHub, Obtainium and the
 reproducible F-Droid build carry the developer key (`093e1e29...`). Both values come
 from the Journal's pre-release-human ticket 14 and its release artifacts. If either key
@@ -492,13 +500,13 @@ already says them.*
 > On your device, encrypted. engender has no account and no server that holds your entries, so I cannot read them.
 
 > **Does engender work on iPhone?**
-> There is no iPhone app and none is planned. engender is an Android app and a web app that opens in a browser.
+> Yes, in the browser. There is no iPhone app and none is planned, but the web version is essentially the same app, with almost the same features. Apple users can open it in Safari or put it on the Home Screen as a PWA: tap Share, then Add to Home Screen.
 
 > **What happens if I lose my phone or forget my PIN?**
-> I cannot recover either. A journal on a lost phone is gone unless you exported an Archive, an encrypted file you keep somewhere else. A forgotten PIN needs the recovery key, if you made one beforehand.
+> I cannot recover either. A journal on a lost phone is gone unless you exported a backup, an encrypted file you keep somewhere else. A forgotten PIN needs the recovery key, if you made one beforehand.
 
 > **Does engender need an internet connection?**
-> No. The Android app does not even ask for internet permission. The web app loads from the server the first time, and once installed it opens offline.
+> No. The Android app does not even ask for internet permission. The web app loads from the server on your first visit. After that it opens offline, installed or not.
 
 > **Does engender give medical advice?**
 > No. engender never suggests a dose and shows no reference ranges. Lab results go on a chart, and the app does not interpret them.
@@ -520,11 +528,7 @@ already says them.*
 *Gate: shipped. The Journal repository is public, so "go and look" is checkable in
 the most literal way this page has.*
 
-> **You can read it.** engender is free software under the GPLv3. The source is public.
->
-> The licence means you can run it, change it and pass it on, and it cannot be taken
-> back. If I stop, someone else is free to pick the code up, and your Archives are a
-> documented format rather than something only this app can open.
+> Even if I drop the project, your data stays within reach. It lives on your device, and the Android app needs no server, so it keeps working. At any time you can export your journal to CSV, which any spreadsheet opens, or to JSON; an encrypted backup also carries your photos and recordings. The code and the backup format are open, so anyone can host their own copy of the app or write a tool that reads your backup. The GPLv3 licence cannot be taken back.
 
 No Ko-fi line. Settings has a Ko-fi row, but its link is not live yet, so a
 sentence pointing at it would be false. It can come back once the link works.

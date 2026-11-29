@@ -35,6 +35,7 @@ export const JOURNAL_INSTALL_URL = `${JOURNAL_URL}?install`;
     this page is better served by seeing where the link goes than by being
     invited to click something. */
 export const SOURCE_URL = 'https://github.com/engender-app/engender';
+export const RELEASES_URL = `${SOURCE_URL}/releases/latest`;
 
 /** This site's IndexNow key. IndexNow is how Bing, Yandex and the engines
     built on them hear that a page changed without waiting for a crawl, and
@@ -239,8 +240,8 @@ export function socialTags(preview: {
     each have a sentence on the page behind them (search and AI discovery
     ticket 01): "Free" in the tagline, GPLv3 in the promise strip, "runs
     in a browser" in the acquisition section, the public source in the
-    support section. Android joins `operatingSystem` when a channel there
-    goes live. No `applicationCategory`, because the
+    support section. Android is in `operatingSystem` since a channel there
+    went live. No `applicationCategory`, because the
     page names none and the nearest one in the vocabulary is a health
     category this site does not claim. No screenshot, until ticket 15
     captures the tour from invented data.
@@ -269,7 +270,7 @@ export function structuredDataScript(locale?: Locale): string {
       url: JOURNAL_URL,
       description: messages[locale].meta.landing.description,
       inLanguage: [...LOCALES],
-      operatingSystem: 'Web browser',
+      operatingSystem: 'Web browser, Android',
       isAccessibleForFree: true,
       license: LICENSE_URL,
       sameAs: [SOURCE_URL],

@@ -60,18 +60,18 @@
   "tour": [
     {
       "screen": "Ekran główny",
-      "alt": "Karta Dzisiaj pokazuje licznik noszenia bindera i zapisaną dawkę leku.",
-      "caption": "Powitanie, co przed tobą (dawki leków, wizyty, kamienie milowe), szybkie dodanie nastroju oraz przypięte moduły aplikacji."
+      "alt": "Ekran Dzisiaj z działającym licznikiem bindera nad tym, co nadchodzi.",
+      "caption": "Powitanie, co przed tobą (dawki leków, wizyty, kamienie milowe), szybkie zaznaczenie nastroju oraz przypięte moduły aplikacji."
     },
     {
       "screen": "Wpis",
       "alt": "Pierwszy krok nowego wpisu pokazuje przyciski nastroju i suwaki skal płci.",
-      "caption": "Nastrój, twoje skale, tagi, notatka, zdjęcia. Nastrój jest obowiązkowy, reszta nie, więc dzień, w którym energii starczyło tylko na nastrój, i tak się liczy."
+      "caption": "Nastrój, twoje skale, tagi, notatka, zdjęcia. Jedynie nastrój jest obowiązkowy, więc dzień, w którym energii starczyło tylko na nastrój, i tak się liczy."
     },
     {
       "screen": "Miesiąc",
       "alt": "W kalendarzu kolor każdego dnia zależy od zapisanego nastroju.",
-      "caption": "Dni pokolorowane według nastroju lub innej skali, którą wybierzesz."
+      "caption": "Dni pokolorowane według nastroju lub innej skali, którą wybierzesz, a do tego proste przeglądanie wpisów po dacie i wyszukiwanie."
     },
     {
       "screen": "Jeden dzień, dwa wpisy",
@@ -95,7 +95,7 @@
     },
     {
       "screen": "Eksport",
-      "alt": "Ekran eksportu archiwum z miejscem na hasło kopii zapasowej.",
+      "alt": "Ekran eksportu z miejscem na hasło kopii zapasowej.",
       "caption": "Eksport pakuje dziennik do jednego pliku i szyfruje go wybranym hasłem."
     },
     {
@@ -108,15 +108,15 @@
   "features": [
     {
       "id": "keeping",
-      "group": "Archiwa i eksport",
+      "group": "Kopie i eksport",
       "paragraphs": [
         {
-          "lead": "Archiwa.",
+          "lead": "Kopie zapasowe.",
           "rest": " Eksport pakuje dziennik do jednego pliku i szyfruje go wybranym przez ciebie hasłem. Import działa w jednym z dwóch trybów - dopisanie (dopisuje zaimportowane wpisy do istniejącego dziennika) lub nadpisanie"
         },
         {
           "lead": "Automatyczne kopie.",
-          "rest": " Na Androidzie zaszyfrowane archiwum trafia co tydzień albo co miesiąc do wybranego folderu. Aplikacja pokazuje, kiedy ostatnia kopia się udała, a kiedy nie."
+          "rest": " Na Androidzie zaszyfrowana kopia zapasowa trafia co tydzień albo co miesiąc do wybranego folderu. Aplikacja pokazuje, kiedy ostatnia kopia się udała, a kiedy nie."
         },
         {
           "lead": "Przejście z Daylio.",
@@ -154,7 +154,7 @@
         },
         {
           "lead": "Działa bez sieci.",
-          "rest": " Po instalacji otworzysz dziennik także bez internetu."
+          "rest": " Po pierwszej wizycie otworzysz dziennik także bez internetu."
         }
       ]
     },
@@ -174,6 +174,18 @@
         {
           "lead": "Ponowna blokada.",
           "rest": " Dziennik może się blokować od razu po wyjściu z aplikacji, po minucie, pięciu minutach albo dopiero po ponownym uruchomieniu."
+        },
+        {
+          "lead": "Metadane zdjęć.",
+          "rest": " Gdy dodasz zdjęcie do dziennika, engender zapisze kopię bez informacji o miejscu zrobienia zdjęcia i o urządzeniu."
+        },
+        {
+          "lead": "Zrzuty i nagrania ekranu.",
+          "rest": " Na Androidzie włącz Blokuj zrzuty ekranu, żeby zablokować zrzuty i nagrania oraz ukryć podgląd dziennika na liście ostatnich aplikacji."
+        },
+        {
+          "lead": "Szyfrowanie.",
+          "rest": " engender szyfruje bazę dziennika losowym kluczem, a do szyfrowania zdjęć i nagrań używa AES-256-GCM. Na Androidzie klucz dziennika chroni Android Keystore."
         }
       ]
     },
@@ -198,6 +210,7 @@
   "installJournal": "Zainstaluj (PWA)",
   "acquisitionAndroid": "Aplikacja na Androida ma te same funkcje, co appka webowa. Poniżej są cztery miejsca pobrania; odnośniki pojawią się, gdy wydania będą dostępne.",
   "channelStatus": "Jeszcze niedostępne.",
+  "channelReleased": "Dostępne.",
   "channels": [
     {
       "name": "Aurora",
@@ -216,7 +229,6 @@
       "note": "Informuje Google, że masz w telefonie aplikację dla osób trans. Żadne ustawienie w engender tego nie zmieni."
     }
   ],
-  "signatureLead": "Podróbka może skopiować nazwę i ikonę, ale nie podpis. Prawdziwa aplikacja to dev.engender.app, a odcisk SHA-256 jej certyfikatu podpisu to:",
   "signatures": [
     {
       "source": "GitHub, Obtainium i F-Droid",
@@ -227,7 +239,6 @@
       "sha256": "8fa369eb5555ade56c58622738f4f3f6f79b74926ac042340374dc73c86f0f05"
     }
   ],
-  "signatureCheck": "Na telefonie porówna je za ciebie AppVerifier.",
   "sectionQuestions": "Pytania",
   "questions": [
     {
@@ -240,15 +251,15 @@
     },
     {
       "question": "Czy engender działa na iPhonie?",
-      "answer": "Aplikacji na iPhone'a nie ma i nie jest planowana. Jest aplikacja na Androida i wersja, którą otwiera się w przeglądarce."
+      "answer": "Tak, przez przeglądarkę. Aplikacji na iPhone'a nie ma i nie jest planowana, ale wersja webowa to w zasadzie ta sama aplikacja, z prawie tymi samymi funkcjami. Na sprzęcie Apple można ją otworzyć w Safari albo zainstalować jako PWA: Udostępnij, potem „Do ekranu początkowego”."
     },
     {
       "question": "Co, jeśli zgubię telefon albo zapomnę PIN-u?",
-      "answer": "Nie odzyskam ani dziennika, ani PIN-u. Dziennik ze zgubionego telefonu przepada, chyba że masz archiwum: zaszyfrowany plik wyeksportowany wcześniej i trzymany gdzie indziej. Na zapomniany PIN pomaga klucz odzyskiwania, ale trzeba go utworzyć zawczasu."
+      "answer": "Nie odzyskam ani dziennika, ani PIN-u. Dziennik ze zgubionego telefonu przepada, chyba że masz kopię zapasową: zaszyfrowany plik wyeksportowany wcześniej i trzymany gdzie indziej. Na zapomniany PIN pomaga klucz odzyskiwania, ale trzeba go utworzyć zawczasu."
     },
     {
       "question": "Czy engender potrzebuje internetu?",
-      "answer": "Nie. Aplikacja na Androida nawet nie prosi o dostęp do internetu. Wersja w przeglądarce pobiera się z serwera za pierwszym razem, a po instalacji otwiera się bez sieci."
+      "answer": "Nie. Aplikacja na Androida nawet nie prosi o dostęp do internetu. Wersja w przeglądarce pobiera się z serwera przy pierwszej wizycie, a potem otwiera się bez sieci, także bez instalacji."
     },
     {
       "question": "Czy engender udziela porad medycznych?",
@@ -258,11 +269,7 @@
   "sectionSupport": "Kto to robi",
   "support": [
     "Nazywam się Alicja Barankiewicz i na co dzień zajmuję się inżynierią danych w Warszawie. Prowadzę też nazwozbior.pl, wyszukiwarkę wszystkich imion z rejestru PESEL dla osób, które szukają imienia dla siebie.",
-    {
-      "lead": "Otwarty kod",
-      "rest": " engender jest wolnym oprogramowaniem na licencji GPLv3. Kod jest publiczny."
-    },
-    "Licencja pozwala ten kod uruchamiać, zmieniać i przekazywać dalej, i nie da się jej cofnąć. Jeśli przestanę, kod może przejąć ktoś inny, a twój dziennik ma udokumentowany format, a nie taki, który otwiera tylko ta jedna aplikacja."
+    "Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Są na twoim urządzeniu, a aplikacja na Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. W każdej chwili możesz wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON; zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są otwarte, więc każdy może postawić własną wersję aplikacji albo napisać narzędzie, które odczyta twoją kopię. Licencji GPLv3 nie da się cofnąć."
   ],
   "privacyPage": {
     "title": "Polityka prywatności",
@@ -376,7 +383,7 @@
           {
             "heading": "Instalacja",
             "paragraphs": [
-              "engender działa w przeglądarce albo jako aplikacja na Androida. W przeglądarce niczego nie pobierasz: otwierasz dziennik i piszesz. Możesz go zainstalować z menu przeglądarki, wtedy otwiera się we własnym oknie i działa bez internetu. Skąd pobrać aplikację na Androida, przeczytasz na stronie głównej.",
+              "engender działa w przeglądarce albo jako aplikacja na Androida. W przeglądarce niczego nie pobierasz: otwierasz dziennik i piszesz. Po pierwszej wizycie działa bez internetu, a z menu przeglądarki możesz go zainstalować, żeby otwierał się we własnym oknie. Skąd pobrać aplikację na Androida, przeczytasz na stronie głównej.",
               "Dziennik zostaje tam, gdzie go zaczniesz. Aplikacja na Androida i każda przeglądarka mają osobne dzienniki. Żeby przenieść dziennik, wyeksportuj kopię zapasową, a przy pierwszym uruchomieniu engender w nowym miejscu wybierz „Mam już kopię zapasową”."
             ]
           },
@@ -938,11 +945,11 @@
   "holds": [
     {
       "heading": "Dziennik",
-      "body": "Jak minął twój dzień. Nastrój, notatka, własne skale, tagi, zdjęcia, notatka głosowa i miejsce na ciele, w którym odczułeś dysforię albo euforię. Wymagany jest tylko nastrój."
+      "body": "Jak minął twój dzień. Nastrój, notatka, własne skale, tagi, zdjęcia, notatka głosowa i miejsce na ciele, w którym pojawiła się dysforia albo euforia. Aby dodać wpis, wystarczy zaznaczyć nastrój."
     },
     {
       "heading": "Statystyki",
-      "body": "Z dnia na dzień trudno zobaczyć, czy coś się zmienia. Patrząc na kilka miesięcy widać to od razu. Statystyki są właśnie po to - pozwalają spojrzeć na swój gender analitycznie, aby zrozumieć go jak najlepiej. Statystyki pozwalają na dostrzeżenie korelacji, np zależności poziomów dysforii od różnych czynników."
+      "body": "Z dnia na dzień trudno zobaczyć, czy coś się zmienia. Patrząc na kilka miesięcy widać to od razu. Statystyki są właśnie po to - pozwalają spojrzeć na swój gender analitycznie, aby zrozumieć go lepiej. Statystyki pozwalają na dostrzeżenie korelacji, np zależności poziomów dysforii od różnych czynników."
     },
     {
       "heading": "HRT",
@@ -966,7 +973,7 @@
     },
     {
       "heading": "Podsumowanie do lekarza",
-      "body": "Dawki, wyniki badań, skutki uboczne i zauważone zmiany na jednym wydruku na wizytę, za wybrany okres i tylko z wybranymi sekcjami."
+      "body": "Już nic nie umknie ci na wizycie u endo. Dawki, wyniki badań, skutki uboczne i zauważone zmiany pokażesz na jednym wydruku, za wybrany okres i tylko z tymi sekcjami, które wybierzesz."
     }
   ],
   "holdsAlso": "Poza tym: wyszukiwanie w notatkach i tagach, kamienie milowe z odliczaniem i rocznicami, listy do siebie, mapa kroków prawnych w Polsce z miejscem na własne, instytucje, w których po wyroku trzeba zmienić dane, czas noszenia bindera i tuckingu, sesje depilacji, kolejki do specjalistów, notatki o lekarzach, do których chodzisz, koszt każdej wizyty i recepty, przygotowanie do wizyty, Bezpieczna przestrzeń z dobrymi dniami i własną listą rzeczy, które pomagają, spis organizacji trans i telefonów zaufania dostępny bez internetu, jedna biblioteka zdjęć na wszystko i miejsce na skierowania i postanowienia sądu. Rok zapisków w Daylio da się zaimportować."

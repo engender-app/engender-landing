@@ -47,6 +47,7 @@ const SITE_NAME = { en: "engender", pl: "engender" };
     Play comes last. The copy says so out loud rather than leaving the position
     to carry it. */
 const CHANNELS = ["Aurora", "F-Droid", "Obtainium", "Google Play"];
+const RELEASES_URL = `${SOURCE_URL}/releases/latest`;
 
 /** What a reader sees of the acquisition section, per language. */
 const ACQUISITION = {
@@ -54,12 +55,14 @@ const ACQUISITION = {
     heading: "How to get it",
     action: "Start today",
     status: "Not available yet.",
+    released: "Released.",
     channelsPending: "each becomes a link as it goes live",
   },
   pl: {
     heading: "Jak pobrać",
     action: "Zacznij dziś",
     status: "Jeszcze niedostępne.",
+    released: "Dostępne.",
     channelsPending: "odnośniki pojawią się, gdy wydania będą dostępne",
   },
 };
@@ -494,10 +497,11 @@ for (const locale of ["en", "pl"]) {
         [
           JOURNAL_URL,
           JOURNAL_INSTALL_URL,
-          ...CHANNELS.map(() => `${base}/${locale}/`),
+          RELEASES_URL, // Obtainium, the one live channel
           SOURCE_URL,
           `${base}/${locale}/privacy/`,
           JOURNAL_URL,
+          RELEASES_URL, // its row in the channel list
         ],
         "main offered something besides the splash actions, the privacy page and Start journal",
       );
@@ -559,6 +563,17 @@ for (const locale of ["en", "pl"]) {
          `dev.barankiewicz.genderdiary` rather than to some other package. */
       for (const [index, name] of CHANNELS.entries()) {
         const entry = entries.nth(index);
+        if (name === "Obtainium") {
+          assert.ok(
+            (await entry.innerText()).includes(ACQUISITION[locale].released),
+            "Obtainium did not say it is released",
+          );
+          assert.equal(
+            await entry.getByRole("link").getAttribute("href"),
+            RELEASES_URL,
+          );
+          continue;
+        }
         const text = await entry.innerText();
         assert.ok(
           text.startsWith(name),
@@ -678,8 +693,10 @@ test("the site keeps to its own origin and its own storage", async () => {
     assert.deepEqual(outbound, [
       JOURNAL_URL,
       JOURNAL_INSTALL_URL,
+      RELEASES_URL,
       SOURCE_URL,
       JOURNAL_URL,
+      RELEASES_URL,
       SOURCE_URL,
     ]);
 
@@ -900,7 +917,7 @@ test("reduced motion disables the moving parts rather than shortening them", asy
       .getByRole("link", { name: ACQUISITION.en.action })
       .first();
     const channel = page
-      .getByRole("link", { name: CHANNELS[0], exact: true })
+      .getByRole("link", { name: "Obtainium", exact: true })
       .first();
 
     const animationOf = (locator) =>
@@ -2460,7 +2477,7 @@ test("structured data describes the app, and claims nothing the page does not", 
             url: JOURNAL_URL,
             description: DESCRIPTIONS[`/${locale}/`],
             inLanguage: ["en", "pl"],
-            operatingSystem: "Web browser",
+            operatingSystem: "Web browser, Android",
             isAccessibleForFree: true,
             license: "https://www.gnu.org/licenses/gpl-3.0.html",
             sameAs: [SOURCE_URL],
