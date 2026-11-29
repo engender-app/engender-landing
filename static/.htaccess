@@ -1,3 +1,28 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteOptions AllowNoSlash
+
+  # Only the public landing hosts share these redirects. Leave ACME validation
+  # on the host that received it so certificates can be issued and renewed.
+  RewriteCond %{HTTP_HOST} !^(?:(?:www\.)?engender\.app|genderdiary\.barankiewicz\.dev)(?::[0-9]+)?$ [NC]
+  RewriteRule ^ - [L]
+  RewriteRule ^\.well-known/acme-challenge/ - [L]
+
+  # Redirect a requested index file without catching Apache's internal
+  # DirectoryIndex lookup. Do this before redirecting the scheme or host.
+  RewriteCond %{THE_REQUEST} "\s/+[^?\s]*[^/?\s][?\s]"
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^(.*/)?index\.html$ https://engender.app/$1 [R=301,L]
+
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*[^/])$ https://engender.app/$1/ [R=301,L]
+
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} !^engender\.app(?::443)?$ [NC]
+  RewriteCond %{THE_REQUEST} "\s(/[^?\s]*)[?\s]"
+  RewriteRule ^ https://engender.app%1 [R=301,L,NE]
+</IfModule>
+
 # Ticket 11. lh.pl is Apache managed hosting with no shell and no vhost of our
 # own, so this file is the only place the site can ask for a response header.
 # It is a request, not a guarantee: mod_headers can be off on a shared account,
