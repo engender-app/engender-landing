@@ -4,7 +4,7 @@
 
   # Only the public landing hosts share these redirects. Leave ACME validation
   # on the host that received it so certificates can be issued and renewed.
-  RewriteCond %{HTTP_HOST} !^(?:(?:www\.)?engender\.app|genderdiary\.barankiewicz\.dev)(?::[0-9]+)?$ [NC]
+  RewriteCond %{HTTP_HOST} !^(?:www\.)?(?:engender\.app|gender-?diary\.barankiewicz\.dev)(?::[0-9]+)?$ [NC]
   RewriteRule ^ - [L]
   RewriteRule ^\.well-known/acme-challenge/ - [L]
 
