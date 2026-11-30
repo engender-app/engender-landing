@@ -14,6 +14,10 @@ const origin = process.argv[2] ?? 'http://localhost:5199';
    Journal revision without re-shooting the other from it. */
 const only = process.argv[3];
 const out = fileURLToPath(new URL('../static/screens/', import.meta.url));
+/* Each crop's pixel size, which the page gives its <img> so the browser keeps
+   the right box before a lazy crop arrives. */
+const cropSizesFile = fileURLToPath(new URL('../src/lib/cellShots.json', import.meta.url));
+const cropSizes = { en: {}, pl: {} };
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const screens = [
   ['home', '/', '[data-home-hello]'],
@@ -36,7 +40,7 @@ const screens = [
    first player does. The page sets each crop in a panel of the app's
    background, so crops of different heights still line up in a row. Voice is
    the tour's compare screen, so it takes the same steps to reach the pair. */
-const CROP_MARGIN = 12;
+const CROP_MARGIN = 6;
 const crops = [
   ['journal', '/entry/new/today?seedMood=4', '[data-entry-step="today"]'],
   ['lookback', '/stats', '[data-lookback-readings]', ['[data-reading="body-map"]', 0]],
@@ -221,6 +225,7 @@ try {
       const clip = { x: 0, y: top, width: 432, height: Math.round(bottom) + CROP_MARGIN - top };
       const png = `${out}${locale}-cell-${name}.png`;
       await capture(page, png, clip);
+      cropSizes[locale][name] = [clip.width * 2, clip.height * 2];
       assert.deepEqual(errors, [], `${locale}/cell-${name}: page errors`);
       await run('cwebp', ['-quiet', '-q', '88', '-m', '6', png, '-o', `${out}${locale}-cell-${name}.webp`]);
       await unlink(png);
@@ -228,6 +233,7 @@ try {
     }
     await context.close();
   }
+  if (crops.length) await writeFile(cropSizesFile, `${JSON.stringify(cropSizes, null, 2)}\n`);
 } finally {
   await browser.close();
 }

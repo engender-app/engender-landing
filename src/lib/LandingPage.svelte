@@ -7,6 +7,7 @@
   import { FLAGS } from '$lib/flags';
   import { flagCycle } from '$lib/flagCycle.svelte';
   import { APP_ICONS, inkOn, type AppIcon } from '$lib/appIcons';
+  import CELL_SHOT_SIZES from '$lib/cellShots.json';
   import { JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, SOURCE_URL, messages, pathFor, type Locale } from '$lib/site';
 
   let { locale }: { locale: Locale } = $props();
@@ -67,6 +68,11 @@
     { icon: 'waveform', shot: 'voice' },
     { icon: 'share', shot: 'summary' },
   ];
+  /* The panel every crop sits in is the tallest crop's shape, across both
+     languages, so a row of cells lines up whichever one is tallest. */
+  const SHOT_PANEL = Math.max(
+    ...Object.values(CELL_SHOT_SIZES).flatMap((sizes) => Object.values(sizes).map(([w, h]) => h / w)),
+  );
   const GROUP_FRAMES: Record<string, number[]> = {
     keeping: [7],
   };
@@ -251,9 +257,10 @@
     </div>
     <!-- What a reader came looking for, in the order Alicja gave (ticket
          10), rather than the app's own information architecture. -->
-    <ul class="holds cells">
+    <ul class="holds cells" style:--shot-panel={1 / SHOT_PANEL}>
       {#each m.holds as hold, index (hold.heading)}
         {@const fill = flagCycle.flag.stripes[index % flagCycle.flag.stripes.length]}
+        {@const [shotWidth, shotHeight] = CELL_SHOT_SIZES[locale][CELLS[index].shot as keyof (typeof CELL_SHOT_SIZES)['en']]}
         <li class="wipe" style:--reveal-index={index}>
           <!-- The block the app's More hub sets a row's icon on: a stripe of
                the live flag, a different one along the row the way the
@@ -277,8 +284,8 @@
             <img
               src="/screens/{locale}-cell-{CELLS[index].shot}.webp"
               alt={hold.alt}
-              width="864"
-              height="800"
+              width={shotWidth}
+              height={shotHeight}
               loading="lazy"
             />
           </div>
@@ -1187,7 +1194,7 @@
      light app in either theme, so this is the app's colour, not a token of
      this site's. */
   .cell-shot {
-    aspect-ratio: 864 / 800;
+    aspect-ratio: var(--shot-panel);
     margin-bottom: 1rem;
     border-radius: var(--r-block);
     border: 1px solid var(--outline);
@@ -1515,6 +1522,16 @@
     .cells,
     .frames {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* One cell to a row has no row to line up with, so a crop takes its own
+       height instead of padding out to the tallest one's. */
+    .cell-shot {
+      aspect-ratio: auto;
+    }
+
+    .cell-shot img {
+      height: auto;
     }
 
     /* Seven frames one above another would be a wall of empty phones, so the
