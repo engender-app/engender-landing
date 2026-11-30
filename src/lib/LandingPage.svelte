@@ -6,6 +6,8 @@
   import Mark from '$lib/Mark.svelte';
   import { FLAGS } from '$lib/flags';
   import { flagCycle } from '$lib/flagCycle.svelte';
+  import { APP_ICONS, type AppIcon } from '$lib/appIcons';
+  import CELL_SHOT_SIZES from '$lib/cellShots.json';
   import { JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, SOURCE_URL, messages, pathFor, type Locale } from '$lib/site';
 
   let { locale }: { locale: Locale } = $props();
@@ -52,6 +54,41 @@
      it proves. */
   const TOUR_FRAMES = [0, 1, 2, 3, 4, 5, 8, 6];
   const TOUR_SCREENS = ['home', 'entry', 'month', 'day', 'search', 'scale', 'milestones', 'export', 'voice'];
+  /* A lazy crop can arrive after its card has been revealed, and painting it
+     then would swap the empty panel for the picture in one frame. One that has
+     not arrived by hydration waits transparent and fades in when it does;
+     without scripting nothing is held back, and the picture shows as it loads.
+     On the panel rather than the <img>: an action on an <img> makes Svelte
+     render inline onload and onerror attributes, which this site's policy
+     refuses. */
+  function fadeInOnLoad(panel: HTMLElement) {
+    const image = panel.querySelector('img');
+    if (!image || image.complete) return;
+    image.dataset.pending = '';
+    const arrive = () => delete image.dataset.pending;
+    image.addEventListener('load', arrive, { once: true });
+    image.addEventListener('error', arrive, { once: true });
+  }
+
+  /* By index into `m.holds`: the icon the app gives each cell's area, and the
+     crop of its screen that scripts/capture-landing-screens.mjs takes under
+     that name. The cells show what each area looks like rather than only
+     saying it (Alicja, 2026-11-30). */
+  const CELLS: { icon: AppIcon; shot: keyof (typeof CELL_SHOT_SIZES)['en'] }[] = [
+    { icon: 'calendar', shot: 'journal' },
+    { icon: 'stats', shot: 'lookback' },
+    { icon: 'pill', shot: 'hrt' },
+    { icon: 'clipboard', shot: 'surgeries' },
+    { icon: 'hanger', shot: 'tryouts' },
+    { icon: 'summit', shot: 'eras' },
+    { icon: 'waveform', shot: 'voice' },
+    { icon: 'share', shot: 'summary' },
+  ];
+  /* The panel every crop sits in is the tallest crop's shape, across both
+     languages, so a row of cells lines up whichever one is tallest. */
+  const SHOT_PANEL = Math.max(
+    ...Object.values(CELL_SHOT_SIZES).flatMap((sizes) => Object.values(sizes).map(([w, h]) => h / w)),
+  );
   const GROUP_FRAMES: Record<string, number[]> = {
     keeping: [7],
   };
@@ -236,10 +273,27 @@
     </div>
     <!-- What a reader came looking for, in the order Alicja gave (ticket
          10), rather than the app's own information architecture. -->
-    <ul class="holds cells">
+    <ul class="holds cells" style:--shot-panel={1 / SHOT_PANEL}>
       {#each m.holds as hold, index (hold.heading)}
+        {@const [shotWidth, shotHeight] = CELL_SHOT_SIZES[locale][CELLS[index].shot]}
         <li class="wipe" style:--reveal-index={index}>
-          <h3 class="cell-head">{hold.heading}</h3>
+          <div class="cell-title">
+            <span class="cell-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                {@html APP_ICONS[CELLS[index].icon]}
+              </svg>
+            </span>
+            <h3 class="cell-head">{hold.heading}</h3>
+          </div>
+          <div class="cell-shot" use:fadeInOnLoad>
+            <img
+              src="/screens/{locale}-cell-{CELLS[index].shot}.webp"
+              alt={hold.alt}
+              width={shotWidth}
+              height={shotHeight}
+              loading="lazy"
+            />
+          </div>
           <p>{hold.body}</p>
         </li>
       {/each}
@@ -1108,10 +1162,64 @@
     color: var(--text-2);
   }
 
+  .cell-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
+  }
+
+  /* The app's .kit-row-ico at its 36px and 6px, without the block of colour:
+     the glyph in the text's ink inside a hairline edge (Alicja, 2026-11-30). */
+  .cell-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    box-sizing: border-box;
+    border-radius: var(--r-block);
+    border: 1px solid var(--outline);
+    color: var(--text);
+  }
+
+  .cell-icon svg {
+    display: block;
+  }
+
+  /* Every crop sits in a panel of the same shape, the tallest crop's, filled
+     with the app's own light paper so a shorter crop reads as the same screen
+     with room around it rather than as a smaller picture. The crops are of the
+     light app in either theme, so this is the app's colour, not a token of
+     this site's. */
+  .cell-shot {
+    aspect-ratio: var(--shot-panel);
+    margin-bottom: 1rem;
+    border-radius: var(--r-block);
+    border: 1px solid var(--outline);
+    background: #f4f8fb;
+    overflow: clip;
+  }
+
+  .cell-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity var(--dur-motif) var(--ease-out);
+  }
+
+  /* Hidden at once, faded only on the way in: the transition belongs to the
+     state the crop arrives in, not to the one it is held in. */
+  .cell-shot img:global([data-pending]) {
+    opacity: 0;
+    transition: none;
+  }
+
   /* A content title, so the body face at its bold weight, the same treatment
      a frame's caption title and a channel's name get. */
   .cells .cell-head {
-    margin: 0 0 0.5rem;
+    margin: 0;
     font-family: var(--font-body);
     font-size: 1.125rem;
     font-weight: var(--weight-bold);
@@ -1421,6 +1529,16 @@
     .cells,
     .frames {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* One cell to a row has no row to line up with, so a crop takes its own
+       height instead of padding out to the tallest one's. */
+    .cell-shot {
+      aspect-ratio: auto;
+    }
+
+    .cell-shot img {
+      height: auto;
     }
 
     /* Seven frames one above another would be a wall of empty phones, so the

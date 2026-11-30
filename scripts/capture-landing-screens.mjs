@@ -10,7 +10,14 @@ import { demoTime, startDemoTimer, toggleDosePanel } from './demo-live-panels.mj
 
 const run = promisify(execFile);
 const origin = process.argv[2] ?? 'http://localhost:5199';
+/* `tour`, `crops` or both when left out, so one set can be refreshed from a
+   Journal revision without re-shooting the other from it. */
+const only = process.argv[3];
 const out = fileURLToPath(new URL('../static/screens/', import.meta.url));
+/* Each crop's pixel size, which the page gives its <img> so the browser keeps
+   the right box before a lazy crop arrives. */
+const cropSizesFile = fileURLToPath(new URL('../src/lib/cellShots.json', import.meta.url));
+const cropSizes = { en: {}, pl: {} };
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const screens = [
   ['home', '/', '[data-home-hello]'],
@@ -22,7 +29,27 @@ const screens = [
   ['milestones', '/transition/milestones', '.screen'],
   ['export', '/settings/export', '[data-export]'],
   ['voice', '/voice?tab=compare', '[data-voice-cell]'],
-];
+].filter(() => only !== 'crops');
+
+/* One detail per Features cell, shot at the full 432px width of the phone so
+   the screen's own margins frame it: the cell's name, its route, the element
+   the detail starts at, and where it ends - the bottom of the nth match of a
+   selector, so a crop ends on a whole element in both languages however their
+   words wrap, or the start element's own bottom when left out. The page sets
+   each crop in a panel of the app's background, so crops of different heights
+   still line up in a row. Voice is the pitch of every benchmark over time,
+   where the tour shows one pair of takes. */
+const CROP_MARGIN = 6;
+const crops = [
+  ['journal', '/entry/new/today?seedMood=4', '[data-entry-step="today"]'],
+  ['lookback', '/stats', '[data-lookback-readings]', ['[data-reading="body-map"]', 0]],
+  ['hrt', '/care', '[data-care-rail]', ['[data-care-lane]', 1]],
+  ['surgeries', '/health/surgery', '[data-procedure-card][data-phase="pre_op"]'],
+  ['tryouts', '/transition/tryouts', '[data-tryout-card]'],
+  ['eras', '/transition/milestones', '[data-milestone-rail]', ['[data-tl-item]', 1]],
+  ['voice', '/voice?tab=compare', '[data-chart-card^="voice-benchmark"]'],
+  ['summary', '/health/clinician-summary', '[data-dossier-section="regimen"]', ['[data-dossier-section="regimen"] tbody tr', 0]],
+].filter(() => only !== 'tour');
 
 async function open(page, route, locale) {
   const response = await page.goto(`${origin}${route}`, { waitUntil: 'networkidle' });
@@ -32,7 +59,7 @@ async function open(page, route, locale) {
   await page.locator('[data-hide-demo-bar]').click();
 }
 
-async function capture(page, path) {
+async function capture(page, path, clip) {
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].map((image) => image.decode()));
@@ -68,9 +95,9 @@ async function capture(page, path) {
     previous = state.boxes;
     if (!state.moving && !state.loading && Date.now() - stillSince >= 700) {
       assert.deepEqual(state.warnings, [], `${path}: visible warnings`);
-      const first = await page.screenshot({ caret: 'hide' });
+      const first = await page.screenshot({ caret: 'hide', clip });
       await pause(500);
-      const second = await page.screenshot({ caret: 'hide' });
+      const second = await page.screenshot({ caret: 'hide', clip });
       if (first.equals(second)) {
         await writeFile(path, second);
         return;
@@ -171,8 +198,38 @@ try {
         await page.waitForURL((url) => !url.pathname.startsWith('/entry/'));
       }
     }
+    for (const [name, route, start, end] of crops) {
+      await open(page, route, locale);
+      if (name === 'journal') {
+        for (const slider of await page.locator('.dim-slider [role="slider"]').all()) await slider.press('ArrowRight');
+      }
+      const target = page.locator(start).first();
+      await target.waitFor();
+      // Top first rather than centred, so a long section still starts on
+      // screen; the step back keeps it clear of the screen's sticky header.
+      await target.evaluate((node) => {
+        node.scrollIntoView({ block: 'start' });
+        document.querySelector('[data-app-scroll-region]')?.scrollBy(0, -120);
+      });
+      await page.locator('[data-toast]').waitFor({ state: 'detached', timeout: 15000 });
+      await pause(300);
+      const box = await target.boundingBox();
+      const bottom = end
+        ? await page.locator(end[0]).nth(end[1]).boundingBox().then((last) => last.y + last.height)
+        : box.y + box.height;
+      const top = Math.round(box.y) - CROP_MARGIN;
+      const clip = { x: 0, y: top, width: 432, height: Math.round(bottom) + CROP_MARGIN - top };
+      const png = `${out}${locale}-cell-${name}.png`;
+      await capture(page, png, clip);
+      cropSizes[locale][name] = [clip.width * 2, clip.height * 2];
+      assert.deepEqual(errors, [], `${locale}/cell-${name}: page errors`);
+      await run('cwebp', ['-quiet', '-q', '88', '-m', '6', png, '-o', `${out}${locale}-cell-${name}.webp`]);
+      await unlink(png);
+      console.log(`${locale}/cell-${name}`);
+    }
     await context.close();
   }
+  if (crops.length) await writeFile(cropSizesFile, `${JSON.stringify(cropSizes, null, 2)}\n`);
 } finally {
   await browser.close();
 }

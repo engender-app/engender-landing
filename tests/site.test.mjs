@@ -3456,6 +3456,95 @@ test("the frames wear the live flag, a different stripe each", async () => {
   }
 });
 
+/** The Features cells, in the order the catalogue lists them, by the name
+    their crop is captured under (scripts/capture-landing-screens.mjs). */
+const CELL_SHOTS = ["journal", "lookback", "hrt", "surgeries", "tryouts", "eras", "voice", "summary"];
+
+test("every Features cell shows its app icon and a detail of its screen", async () => {
+  /* Alicja asked for the cells to show what the app does rather than only
+     say it (2026-11-30): each carries the icon the app gives that area in its
+     More hub or tab bar, in an outlined box with no fill, and a crop of that
+     area's screen. */
+  const { context, page } = await visitor({});
+  try {
+    for (const locale of ["en", "pl"]) {
+      await page.goto(`${base}/${locale}/`);
+      await page.waitForLoadState("networkidle");
+      const cells = page.locator(".holds > li");
+      assert.equal(await cells.count(), CELL_SHOTS.length, `${locale}: the cells and their crops do not pair up`);
+
+      const found = await cells.evaluateAll((nodes) =>
+        nodes.map((cell) => {
+          const tile = cell.querySelector(".cell-icon");
+          const image = cell.querySelector(".cell-shot img");
+          return {
+            heading: cell.querySelector(".cell-head")?.textContent.trim(),
+            glyph: Boolean(tile?.querySelector("svg path, svg rect, svg circle")),
+            fill: tile && getComputedStyle(tile).backgroundColor,
+            ink: tile && getComputedStyle(tile.querySelector("svg")).stroke,
+            paper: getComputedStyle(document.body).backgroundColor,
+            src: image && new URL(image.src).pathname,
+            alt: image?.alt.trim(),
+          };
+        }),
+      );
+
+      const parse = (colour) => colour.match(/[\d.]+/g).slice(0, 3).map(Number);
+      const channel = (n) => {
+        const v = n / 255;
+        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+      };
+      const luminance = ([r, g, b]) => 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+      for (const [at, cell] of found.entries()) {
+        assert.ok(cell.glyph, `${locale} ${cell.heading}: no icon`);
+        assert.match(cell.fill, /^rgba\(0, 0, 0, 0\)$|transparent/, `${locale} ${cell.heading}: the icon sits on a fill`);
+        const [bright, dark] = [luminance(parse(cell.ink)), luminance(parse(cell.paper))].sort((a, b) => b - a);
+        const ratio = (bright + 0.05) / (dark + 0.05);
+        /* An icon is a graphic, so 3:1 is its floor. */
+        assert.ok(ratio >= 3, `${locale} ${cell.heading}: the icon is ${ratio.toFixed(2)}:1 on the page`);
+
+        assert.equal(cell.src, `/screens/${locale}-cell-${CELL_SHOTS[at]}.webp`, `${locale} ${cell.heading}: wrong crop`);
+        assert.ok(cell.alt && cell.alt !== cell.heading, `${locale} ${cell.heading}: the crop has no description of its own`);
+        const response = await page.request.get(base + cell.src);
+        assert.equal(response.status(), 200, `${locale} ${cell.heading}: the crop is not in the build`);
+        assert.equal(response.headers()["content-type"], "image/webp");
+      }
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test("a cell crop that arrives late fades in rather than appearing in one frame", async () => {
+  /* The crops load lazily, so on a slow line one can arrive after its card
+     has been revealed. It has to wait transparent and then fade, never swap
+     the empty panel for the picture in a single frame. */
+  const { context, page } = await visitor({});
+  try {
+    let release;
+    const held = new Promise((resolve) => (release = resolve));
+    await page.route("**/screens/en-cell-journal.webp", async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto(`${base}/en/`);
+    const image = page.locator(".holds > li").first().locator(".cell-shot img");
+    await image.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector(".holds .cell-shot img")?.hasAttribute("data-pending"));
+    assert.equal(await image.evaluate((node) => getComputedStyle(node).opacity), "0", "a crop still on its way is already showing");
+
+    release();
+    await page.waitForFunction(() => !document.querySelector(".holds .cell-shot img").hasAttribute("data-pending"));
+    const travel = await image.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { property: style.transitionProperty, ms: Number.parseFloat(style.transitionDuration) * 1000 };
+    });
+    assert.ok(travel.property.includes("opacity") && travel.ms >= 100, `the crop arrives in ${travel.ms}ms on ${travel.property}`);
+  } finally {
+    await context.close();
+  }
+});
+
 test("the motif cycles the flags, and stops only when the tab is hidden", async () => {
   /* The ambient loop. It is the one thing on this page that moves while a
      reader does nothing, so if it silently stopped nothing else would say so.
