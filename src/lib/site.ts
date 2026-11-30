@@ -162,23 +162,17 @@ export function metaDescriptionFor(locale: Locale, page: Page): string {
   return m.guide.chapters[page.slice('guide-'.length) as GuideChapter].description;
 }
 
-/** The picture a link preview shows, one file for every page and both
-    languages, served from this origin like every other asset here.
-
-    It carries the wordmark over the site's own aurora, and no words beyond
-    the name. A preview is the one surface somebody did not choose to look at:
-    it turns up in a group chat, on a timeline, next to a message in a
-    notification, and a card that spelled out what the app is for would say it
-    to whoever is looking at that screen (spec story 37). What the app is goes
-    in `og:description`, which is the part a person who shares the link is
-    choosing to send. That is spec story 31 partly traded for story 37, and it
-    is written up on the ticket rather than settled quietly here.
-
-    `scripts/social-card.mjs` renders the file and the PNG is committed, so a
-    build needs no browser and the picture cannot change without somebody
-    looking at it. The dimensions below are the ones the file actually has,
-    and a test reads them back out of it. */
-export const SOCIAL_CARD = { path: '/social-card.png', width: 1200, height: 630 } as const;
+/** The picture a link preview shows: the app's Play Store feature graphic,
+    one per language, copied in from `fastlane/metadata/android/<locale>/
+    images/featureGraphic.png` in the Journal repository. A shared link and
+    the store listing then show the same picture with the same line. Copy
+    them across again when the store graphic changes; a test reads the
+    dimensions below back out of both files. */
+export const SOCIAL_CARD = {
+  path: (locale: Locale) => `/social-card-${locale}.png`,
+  width: 1024,
+  height: 500,
+} as const;
 
 /** `og:locale` wants a language and a region, unlike `hreflang`, which is
     happy with a language. British English, because that is what the copy is
@@ -212,7 +206,7 @@ export function socialTags(preview: {
     'og:url': preview.url,
     'og:locale': OG_LOCALES[preview.locale],
     'og:locale:alternate': OG_LOCALES[OTHER_LOCALE[preview.locale]],
-    'og:image': SITE_ORIGIN + SOCIAL_CARD.path,
+    'og:image': SITE_ORIGIN + SOCIAL_CARD.path(preview.locale),
     'og:image:width': String(SOCIAL_CARD.width),
     'og:image:height': String(SOCIAL_CARD.height),
     'og:image:alt': messages[preview.locale].meta.cardAlt,
