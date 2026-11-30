@@ -10,6 +10,9 @@ import { demoTime, startDemoTimer, toggleDosePanel } from './demo-live-panels.mj
 
 const run = promisify(execFile);
 const origin = process.argv[2] ?? 'http://localhost:5199';
+/* `tour`, `crops` or both when left out, so one set can be refreshed from a
+   Journal revision without re-shooting the other from it. */
+const only = process.argv[3];
 const out = fileURLToPath(new URL('../static/screens/', import.meta.url));
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const screens = [
@@ -22,7 +25,25 @@ const screens = [
   ['milestones', '/transition/milestones', '.screen'],
   ['export', '/settings/export', '[data-export]'],
   ['voice', '/voice?tab=compare', '[data-voice-cell]'],
-];
+].filter(() => only !== 'crops');
+
+/* One detail per Features cell, shot at the full 432px width of the phone so
+   the screen's own margins frame it: the cell's name, its route, the element
+   the detail starts at and how far down it runs, ending on a whole element so
+   nothing is cut in half. The page sets each crop in a panel of the app's
+   background, so crops of different heights still line up in a row. Voice is
+   the tour's compare screen, so it takes the same steps to reach the pair. */
+const CROP_MARGIN = 12;
+const crops = [
+  ['journal', '/entry/new/today?seedMood=4', '[data-entry-step="today"]', 357],
+  ['lookback', '/stats', '[data-lookback-readings]', 351],
+  ['hrt', '/care', '[data-care-rail]', 376],
+  ['surgeries', '/health/surgery', '[data-procedure-card][data-phase="pre_op"]', 221],
+  ['tryouts', '/transition/tryouts', '[data-tryout-card]', 245],
+  ['eras', '/transition/milestones', '[data-milestone-rail]', 286],
+  ['voice', '/voice?tab=compare', '[data-vc-pair]', 270],
+  ['summary', '/health/clinician-summary', '[data-dossier-part="demographics"]', 196],
+].filter(() => only !== 'tour');
 
 async function open(page, route, locale) {
   const response = await page.goto(`${origin}${route}`, { waitUntil: 'networkidle' });
@@ -32,7 +53,16 @@ async function open(page, route, locale) {
   await page.locator('[data-hide-demo-bar]').click();
 }
 
-async function capture(page, path) {
+/* The last two takes side by side, as the tour and the Voice crop show them. */
+async function comparePair(page) {
+  const takes = page.locator('[data-voice-cell] .kit-row-main');
+  await takes.nth((await takes.count()) - 2).click();
+  await takes.last().click();
+  await page.locator('[data-compare]').click();
+  await page.locator('[data-vc-pair]').waitFor();
+}
+
+async function capture(page, path, clip) {
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].map((image) => image.decode()));
@@ -68,9 +98,9 @@ async function capture(page, path) {
     previous = state.boxes;
     if (!state.moving && !state.loading && Date.now() - stillSince >= 700) {
       assert.deepEqual(state.warnings, [], `${path}: visible warnings`);
-      const first = await page.screenshot({ caret: 'hide' });
+      const first = await page.screenshot({ caret: 'hide', clip });
       await pause(500);
-      const second = await page.screenshot({ caret: 'hide' });
+      const second = await page.screenshot({ caret: 'hide', clip });
       if (first.equals(second)) {
         await writeFile(path, second);
         return;
@@ -138,11 +168,7 @@ try {
       if (name === 'day') assert.equal(await page.locator('[data-entry-card]').count(), 2);
       if (name === 'scale') await page.locator('[data-chart-picker="stats-metric"]').selectOption('euphoria_dysphoria');
       if (name === 'voice') {
-        const takes = page.locator('[data-voice-cell] .kit-row-main');
-        await takes.nth((await takes.count()) - 2).click();
-        await takes.last().click();
-        await page.locator('[data-compare]').click();
-        await page.locator('[data-vc-pair]').waitFor();
+        await comparePair(page);
         await page.locator('.screen').evaluate((node) => node.scrollIntoView({ block: 'start' }));
       }
       await page.locator('[data-toast]').waitFor({ state: 'detached', timeout: 15000 });
@@ -170,6 +196,26 @@ try {
         await page.locator('[data-save]').click();
         await page.waitForURL((url) => !url.pathname.startsWith('/entry/'));
       }
+    }
+    for (const [name, route, start, span] of crops) {
+      await open(page, route, locale);
+      if (name === 'journal') {
+        for (const slider of await page.locator('.dim-slider [role="slider"]').all()) await slider.press('ArrowRight');
+      }
+      if (name === 'voice') await comparePair(page);
+      const target = page.locator(start).first();
+      await target.waitFor();
+      await target.evaluate((node) => node.scrollIntoView({ block: 'center' }));
+      await page.locator('[data-toast]').waitFor({ state: 'detached', timeout: 15000 });
+      await pause(300);
+      const box = await target.boundingBox();
+      const clip = { x: 0, y: Math.round(box.y) - CROP_MARGIN, width: 432, height: span + 2 * CROP_MARGIN };
+      const png = `${out}${locale}-cell-${name}.png`;
+      await capture(page, png, clip);
+      assert.deepEqual(errors, [], `${locale}/cell-${name}: page errors`);
+      await run('cwebp', ['-quiet', '-q', '88', '-m', '6', png, '-o', `${out}${locale}-cell-${name}.webp`]);
+      await unlink(png);
+      console.log(`${locale}/cell-${name}`);
     }
     await context.close();
   }
