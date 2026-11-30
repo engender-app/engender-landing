@@ -54,11 +54,27 @@
      it proves. */
   const TOUR_FRAMES = [0, 1, 2, 3, 4, 5, 8, 6];
   const TOUR_SCREENS = ['home', 'entry', 'month', 'day', 'search', 'scale', 'milestones', 'export', 'voice'];
+  /* A lazy crop can arrive after its card has been revealed, and painting it
+     then would swap the empty panel for the picture in one frame. One that has
+     not arrived by hydration waits transparent and fades in when it does;
+     without scripting nothing is held back, and the picture shows as it loads.
+     On the panel rather than the <img>: an action on an <img> makes Svelte
+     render inline onload and onerror attributes, which this site's policy
+     refuses. */
+  function fadeInOnLoad(panel: HTMLElement) {
+    const image = panel.querySelector('img');
+    if (!image || image.complete) return;
+    image.dataset.pending = '';
+    const arrive = () => delete image.dataset.pending;
+    image.addEventListener('load', arrive, { once: true });
+    image.addEventListener('error', arrive, { once: true });
+  }
+
   /* By index into `m.holds`: the icon the app gives each cell's area, and the
      crop of its screen that scripts/capture-landing-screens.mjs takes under
      that name. The cells show what each area looks like rather than only
      saying it (Alicja, 2026-11-30). */
-  const CELLS: { icon: AppIcon; shot: string }[] = [
+  const CELLS: { icon: AppIcon; shot: keyof (typeof CELL_SHOT_SIZES)['en'] }[] = [
     { icon: 'calendar', shot: 'journal' },
     { icon: 'stats', shot: 'lookback' },
     { icon: 'pill', shot: 'hrt' },
@@ -260,7 +276,7 @@
     <ul class="holds cells" style:--shot-panel={1 / SHOT_PANEL}>
       {#each m.holds as hold, index (hold.heading)}
         {@const fill = flagCycle.flag.stripes[index % flagCycle.flag.stripes.length]}
-        {@const [shotWidth, shotHeight] = CELL_SHOT_SIZES[locale][CELLS[index].shot as keyof (typeof CELL_SHOT_SIZES)['en']]}
+        {@const [shotWidth, shotHeight] = CELL_SHOT_SIZES[locale][CELLS[index].shot]}
         <li class="wipe" style:--reveal-index={index}>
           <!-- The block the app's More hub sets a row's icon on: a stripe of
                the live flag, a different one along the row the way the
@@ -280,7 +296,7 @@
             </span>
             <h3 class="cell-head">{hold.heading}</h3>
           </div>
-          <div class="cell-shot">
+          <div class="cell-shot" use:fadeInOnLoad>
             <img
               src="/screens/{locale}-cell-{CELLS[index].shot}.webp"
               alt={hold.alt}
@@ -1207,6 +1223,14 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+    transition: opacity var(--dur-motif) var(--ease-out);
+  }
+
+  /* Hidden at once, faded only on the way in: the transition belongs to the
+     state the crop arrives in, not to the one it is held in. */
+  .cell-shot img:global([data-pending]) {
+    opacity: 0;
+    transition: none;
   }
 
   /* A content title, so the body face at its bold weight, the same treatment

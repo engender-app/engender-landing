@@ -1,10 +1,10 @@
 /** The icons the Journal draws for the areas the Features cells name, copied
     path for path from its src/lib/components/icons.ts at v111 (28632cd7f).
     Each is the one the app puts on that area's row in the More hub, or on its
-    tab for Journal and Look back, and on the Care row for the clinician
-    summary, which has no hub row of its own. A 24-unit grid, stroked at 2 in
-    the current colour, as the app renders them. Copy them across again when
-    the app redraws one. */
+    tab for Journal and Look back. The clinician summary has no hub row of its
+    own, so it takes the icon of its row on the Meds screen. A 24-unit grid,
+    stroked at 2, as the app renders them. Copy them across again when the app
+    redraws one. */
 export const APP_ICONS = {
   calendar: '<rect x="4" y="5.6" width="16" height="14.4" rx="2"/><path d="M8.5 4v3.2M15.5 4v3.2"/><path d="M4 10.6h16"/>',
   stats: '<path d="M4.8 19.6V7.6M11.8 19.6V3.6M18.8 19.6V5.6"/>',

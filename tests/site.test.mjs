@@ -3519,6 +3519,36 @@ test("every Features cell shows its app icon and a detail of its screen", async 
   }
 });
 
+test("a cell crop that arrives late fades in rather than appearing in one frame", async () => {
+  /* The crops load lazily, so on a slow line one can arrive after its card
+     has been revealed. It has to wait transparent and then fade, never swap
+     the empty panel for the picture in a single frame. */
+  const { context, page } = await visitor({});
+  try {
+    let release;
+    const held = new Promise((resolve) => (release = resolve));
+    await page.route("**/screens/en-cell-journal.webp", async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto(`${base}/en/`);
+    const image = page.locator(".holds > li").first().locator(".cell-shot img");
+    await image.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector(".holds .cell-shot img")?.hasAttribute("data-pending"));
+    assert.equal(await image.evaluate((node) => getComputedStyle(node).opacity), "0", "a crop still on its way is already showing");
+
+    release();
+    await page.waitForFunction(() => !document.querySelector(".holds .cell-shot img").hasAttribute("data-pending"));
+    const travel = await image.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { property: style.transitionProperty, ms: Number.parseFloat(style.transitionDuration) * 1000 };
+    });
+    assert.ok(travel.property.includes("opacity") && travel.ms >= 100, `the crop arrives in ${travel.ms}ms on ${travel.property}`);
+  } finally {
+    await context.close();
+  }
+});
+
 test("the motif cycles the flags, and stops only when the tab is hidden", async () => {
   /* The ambient loop. It is the one thing on this page that moves while a
      reader does nothing, so if it silently stopped nothing else would say so.

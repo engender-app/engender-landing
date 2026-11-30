@@ -49,7 +49,7 @@ const crops = [
   ['tryouts', '/transition/tryouts', '[data-tryout-card]'],
   ['eras', '/transition/milestones', '[data-milestone-rail]', ['[data-tl-item]', 1]],
   ['voice', '/voice?tab=compare', '[data-vc-pair]', 270],
-  ['summary', '/health/clinician-summary', '[data-dossier-part="demographics"]'],
+  ['summary', '/health/clinician-summary', '[data-dossier-section="regimen"]', ['[data-dossier-section="regimen"] tbody tr', 0]],
 ].filter(() => only !== 'tour');
 
 async function open(page, route, locale) {
@@ -212,7 +212,12 @@ try {
       if (name === 'voice') await comparePair(page);
       const target = page.locator(start).first();
       await target.waitFor();
-      await target.evaluate((node) => node.scrollIntoView({ block: 'center' }));
+      // Top first rather than centred, so a long section still starts on
+      // screen; the step back keeps it clear of the screen's sticky header.
+      await target.evaluate((node) => {
+        node.scrollIntoView({ block: 'start' });
+        document.querySelector('[data-app-scroll-region]')?.scrollBy(0, -120);
+      });
       await page.locator('[data-toast]').waitFor({ state: 'detached', timeout: 15000 });
       await pause(300);
       const box = await target.boundingBox();
