@@ -2189,14 +2189,15 @@ const NOT_IN_A_TITLE = [
   "lgbt",
 ];
 
-/** The social card, as src/lib/site.ts declares it. Written out a second time
-    for the reason SITE_ORIGIN is: a test that imported the declaration would
-    agree with a wrong one. The picture is local, and the size is asserted
-    against the file rather than taken from the tags. */
+/** The social card, as src/lib/site.ts declares it: the Play Store feature
+    graphic, one per language. Written out a second time for the reason
+    SITE_ORIGIN is: a test that imported the declaration would agree with a
+    wrong one. The picture is local, and the size is asserted against the
+    file rather than taken from the tags. */
 const SOCIAL_CARD = {
-  url: `${SITE_ORIGIN}/social-card.png`,
-  width: 1200,
-  height: 630,
+  path: (locale) => `/social-card-${locale}.png`,
+  width: 1024,
+  height: 500,
 };
 
 /** Keys and values structured data on this site may never contain, whatever
@@ -2318,7 +2319,7 @@ test("a shared link previews as this app, from a picture on this origin", async 
           url: SITE_ORIGIN + path,
           locale: locale === "pl" ? "pl_PL" : "en_GB",
           alternate: locale === "pl" ? "en_GB" : "pl_PL",
-          image: SOCIAL_CARD.url,
+          image: SITE_ORIGIN + SOCIAL_CARD.path(locale),
           width: String(SOCIAL_CARD.width),
           height: String(SOCIAL_CARD.height),
           card: "summary_large_image",
@@ -2346,30 +2347,33 @@ test("a shared link previews as this app, from a picture on this origin", async 
 test("the social card is a real picture of the size its tags claim", async () => {
   const { context, page } = await visitor({});
   try {
-    const response = await page.goto(`${base}/social-card.png`);
-    assert.equal(response.status(), 200, "the social card is not in the build");
-    assert.equal(response.headers()["content-type"], "image/png");
-
-    /* Decoded rather than measured from the file: og:image:width and
-       og:image:height are what a preview lays the card out with, and a
-       picture that is not that size is laid out wrong. */
     await page.goto(`${base}/en/`);
-    const decoded = await page.evaluate(
-      (url) =>
-        new Promise((resolve, reject) => {
-          const image = new Image();
-          image.onload = () =>
-            resolve({ width: image.naturalWidth, height: image.naturalHeight });
-          image.onerror = () =>
-            reject(new Error("the social card did not decode as an image"));
-          image.src = url;
-        }),
-      `${base}/social-card.png`,
-    );
-    assert.deepEqual(decoded, {
-      width: SOCIAL_CARD.width,
-      height: SOCIAL_CARD.height,
-    });
+    for (const locale of ["en", "pl"]) {
+      const url = base + SOCIAL_CARD.path(locale);
+      const response = await page.request.get(url);
+      assert.equal(response.status(), 200, `${locale}: the social card is not in the build`);
+      assert.equal(response.headers()["content-type"], "image/png");
+
+      /* Decoded rather than measured from the file: og:image:width and
+         og:image:height are what a preview lays the card out with, and a
+         picture that is not that size is laid out wrong. */
+      const decoded = await page.evaluate(
+        (src) =>
+          new Promise((resolve, reject) => {
+            const image = new Image();
+            image.onload = () =>
+              resolve({ width: image.naturalWidth, height: image.naturalHeight });
+            image.onerror = () =>
+              reject(new Error("the social card did not decode as an image"));
+            image.src = src;
+          }),
+        url,
+      );
+      assert.deepEqual(decoded, {
+        width: SOCIAL_CARD.width,
+        height: SOCIAL_CARD.height,
+      }, `${locale}: the card is not the size its tags claim`);
+    }
   } finally {
     await context.close();
   }
