@@ -945,35 +945,43 @@
   "holds": [
     {
       "heading": "Journal",
-      "body": "How today felt. A mood, a note, your own scales, tags, photos, a voice memo, and where in your body dysphoria or euphoria sat. The mood is the only part you need. "
+      "body": "How today felt. A mood, a note, your own scales, tags, photos, a voice memo, and where in your body dysphoria or euphoria sat. The mood is the only part you need. ",
+      "alt": "Mood faces from awful to great with good picked, and sliders for dysphoria to euphoria and for femininity."
     },
     {
       "heading": "Look back",
-      "body": "Whether anything is changing is hard to see day to day. Looking at a few months on one chart, everything is much more obvious. Look back is just for that - it lets you take an analytical look at your gender in order to understand it better. Charts allow you to notice correlations such as how your dysphoria levels change depending on various factors."
+      "body": "Whether anything is changing is hard to see day to day. Looking at a few months on one chart, everything is much more obvious. Look back is just for that - it lets you take an analytical look at your gender in order to understand it better. Charts allow you to notice correlations such as how your dysphoria levels change depending on various factors.",
+      "alt": "Four Look back tiles: mood day by day, two scales against each other, how a tag moved the mood, and the body map."
     },
     {
       "heading": "HRT",
-      "body": "Your medication schedule with the next dose and how much is left, doses logged as you take them, reminders you can answer with Taken or Skip, and lab results drawn as a chart. The app never suggests a dose or shows a reference range."
+      "body": "Your medication schedule with the next dose and how much is left, doses logged as you take them, reminders you can answer with Taken or Skip, and lab results drawn as a chart. The app never suggests a dose or shows a reference range.",
+      "alt": "The dose timeline for estradiol and progesterone, with each one's last dose, next dose and the day the supply runs out."
     },
     {
       "heading": "Surgeries",
-      "body": "A journal per procedure: consults, the date itself, recovery, and photos that stay inside the app rather than in your camera roll."
+      "body": "A journal per procedure: consults, the date itself, recovery, and photos that stay inside the app rather than in your camera roll.",
+      "alt": "A facial feminisation surgery card counting down 60 days, with the consult in 12 days."
     },
     {
       "heading": "Tryouts",
-      "body": "Try a name, a pronoun set, a style or a garment. Give it a start date, log how it feels as you go, and close it when you know to either reject it or accept it for good."
+      "body": "Try a name, a pronoun set, a style or a garment. Give it a start date, log how it feels as you go, and close it when you know to either reject it or accept it for good.",
+      "alt": "A she/her pronouns tryout on day 101, with a line of how it has felt at each check-in."
     },
     {
       "heading": "Eras",
-      "body": "Name the chapters of your own timeline. They are marked along your timeline and milestones, so a reading sits against the era you were in when you wrote it."
+      "body": "Name the chapters of your own timeline. They are marked along your timeline and milestones, so a reading sits against the era you were in when you wrote it.",
+      "alt": "Milestones on a rail, with the stretch before HRT marked as an era of its own."
     },
     {
       "heading": "Voice",
-      "body": "Practice, record the same passage each time, and compare with your own earlier takes. Pitch, resonance and speaking rate describe the recording without grading your voice."
+      "body": "Practice, record the same passage each time, and compare with your own earlier takes. Pitch, resonance and speaking rate describe the recording without grading your voice.",
+      "alt": "Two recordings a month apart on one pitch chart, with a player for each."
     },
     {
       "heading": "Clinician summary",
-      "body": "Never forget a thing at your endo appointment again. Show your doses, labs, side effects and noticed changes on one printout, over a range you choose, with only the sections you choose."
+      "body": "Never forget a thing at your endo appointment again. Show your doses, labs, side effects and noticed changes on one printout, over a range you choose, with only the sections you choose.",
+      "alt": "The top of a clinician visit summary: the name, the reporting period and the date it was made."
     }
   ],
   "holdsAlso": "Also in there: search across your notes and tags, milestones with countdowns ahead and anniversaries behind, letters that open on a date you choose, a roadmap of the legal steps in Poland with room for your own, the offices to update after a name change, binder and tucking wear time, hair removal sessions, waiting lists, notes on the people you see, what each visit or prescription cost, appointment prep, Safe Space with your good days and your own comfort list, a directory of trans organisations and helplines you can read offline, one photo library across all of it, and a place for referrals and court orders. If you already have a diary in Daylio, it imports."

@@ -6,6 +6,7 @@
   import Mark from '$lib/Mark.svelte';
   import { FLAGS } from '$lib/flags';
   import { flagCycle } from '$lib/flagCycle.svelte';
+  import { APP_ICONS, inkOn, type AppIcon } from '$lib/appIcons';
   import { JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, SOURCE_URL, messages, pathFor, type Locale } from '$lib/site';
 
   let { locale }: { locale: Locale } = $props();
@@ -52,6 +53,20 @@
      it proves. */
   const TOUR_FRAMES = [0, 1, 2, 3, 4, 5, 8, 6];
   const TOUR_SCREENS = ['home', 'entry', 'month', 'day', 'search', 'scale', 'milestones', 'export', 'voice'];
+  /* By index into `m.holds`: the icon the app gives each cell's area, and the
+     crop of its screen that scripts/capture-landing-screens.mjs takes under
+     that name. The cells show what each area looks like rather than only
+     saying it (Alicja, 2026-11-30). */
+  const CELLS: { icon: AppIcon; shot: string }[] = [
+    { icon: 'calendar', shot: 'journal' },
+    { icon: 'stats', shot: 'lookback' },
+    { icon: 'pill', shot: 'hrt' },
+    { icon: 'clipboard', shot: 'surgeries' },
+    { icon: 'hanger', shot: 'tryouts' },
+    { icon: 'summit', shot: 'eras' },
+    { icon: 'waveform', shot: 'voice' },
+    { icon: 'share', shot: 'summary' },
+  ];
   const GROUP_FRAMES: Record<string, number[]> = {
     keeping: [7],
   };
@@ -238,8 +253,35 @@
          10), rather than the app's own information architecture. -->
     <ul class="holds cells">
       {#each m.holds as hold, index (hold.heading)}
+        {@const fill = flagCycle.flag.stripes[index % flagCycle.flag.stripes.length]}
         <li class="wipe" style:--reveal-index={index}>
-          <h3 class="cell-head">{hold.heading}</h3>
+          <!-- The block the app's More hub sets a row's icon on: a stripe of
+               the live flag, a different one along the row the way the
+               frames below take theirs, with the glyph in whichever ink
+               holds on it. -->
+          <div class="cell-title">
+            <span
+              class="cell-icon"
+              style:--cell-fill={fill}
+              style:--cell-ink={inkOn(fill)}
+              style:--cell-delay="{index * 130}ms"
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                {@html APP_ICONS[CELLS[index].icon]}
+              </svg>
+            </span>
+            <h3 class="cell-head">{hold.heading}</h3>
+          </div>
+          <div class="cell-shot">
+            <img
+              src="/screens/{locale}-cell-{CELLS[index].shot}.webp"
+              alt={hold.alt}
+              width="864"
+              height="800"
+              loading="lazy"
+            />
+          </div>
           <p>{hold.body}</p>
         </li>
       {/each}
@@ -1108,10 +1150,62 @@
     color: var(--text-2);
   }
 
+  .cell-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
+  }
+
+  /* The app's .kit-row-ico, at its 36px and 6px: a stripe of the flag with an
+     edge, so a white stripe on the light page still has one. The colour change
+     on a flag change travels the way a frame's edge does. The glyph's ink is
+     its stroke rather than `color`, so the travel never holds up anything
+     that sets the text colour. */
+  .cell-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    box-sizing: border-box;
+    border-radius: var(--r-block);
+    border: 1px solid var(--outline);
+    background: var(--cell-fill);
+    transition: background-color var(--dur-motif) var(--ease-out) var(--cell-delay, 0ms);
+  }
+
+  .cell-icon svg {
+    display: block;
+    stroke: var(--cell-ink);
+    transition: stroke var(--dur-motif) var(--ease-out) var(--cell-delay, 0ms);
+  }
+
+  /* Every crop sits in a panel of the same shape, the tallest crop's, filled
+     with the app's own light paper so a shorter crop reads as the same screen
+     with room around it rather than as a smaller picture. The crops are of the
+     light app in either theme, so this is the app's colour, not a token of
+     this site's. */
+  .cell-shot {
+    aspect-ratio: 864 / 800;
+    margin-bottom: 1rem;
+    border-radius: var(--r-block);
+    border: 1px solid var(--outline);
+    background: #f4f8fb;
+    overflow: clip;
+  }
+
+  .cell-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
   /* A content title, so the body face at its bold weight, the same treatment
      a frame's caption title and a channel's name get. */
   .cells .cell-head {
-    margin: 0 0 0.5rem;
+    margin: 0;
     font-family: var(--font-body);
     font-size: 1.125rem;
     font-weight: var(--weight-bold);

@@ -945,35 +945,43 @@
   "holds": [
     {
       "heading": "Dziennik",
-      "body": "Jak minął twój dzień. Nastrój, notatka, własne skale, tagi, zdjęcia, notatka głosowa i miejsce na ciele, w którym pojawiła się dysforia albo euforia. Aby dodać wpis, wystarczy zaznaczyć nastrój."
+      "body": "Jak minął twój dzień. Nastrój, notatka, własne skale, tagi, zdjęcia, notatka głosowa i miejsce na ciele, w którym pojawiła się dysforia albo euforia. Aby dodać wpis, wystarczy zaznaczyć nastrój.",
+      "alt": "Buźki nastroju od „okropnie” do „świetnie” z zaznaczonym „dobrze”, pod nimi suwak od dysforii do euforii i suwak kobiecości."
     },
     {
       "heading": "Statystyki",
-      "body": "Z dnia na dzień trudno zobaczyć, czy coś się zmienia. Patrząc na kilka miesięcy widać to od razu. Statystyki są właśnie po to - pozwalają spojrzeć na swój gender analitycznie, aby zrozumieć go lepiej. Statystyki pozwalają na dostrzeżenie korelacji, np zależności poziomów dysforii od różnych czynników."
+      "body": "Z dnia na dzień trudno zobaczyć, czy coś się zmienia. Patrząc na kilka miesięcy widać to od razu. Statystyki są właśnie po to - pozwalają spojrzeć na swój gender analitycznie, aby zrozumieć go lepiej. Statystyki pozwalają na dostrzeżenie korelacji, np zależności poziomów dysforii od różnych czynników.",
+      "alt": "Cztery kafelki statystyk: nastrój dzień po dniu, dwie skale naraz, jak tag zmienia nastrój i mapa ciała."
     },
     {
       "heading": "HRT",
-      "body": "Harmonogram przyjmowanych leków z przypomnieniem o następnej dawce i kończącym się zapasie, oraz wynikami badań na wykresie. Aplikacja nie podpowiada dawek i nie pokazuje norm laboratoryjnych."
+      "body": "Harmonogram przyjmowanych leków z przypomnieniem o następnej dawce i kończącym się zapasie, oraz wynikami badań na wykresie. Aplikacja nie podpowiada dawek i nie pokazuje norm laboratoryjnych.",
+      "alt": "Oś dawek walerianianu estradiolu i progesteronu: ostatnia dawka, następna i dzień, w którym skończy się zapas."
     },
     {
       "heading": "Operacje",
-      "body": "Osobny dziennik dla każdego zabiegu: konsultacje, termin, rekonwalescencja, i zdjęcia, które zostają w aplikacji, a nie w galerii telefonu."
+      "body": "Osobny dziennik dla każdego zabiegu: konsultacje, termin, rekonwalescencja, i zdjęcia, które zostają w aplikacji, a nie w galerii telefonu.",
+      "alt": "Karta feminizacji twarzy, która odlicza 60 dni do operacji, a konsultacja jest za 12 dni."
     },
     {
       "heading": "Próbowanie",
-      "body": "Wypróbuj imię, zaimki, styl albo ubranie. Nadaj próbie datę początku, zapisuj po drodze, jak się z nią czujesz, i zamknij ją, kiedy już wiesz czy ją odrzucić, czy przyjąć na dobre."
+      "body": "Wypróbuj imię, zaimki, styl albo ubranie. Nadaj próbie datę początku, zapisuj po drodze, jak się z nią czujesz, i zamknij ją, kiedy już wiesz czy ją odrzucić, czy przyjąć na dobre.",
+      "alt": "Próba zaimków ona/jej w 101. dniu, z wykresem tego, jak się z nią czujesz przy kolejnych zapisach."
     },
     {
       "heading": "Ery",
-      "body": "Nazwij rozdziały własnej historii. Ery są zaznaczane na osi czasu i przy kamieniach milowych, więc każdy zapis widać na tle ery, w której powstał."
+      "body": "Nazwij rozdziały własnej historii. Ery są zaznaczane na osi czasu i przy kamieniach milowych, więc każdy zapis widać na tle ery, w której powstał.",
+      "alt": "Kamienie milowe na osi czasu, a okres przed HRT zaznaczony jako osobna era."
     },
     {
       "heading": "Głos",
-      "body": "Ćwicz, nagrywaj za każdym razem ten sam tekst i porównuj go z własnymi wcześniejszymi nagraniami. Wysokość, rezonans i tempo mówienia opisują nagranie, ale nie oceniają głosu."
+      "body": "Ćwicz, nagrywaj za każdym razem ten sam tekst i porównuj go z własnymi wcześniejszymi nagraniami. Wysokość, rezonans i tempo mówienia opisują nagranie, ale nie oceniają głosu.",
+      "alt": "Dwa nagrania w odstępie miesiąca na jednym wykresie wysokości głosu, każde z własnym odtwarzaczem."
     },
     {
       "heading": "Podsumowanie do lekarza",
-      "body": "Już nic nie umknie ci na wizycie u endo. Dawki, wyniki badań, skutki uboczne i zauważone zmiany pokażesz na jednym wydruku, za wybrany okres i tylko z tymi sekcjami, które wybierzesz."
+      "body": "Już nic nie umknie ci na wizycie u endo. Dawki, wyniki badań, skutki uboczne i zauważone zmiany pokażesz na jednym wydruku, za wybrany okres i tylko z tymi sekcjami, które wybierzesz.",
+      "alt": "Początek podsumowania do lekarza: imię, okres raportu i data wygenerowania."
     }
   ],
   "holdsAlso": "Poza tym: wyszukiwanie w notatkach i tagach, kamienie milowe z odliczaniem i rocznicami, listy do siebie, mapa kroków prawnych w Polsce z miejscem na własne, instytucje, w których po wyroku trzeba zmienić dane, czas noszenia bindera i tuckingu, sesje depilacji, kolejki do specjalistów, notatki o lekarzach, do których chodzisz, koszt każdej wizyty i recepty, przygotowanie do wizyty, Bezpieczna przestrzeń z dobrymi dniami i własną listą rzeczy, które pomagają, spis organizacji trans i telefonów zaufania dostępny bez internetu, jedna biblioteka zdjęć na wszystko i miejsce na skierowania i postanowienia sądu. Rok zapisków w Daylio da się zaimportować."

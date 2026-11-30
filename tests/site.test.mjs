@@ -3481,7 +3481,7 @@ test("every Features cell shows its app icon and a detail of its screen", async 
             heading: cell.querySelector(".cell-head")?.textContent.trim(),
             glyph: Boolean(tile?.querySelector("svg path, svg rect, svg circle")),
             fill: tile && getComputedStyle(tile).backgroundColor,
-            ink: tile && getComputedStyle(tile).color,
+            ink: tile && getComputedStyle(tile.querySelector("svg")).stroke,
             src: image && new URL(image.src).pathname,
             alt: image?.alt.trim(),
           };
