@@ -3463,8 +3463,8 @@ const CELL_SHOTS = ["journal", "lookback", "hrt", "surgeries", "tryouts", "eras"
 test("every Features cell shows its app icon and a detail of its screen", async () => {
   /* Alicja asked for the cells to show what the app does rather than only
      say it (2026-11-30): each carries the icon the app gives that area in its
-     More hub or tab bar, on a block of the live flag the way the hub draws
-     it, and a crop of that area's screen. */
+     More hub or tab bar, in an outlined box with no fill, and a crop of that
+     area's screen. */
   const { context, page } = await visitor({});
   try {
     for (const locale of ["en", "pl"]) {
@@ -3482,6 +3482,7 @@ test("every Features cell shows its app icon and a detail of its screen", async 
             glyph: Boolean(tile?.querySelector("svg path, svg rect, svg circle")),
             fill: tile && getComputedStyle(tile).backgroundColor,
             ink: tile && getComputedStyle(tile.querySelector("svg")).stroke,
+            paper: getComputedStyle(document.body).backgroundColor,
             src: image && new URL(image.src).pathname,
             alt: image?.alt.trim(),
           };
@@ -3494,18 +3495,13 @@ test("every Features cell shows its app icon and a detail of its screen", async 
         return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
       };
       const luminance = ([r, g, b]) => 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-      const owners = FLAG_STRIPES.filter((stripes) => {
-        const palette = new Set(stripes.map(asRgb));
-        return found.every((cell) => palette.has(cell.fill));
-      });
-      assert.ok(owners.length > 0, `${locale}: the icon blocks are not all stripes of one flag`);
-
       for (const [at, cell] of found.entries()) {
         assert.ok(cell.glyph, `${locale} ${cell.heading}: no icon`);
-        const [bright, dark] = [luminance(parse(cell.ink)), luminance(parse(cell.fill))].sort((a, b) => b - a);
+        assert.match(cell.fill, /^rgba\(0, 0, 0, 0\)$|transparent/, `${locale} ${cell.heading}: the icon sits on a fill`);
+        const [bright, dark] = [luminance(parse(cell.ink)), luminance(parse(cell.paper))].sort((a, b) => b - a);
         const ratio = (bright + 0.05) / (dark + 0.05);
         /* An icon is a graphic, so 3:1 is its floor. */
-        assert.ok(ratio >= 3, `${locale} ${cell.heading}: the icon is ${ratio.toFixed(2)}:1 on its block`);
+        assert.ok(ratio >= 3, `${locale} ${cell.heading}: the icon is ${ratio.toFixed(2)}:1 on the page`);
 
         assert.equal(cell.src, `/screens/${locale}-cell-${CELL_SHOTS[at]}.webp`, `${locale} ${cell.heading}: wrong crop`);
         assert.ok(cell.alt && cell.alt !== cell.heading, `${locale} ${cell.heading}: the crop has no description of its own`);

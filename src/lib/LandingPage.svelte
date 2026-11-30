@@ -6,7 +6,7 @@
   import Mark from '$lib/Mark.svelte';
   import { FLAGS } from '$lib/flags';
   import { flagCycle } from '$lib/flagCycle.svelte';
-  import { APP_ICONS, inkOn, type AppIcon } from '$lib/appIcons';
+  import { APP_ICONS, type AppIcon } from '$lib/appIcons';
   import CELL_SHOT_SIZES from '$lib/cellShots.json';
   import { JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, SOURCE_URL, messages, pathFor, type Locale } from '$lib/site';
 
@@ -275,22 +275,11 @@
          10), rather than the app's own information architecture. -->
     <ul class="holds cells" style:--shot-panel={1 / SHOT_PANEL}>
       {#each m.holds as hold, index (hold.heading)}
-        {@const fill = flagCycle.flag.stripes[index % flagCycle.flag.stripes.length]}
         {@const [shotWidth, shotHeight] = CELL_SHOT_SIZES[locale][CELLS[index].shot]}
         <li class="wipe" style:--reveal-index={index}>
-          <!-- The block the app's More hub sets a row's icon on: a stripe of
-               the live flag, a different one along the row the way the
-               frames below take theirs, with the glyph in whichever ink
-               holds on it. -->
           <div class="cell-title">
-            <span
-              class="cell-icon"
-              style:--cell-fill={fill}
-              style:--cell-ink={inkOn(fill)}
-              style:--cell-delay="{index * 130}ms"
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <span class="cell-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 {@html APP_ICONS[CELLS[index].icon]}
               </svg>
             </span>
@@ -1180,11 +1169,8 @@
     margin-bottom: 0.875rem;
   }
 
-  /* The app's .kit-row-ico, at its 36px and 6px: a stripe of the flag with an
-     edge, so a white stripe on the light page still has one. The colour change
-     on a flag change travels the way a frame's edge does. The glyph's ink is
-     its stroke rather than `color`, so the travel never holds up anything
-     that sets the text colour. */
+  /* The app's .kit-row-ico at its 36px and 6px, without the block of colour:
+     the glyph in the text's ink inside a hairline edge (Alicja, 2026-11-30). */
   .cell-icon {
     flex: none;
     display: grid;
@@ -1194,14 +1180,11 @@
     box-sizing: border-box;
     border-radius: var(--r-block);
     border: 1px solid var(--outline);
-    background: var(--cell-fill);
-    transition: background-color var(--dur-motif) var(--ease-out) var(--cell-delay, 0ms);
+    color: var(--text);
   }
 
   .cell-icon svg {
     display: block;
-    stroke: var(--cell-ink);
-    transition: stroke var(--dur-motif) var(--ease-out) var(--cell-delay, 0ms);
   }
 
   /* Every crop sits in a panel of the same shape, the tallest crop's, filled

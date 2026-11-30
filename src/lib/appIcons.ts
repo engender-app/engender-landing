@@ -19,24 +19,3 @@ export const APP_ICONS = {
 } as const;
 
 export type AppIcon = keyof typeof APP_ICONS;
-
-const INKS = ['#101820', '#FFFFFF'];
-
-const luminance = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((at) => {
-    const v = parseInt(hex.slice(at, at + 2), 16) / 255;
-    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-
-const contrast = (a: string, b: string) => {
-  const [bright, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (bright + 0.05) / (dark + 0.05);
-};
-
-/** What a glyph is drawn in on a block of `fill`: #101820 or white, whichever
-    measures higher, which is the app's rule for ink on a stripe. */
-export function inkOn(fill: string): string {
-  return contrast(INKS[0], fill) >= contrast(INKS[1], fill) ? INKS[0] : INKS[1];
-}
