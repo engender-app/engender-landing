@@ -35,11 +35,10 @@ const screens = [
    the screen's own margins frame it: the cell's name, its route, the element
    the detail starts at, and where it ends - the bottom of the nth match of a
    selector, so a crop ends on a whole element in both languages however their
-   words wrap, or the start element's own bottom when left out. Voice gives a
-   height instead, because the compare pair has no part that ends where the
-   first player does. The page sets each crop in a panel of the app's
-   background, so crops of different heights still line up in a row. Voice is
-   the tour's compare screen, so it takes the same steps to reach the pair. */
+   words wrap, or the start element's own bottom when left out. The page sets
+   each crop in a panel of the app's background, so crops of different heights
+   still line up in a row. Voice is the pitch of every benchmark over time,
+   where the tour shows one pair of takes. */
 const CROP_MARGIN = 6;
 const crops = [
   ['journal', '/entry/new/today?seedMood=4', '[data-entry-step="today"]'],
@@ -48,7 +47,7 @@ const crops = [
   ['surgeries', '/health/surgery', '[data-procedure-card][data-phase="pre_op"]'],
   ['tryouts', '/transition/tryouts', '[data-tryout-card]'],
   ['eras', '/transition/milestones', '[data-milestone-rail]', ['[data-tl-item]', 1]],
-  ['voice', '/voice?tab=compare', '[data-vc-pair]', 270],
+  ['voice', '/voice?tab=compare', '[data-chart-card^="voice-benchmark"]'],
   ['summary', '/health/clinician-summary', '[data-dossier-section="regimen"]', ['[data-dossier-section="regimen"] tbody tr', 0]],
 ].filter(() => only !== 'tour');
 
@@ -58,15 +57,6 @@ async function open(page, route, locale) {
   await page.locator('[data-app-root][data-boot="ready"]').waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'), locale);
   await page.locator('[data-hide-demo-bar]').click();
-}
-
-/* The last two takes side by side, as the tour and the Voice crop show them. */
-async function comparePair(page) {
-  const takes = page.locator('[data-voice-cell] .kit-row-main');
-  await takes.nth((await takes.count()) - 2).click();
-  await takes.last().click();
-  await page.locator('[data-compare]').click();
-  await page.locator('[data-vc-pair]').waitFor();
 }
 
 async function capture(page, path, clip) {
@@ -175,7 +165,11 @@ try {
       if (name === 'day') assert.equal(await page.locator('[data-entry-card]').count(), 2);
       if (name === 'scale') await page.locator('[data-chart-picker="stats-metric"]').selectOption('euphoria_dysphoria');
       if (name === 'voice') {
-        await comparePair(page);
+        const takes = page.locator('[data-voice-cell] .kit-row-main');
+        await takes.nth((await takes.count()) - 2).click();
+        await takes.last().click();
+        await page.locator('[data-compare]').click();
+        await page.locator('[data-vc-pair]').waitFor();
         await page.locator('.screen').evaluate((node) => node.scrollIntoView({ block: 'start' }));
       }
       await page.locator('[data-toast]').waitFor({ state: 'detached', timeout: 15000 });
@@ -209,7 +203,6 @@ try {
       if (name === 'journal') {
         for (const slider of await page.locator('.dim-slider [role="slider"]').all()) await slider.press('ArrowRight');
       }
-      if (name === 'voice') await comparePair(page);
       const target = page.locator(start).first();
       await target.waitFor();
       // Top first rather than centred, so a long section still starts on
@@ -221,11 +214,9 @@ try {
       await page.locator('[data-toast]').waitFor({ state: 'detached', timeout: 15000 });
       await pause(300);
       const box = await target.boundingBox();
-      const bottom = typeof end === 'number'
-        ? box.y + end
-        : Array.isArray(end)
-          ? await page.locator(end[0]).nth(end[1]).boundingBox().then((last) => last.y + last.height)
-          : box.y + box.height;
+      const bottom = end
+        ? await page.locator(end[0]).nth(end[1]).boundingBox().then((last) => last.y + last.height)
+        : box.y + box.height;
       const top = Math.round(box.y) - CROP_MARGIN;
       const clip = { x: 0, y: top, width: 432, height: Math.round(bottom) + CROP_MARGIN - top };
       const png = `${out}${locale}-cell-${name}.png`;

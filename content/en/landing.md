@@ -290,11 +290,8 @@ The screenshot tour follows it, then one paragraph for the rest.
 > memo, and where in your body dysphoria or euphoria sat. The mood is the only part you
 > need.
 
-> **Look back** Whether anything is changing is hard to see day to day. Looking at a few
-> months on one chart, everything is much more obvious. Look back is just for that - it
-> lets you take an analytical look at your gender in order to understand it better.
-> Charts allow you to notice correlations such as how your dysphoria levels change
-> depending on various factors.
+> **Look back** Change is hard to see day to day. A few months on one chart make it
+> obvious, and you can spot what moves your dysphoria up or down.
 
 > **HRT** Your medication schedule with the next dose and how much is left,
 > doses logged as you take them, reminders you can answer with Taken or Skip,

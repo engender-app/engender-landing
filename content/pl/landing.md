@@ -221,10 +221,8 @@ address the reader in the past tense, "a day where all you managed was a mood" a
 > notatka głosowa i miejsce na ciele, w którym pojawiła się dysforia albo euforia.
 > Aby dodać wpis, wystarczy zaznaczyć nastrój.
 
-> **Statystyki** Z dnia na dzień trudno zobaczyć, czy coś się zmienia. Patrząc na kilka
-> miesięcy widać to od razu. Statystyki są właśnie po to - pozwalają spojrzeć na swój
-> gender analitycznie, aby zrozumieć go lepiej. Statystyki pozwalają na
-> dostrzeżenie korelacji, np zależności poziomów dysforii od różnych czynników.
+> **Statystyki** Z dnia na dzień trudno zauważyć zmianę. Kilka miesięcy na jednym
+> wykresie pokazuje ją od razu. Widać też, co podnosi albo obniża twoją dysforię.
 
 > **HRT** Harmonogram przyjmowanych leków z przypomnieniem o następnej dawce i kończącym
 > się zapasie, oraz wynikami badań na wykresie. Aplikacja nie podpowiada dawek i nie
