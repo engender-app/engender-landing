@@ -29,11 +29,11 @@
   "promises": [
     {
       "heading": "Free, for good.",
-      "body": "No price, no plan, no ads. The app is available at GPLv3 license. It's also open source, which means you'll never see an ad or a paid subscription here."
+      "body": "No price, no plan, no ads. The code is public and its licence keeps the app free, so that will never change."
     },
     {
       "heading": "Nothing to sell.",
-      "body": "The app has no backend or a concept of an account. Your journal is stored solely on your device, encrypted. You don't have to trust anyone not to sell your most intimate data - I cannot sell what I do not have."
+      "body": "The app has no server and no accounts. Your journal is stored solely on your device, encrypted. You don't have to trust anyone not to sell your most intimate data - I cannot sell what I do not have."
     },
     {
       "heading": "All of it, in one place.",
@@ -54,7 +54,7 @@
   "privacyHandoff": [
     "Your journal stays on your device. There is no engender account, no server, and no copy of your entries anywhere but where you put them. I cannot read your journal, but I also cannot recover it.",
     "On your device it is encrypted, and you choose what opens it: a passphrase, a PIN, your fingerprint or face, or the device's own lock. On Android the app does not even ask for internet permission. In a browser, the web host sees the app being loaded and checking for updates, and nothing of what you write.",
-    "If you would rather not rely on my server at all, you can host the app yourself: every release publishes it as a bundle you can serve from your own server."
+    "If you would rather not rely on my server at all, you can put the web app on a server of your own."
   ],
   "sectionTour": "The screens",
   "tour": [
@@ -165,7 +165,7 @@
         "Choose how to unlock the journal in Privacy and data. The journal can stay fully unlocked, but you can also lock it with a PIN, a passphrase or a fingerprint. You can also use a disguise function that changes your lock screen, the app icon and its name in the app drawer to neutral ones.",
         {
           "lead": "Access.",
-          "rest": " Use a passphrase, a PIN with a device key, supported biometrics or a device-bound key."
+          "rest": " Use a passphrase, a PIN, your fingerprint or face, or your device's own lock."
         },
         {
           "lead": "Disguise.",
@@ -185,7 +185,7 @@
         },
         {
           "lead": "Encryption.",
-          "rest": " engender encrypts the journal database with a random key and uses AES-256-GCM for photos and recordings. Android Keystore protects the journal key."
+          "rest": " The whole journal, photos and recordings included, is encrypted. On Android, the phone's own key store protects the key."
         }
       ]
     },
@@ -207,7 +207,8 @@
   "sectionAcquisition": "How to get it",
   "acquisitionIntro": "engender runs in a browser. It opens straight away, with nothing to install and no account to make.",
   "startJournal": "Start today",
-  "installJournal": "Install (PWA)",
+  "installJournal": "Install the web app",
+  "getAndroid": "Get it on Android",
   "acquisitionAndroid": "The Android app is the same journal as an app. These are the four places to get it, and each becomes a link as it goes live. Google Play is last for a reason.",
   "channelStatus": "Not available yet.",
   "channelReleased": "Released.",
@@ -218,11 +219,11 @@
     },
     {
       "name": "F-Droid",
-      "note": "Builds the app from source itself, so you are not trusting a file that came from me."
+      "note": "Makes its own copy from the public code, so you don't have to trust a file from me."
     },
     {
       "name": "Obtainium",
-      "note": "Follows this project's releases on GitHub and keeps itself up to date."
+      "note": "Downloads engender from GitHub, where I publish it, and keeps it up to date."
     },
     {
       "name": "Google Play",
@@ -251,7 +252,7 @@
     },
     {
       "question": "Does engender work on iPhone?",
-      "answer": "Yes, in the browser. There is no iPhone app and none is planned, but the web version is essentially the same app, with almost the same features. Apple users can open it in Safari or put it on the Home Screen as a PWA: tap Share, then Add to Home Screen."
+      "answer": "Yes, in the browser. There is no iPhone app and none is planned, but the web version is essentially the same app, with almost the same features. Apple users can open it in Safari or put it on the Home Screen: tap Share, then Add to Home Screen."
     },
     {
       "question": "What happens if I lose my phone or forget my PIN?",
@@ -269,7 +270,7 @@
   "sectionSupport": "Who made this",
   "support": [
     "I'm Alicja Barankiewicz, a data engineer in Warsaw. I also run nazwozbior.pl, which searches every name in the Polish PESEL registry for anyone looking for the one that fits.",
-    "Even if I drop the project, your data stays within reach. It lives on your device, and the Android app needs no server, so it keeps working. At any time you can export your journal to CSV, which any spreadsheet opens, or to JSON; an encrypted backup also carries your photos and recordings. The code and the backup format are open, so anyone can host their own copy of the app or write a tool that reads your backup. The GPLv3 licence cannot be taken back."
+    "Even if I drop the project, your data stays within reach. It lives on your device, and the Android app needs no server, so it keeps working. At any time you can export your journal to CSV, which any spreadsheet opens, or to JSON; an encrypted backup also carries your photos and recordings. The code and the backup format are public, so anyone can keep the app going or build something that reads your backup, and the licence that allows this cannot be taken back."
   ],
   "privacyPage": {
     "title": "Privacy policy",
@@ -876,7 +877,7 @@
           {
             "heading": "Android and network access",
             "paragraphs": [
-              "The Android app does not request the INTERNET permission. It opens no network connections, and it opts out of Android's cloud backup. The privacy policy lists its permissions."
+              "The Android app does not ask for internet access. It opens no network connections, and it opts out of Android's cloud backup. The privacy policy lists its permissions."
             ]
           },
           {

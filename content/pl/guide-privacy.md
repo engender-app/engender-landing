@@ -48,7 +48,7 @@ jest rozdział.
 
 *Gate: shipped.*
 
-> Aplikacja na Androida nie prosi o uprawnienie INTERNET. Nie otwiera połączeń sieciowych i wyłącza kopię zapasową Androida w chmurze. Listę jej uprawnień ma polityka prywatności.
+> Aplikacja na Androida nie prosi o dostęp do internetu. Nie otwiera połączeń sieciowych i wyłącza kopię zapasową Androida w chmurze. Listę jej uprawnień ma polityka prywatności.
 
 ### Kopie zapasowe i eksporty
 

@@ -29,7 +29,7 @@
   "promises": [
     {
       "heading": "Za darmo, na zawsze.",
-      "body": "Bez opłat, bez abonamentu, bez reklam. Aplikacja jest dostępna na licencji GPLv3, a jej kod jest otwarty, więc nigdy nie zobaczysz w engender reklamy czy płatnej subskrypcji."
+      "body": "Bez opłat, bez abonamentu, bez reklam. Kod jest jawny, a licencja pilnuje, żeby aplikacja została darmowa."
     },
     {
       "heading": "Nic na sprzedaż.",
@@ -48,13 +48,13 @@
   "overview": [
     "engender to miejsce na twoją tranzycję: jak się czujesz z dnia na dzień, jakie leki przyjmujesz, co próbujesz (np imię czy zaimki), co cię czeka (wizyty, operacje) i co już za tobą (kamienie milowe, ery). Rdzeniem aplikacji jest dziennik. Wokół niego jest kilkanaście modułów poświęconych różnym aspektom tranzycji. ",
     "Nic o tobie nie decyduje. Skale nazywasz po swojemu i wybierasz, co trackować, a aplikacja nigdy cię nie oceni. engender wie, że każda tranzycja jest inna - dlatego w ustawieniach możesz samx wybrać, które funkcjonalności cię interesują, a które nie.",
-    "To wolne oprogramowanie: bez ceny, subskrypcji ani reklam. Licencja GPLv3 pilnuje, żeby tak zostało."
+    "To wolne oprogramowanie: bez ceny, subskrypcji ani reklam. Licencja pilnuje, żeby tak zostało."
   ],
   "sectionPrivacy": "Przed czym chroni, a przed czym nie",
   "privacyHandoff": [
     "Dziennik zostaje tylko na twoim urządzeniu, chyba że samx go wyeksportujesz. To oznacza, że nikt nie sprzeda Twoich danych, ale oznacza również, że nie da się odzyskać dziennika, do którego dostęp stracisz.",
     "Na urządzeniu jest zaszyfrowany, a ty wybierasz, czym go otwierasz: hasłem, PIN-em, odciskiem palca lub twarzą albo blokadą samego urządzenia. Na Androidzie aplikacja nie prosi nawet o dostęp do internetu. W przeglądarce serwer WWW widzi pobieranie aplikacji i sprawdzanie aktualizacji, ale nie ma dostępu do dziennika.",
-    "Jeśli nie chcesz polegać na moim serwerze, możesz postawić aplikację u siebie: każdy release publikuje ją jako bundle do wystawienia z własnego serwera."
+    "Jeśli nie chcesz polegać na moim serwerze, możesz postawić wersję przeglądarkową na własnym."
   ],
   "sectionTour": "Ekrany",
   "tour": [
@@ -185,7 +185,7 @@
         },
         {
           "lead": "Szyfrowanie.",
-          "rest": " engender szyfruje bazę dziennika losowym kluczem, a do szyfrowania zdjęć i nagrań używa AES-256-GCM. Na Androidzie klucz dziennika chroni Android Keystore."
+          "rest": " Cały dziennik, razem ze zdjęciami i nagraniami, jest zaszyfrowany. Na Androidzie klucza pilnuje zabezpieczony magazyn kluczy w telefonie."
         }
       ]
     },
@@ -207,7 +207,8 @@
   "sectionAcquisition": "Jak pobrać",
   "acquisitionIntro": "engender działa w przeglądarce. Otwiera się od razu, bez instalacji i bez konta.",
   "startJournal": "Zacznij dziś",
-  "installJournal": "Zainstaluj (PWA)",
+  "installJournal": "Zainstaluj z przeglądarki",
+  "getAndroid": "Pobierz na Androida",
   "acquisitionAndroid": "Aplikacja na Androida ma te same funkcje, co appka webowa. Poniżej są cztery miejsca pobrania; odnośniki pojawią się, gdy wydania będą dostępne.",
   "channelStatus": "Jeszcze niedostępne.",
   "channelReleased": "Dostępne.",
@@ -218,11 +219,11 @@
     },
     {
       "name": "F-Droid",
-      "note": "Buduje aplikację u siebie z kodu źródłowego, więc nie musisz ufać plikowi stworzonemu przeze mnie."
+      "note": "Robi własną kopię z jawnego kodu, więc nie musisz ufać plikowi ode mnie."
     },
     {
       "name": "Obtainium",
-      "note": "Śledzi wydania tego projektu na GitHubie i sam pilnuje aktualizacji."
+      "note": "Pobiera engender prosto z GitHuba, gdzie go publikuję, i sam pilnuje aktualizacji."
     },
     {
       "name": "Google Play",
@@ -251,7 +252,7 @@
     },
     {
       "question": "Czy engender działa na iPhonie?",
-      "answer": "Tak, przez przeglądarkę. Aplikacji na iPhone'a nie ma i nie jest planowana, ale wersja webowa to w zasadzie ta sama aplikacja, z prawie tymi samymi funkcjami. Na sprzęcie Apple można ją otworzyć w Safari albo zainstalować jako PWA: Udostępnij, potem „Do ekranu początkowego”."
+      "answer": "Tak, przez przeglądarkę. Aplikacji na iPhone'a nie ma i nie jest planowana, ale wersja webowa to w zasadzie ta sama aplikacja, z prawie tymi samymi funkcjami. Na sprzęcie Apple można ją otworzyć w Safari albo dodać do ekranu początkowego: Udostępnij, potem „Do ekranu początkowego”."
     },
     {
       "question": "Co, jeśli zgubię telefon albo zapomnę PIN-u?",
@@ -269,7 +270,7 @@
   "sectionSupport": "Kto to robi",
   "support": [
     "Nazywam się Alicja Barankiewicz i na co dzień zajmuję się inżynierią danych w Warszawie. Prowadzę też nazwozbior.pl, wyszukiwarkę wszystkich imion z rejestru PESEL dla osób, które szukają imienia dla siebie.",
-    "Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Są na twoim urządzeniu, a aplikacja na Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. W każdej chwili możesz wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON; zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są otwarte, więc każdy może postawić własną wersję aplikacji albo napisać narzędzie, które odczyta twoją kopię. Licencji GPLv3 nie da się cofnąć."
+    "Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Są na twoim urządzeniu, a aplikacja na Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. W każdej chwili możesz wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON; zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są jawne, więc każdy może utrzymać aplikację przy życiu albo zrobić coś, co odczyta twoją kopię, a licencji, która na to pozwala, nie da się cofnąć."
   ],
   "privacyPage": {
     "title": "Polityka prywatności",
@@ -876,7 +877,7 @@
           {
             "heading": "Android i połączenie z siecią",
             "paragraphs": [
-              "Aplikacja na Androida nie prosi o uprawnienie INTERNET. Nie otwiera połączeń sieciowych i wyłącza kopię zapasową Androida w chmurze. Listę jej uprawnień ma polityka prywatności."
+              "Aplikacja na Androida nie prosi o dostęp do internetu. Nie otwiera połączeń sieciowych i wyłącza kopię zapasową Androida w chmurze. Listę jej uprawnień ma polityka prywatności."
             ]
           },
           {

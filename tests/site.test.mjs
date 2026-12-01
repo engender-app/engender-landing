@@ -488,7 +488,10 @@ for (const locale of ["en", "pl"]) {
          sentence it belongs to is.
 
          The install link (2026-11-25) sits second, after Start journal: the
-         splash's ways of getting the app are one set, the browser first. */
+         splash's ways of getting the app are one set, the browser first.
+
+         Since 2026-12-01 the splash names no Android store and no source
+         link: its third button jumps to the channel list, which explains them. */
       const links = await page
         .locator("main a")
         .evaluateAll((found) => found.map((a) => a.href));
@@ -497,8 +500,7 @@ for (const locale of ["en", "pl"]) {
         [
           JOURNAL_URL,
           JOURNAL_INSTALL_URL,
-          RELEASES_URL, // Obtainium, the one live channel
-          SOURCE_URL,
+          `${base}/${locale}/#get-it`, // Get it on Android
           `${base}/${locale}/privacy/`,
           JOURNAL_URL,
           RELEASES_URL, // its row in the channel list
@@ -685,16 +687,14 @@ test("the site keeps to its own origin and its own storage", async () => {
        policy in app.html is what makes that true of every link here, so
        following it tells GitHub nothing about which page it came from. */
     /* Five, and every one deliberate: Start journal twice, the install link
-       beside the first, and the source beside the channels and again in the
-       footer. Both destinations carry
+       beside the first, the one live channel in the channel list, and the
+       source in the footer. Both destinations carry
        rel="noopener", and the document-wide referrer policy in app.html means
        following either tells the far end nothing about which page it came
        from. */
     assert.deepEqual(outbound, [
       JOURNAL_URL,
       JOURNAL_INSTALL_URL,
-      RELEASES_URL,
-      SOURCE_URL,
       JOURNAL_URL,
       RELEASES_URL,
       SOURCE_URL,
@@ -917,7 +917,7 @@ test("reduced motion disables the moving parts rather than shortening them", asy
       .getByRole("link", { name: ACQUISITION.en.action })
       .first();
     const channel = page
-      .getByRole("link", { name: "Obtainium", exact: true })
+      .getByRole("link", { name: "Get it on Android" })
       .first();
 
     const animationOf = (locator) =>
@@ -1995,7 +1995,7 @@ const PRIVACY_CLAIMS = {
     "browser profile",
     "four-digit PIN",
     "25 characters",
-    "INTERNET permission",
+    "ask for internet access",
     "no network connections",
     ".ttbackup",
     "Auto-export",
@@ -2006,7 +2006,7 @@ const PRIVACY_CLAIMS = {
     "profil przeglądarki",
     "czterocyfrowym PIN-em",
     "Ma 25 znaków",
-    "uprawnienie INTERNET",
+    "dostęp do internetu",
     "połączeń sieciowych",
     ".ttbackup",
     "Eksport automatyczny",
