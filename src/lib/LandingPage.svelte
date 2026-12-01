@@ -120,11 +120,7 @@
   <!-- The splash. The definition leads and the claim answers it: a reader
        meets the word, completes the pun themselves, and only then is told what
        the app does (Alicja's decision, 2026-08-27). Nothing here explains the
-       joke, which is the whole trick.
-
-       The channel badges point at this page until each channel has an artifact
-       behind it; flipping them live is redesign ticket 04's, reading the
-       Journal repository's release state. -->
+       joke, which is the whole trick. -->
   <div class="splash">
     <div class="sun-well" aria-hidden="true">
       <!-- Sized in px and vw, never rem. A rem clamp scales with the root

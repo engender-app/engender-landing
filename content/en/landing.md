@@ -156,7 +156,7 @@ Four cells under the three ways in (browser, web app, Android), so the whole arg
 read before the first section heading. The cells are not headings, because they
 are not sections.
 
-> **Free, for good.** No price, no plan, no ads. The code is public and its licence keeps the app free, so that will never change.
+> **Free, for good.** No price, no plan, no ads. The code is public and its licence keeps it free.
 
 > **Nothing to sell.** The app has no server and no accounts. Your journal
 > is stored solely on your device, encrypted. You don't have to trust anyone not to sell
@@ -378,7 +378,7 @@ pitch figure may not be presented as a target.
 > use a disguise function that changes your lock screen, the app icon and its name in
 > the app drawer to neutral ones.
 >
-> **Access.** Use a passphrase, a PIN, your fingerprint or face, or your device's own lock.
+> **Access.** Use a passphrase, a PIN, your fingerprint or face, or your device's lock.
 >
 > **Disguise.** The browser tab says Notes instead of engender. On Android, the
 > app takes a neutral name and icon, and the lock screen, widgets and
@@ -524,7 +524,7 @@ already says them.*
 *Gate: shipped. The Journal repository is public, so "go and look" is checkable in
 the most literal way this page has.*
 
-> Even if I drop the project, your data stays within reach. It lives on your device, and the Android app needs no server, so it keeps working. At any time you can export your journal to CSV, which any spreadsheet opens, or to JSON; an encrypted backup also carries your photos and recordings. The code and the backup format are public, so anyone can keep the app going or build something that reads your backup, and the licence that allows this cannot be taken back.
+> Even if I drop the project, your data stays within reach. It lives on your device, and the Android app needs no server, so it keeps working. At any time you can export your journal to CSV, which any spreadsheet opens, or to JSON; an encrypted backup also carries your photos and recordings. The code and the backup format are public, so anyone can keep the app going or read your backup with their own tool. The licence cannot be taken back.
 
 No Ko-fi line. Settings has a Ko-fi row, but its link is not live yet, so a
 sentence pointing at it would be false. It can come back once the link works.

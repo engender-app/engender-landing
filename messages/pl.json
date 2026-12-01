@@ -29,7 +29,7 @@
   "promises": [
     {
       "heading": "Za darmo, na zawsze.",
-      "body": "Bez opłat, bez abonamentu, bez reklam. Kod jest jawny, a licencja pilnuje, żeby aplikacja została darmowa."
+      "body": "Bez opłat, bez abonamentu, bez reklam. Kod jest otwarty, a licencja pilnuje, żeby aplikacja została darmowa."
     },
     {
       "heading": "Nic na sprzedaż.",
@@ -54,7 +54,7 @@
   "privacyHandoff": [
     "Dziennik zostaje tylko na twoim urządzeniu, chyba że samx go wyeksportujesz. To oznacza, że nikt nie sprzeda Twoich danych, ale oznacza również, że nie da się odzyskać dziennika, do którego dostęp stracisz.",
     "Na urządzeniu jest zaszyfrowany, a ty wybierasz, czym go otwierasz: hasłem, PIN-em, odciskiem palca lub twarzą albo blokadą samego urządzenia. Na Androidzie aplikacja nie prosi nawet o dostęp do internetu. W przeglądarce serwer WWW widzi pobieranie aplikacji i sprawdzanie aktualizacji, ale nie ma dostępu do dziennika.",
-    "Jeśli nie chcesz polegać na moim serwerze, możesz postawić wersję przeglądarkową na własnym."
+    "Jeśli nie chcesz polegać na moim serwerze, możesz postawić wersję przeglądarkową na własnym serwerze."
   ],
   "sectionTour": "Ekrany",
   "tour": [
@@ -185,7 +185,7 @@
         },
         {
           "lead": "Szyfrowanie.",
-          "rest": " Cały dziennik, razem ze zdjęciami i nagraniami, jest zaszyfrowany. Na Androidzie klucza pilnuje zabezpieczony magazyn kluczy w telefonie."
+          "rest": " Cały dziennik, razem ze zdjęciami i nagraniami, jest zaszyfrowany. Na Androidzie klucza pilnuje magazyn kluczy w telefonie."
         }
       ]
     },
@@ -219,7 +219,7 @@
     },
     {
       "name": "F-Droid",
-      "note": "Robi własną kopię z jawnego kodu, więc nie musisz ufać plikowi ode mnie."
+      "note": "Robi własną kopię z otwartego kodu, więc nie musisz ufać plikowi ode mnie."
     },
     {
       "name": "Obtainium",
@@ -270,7 +270,7 @@
   "sectionSupport": "Kto to robi",
   "support": [
     "Nazywam się Alicja Barankiewicz i na co dzień zajmuję się inżynierią danych w Warszawie. Prowadzę też nazwozbior.pl, wyszukiwarkę wszystkich imion z rejestru PESEL dla osób, które szukają imienia dla siebie.",
-    "Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Są na twoim urządzeniu, a aplikacja na Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. W każdej chwili możesz wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON; zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są jawne, więc każdy może utrzymać aplikację przy życiu albo zrobić coś, co odczyta twoją kopię, a licencji, która na to pozwala, nie da się cofnąć."
+    "Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Są na twoim urządzeniu, a aplikacja na Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. W każdej chwili możesz wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON; zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są otwarte, więc każdy może prowadzić aplikację dalej albo napisać narzędzie do odczytu twojej kopii. Licencji nie da się cofnąć."
   ],
   "privacyPage": {
     "title": "Polityka prywatności",

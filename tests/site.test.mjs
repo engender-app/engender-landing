@@ -472,26 +472,14 @@ for (const locale of ["en", "pl"]) {
     try {
       await page.goto(`${base}/${locale}/`);
 
-      /* This list was [privacy, Journal] until ticket 09. The splash now
-         shows the four channel badges as buttons pointing at this page, on
-         Alicja's direction (2026-08-12): design the page as if the product
-         were finished. Each badge gets its real destination when its channel
-         has an artifact (Journal ticket 18). Start journal appears twice, at
-         the top for someone arriving convinced and in the acquisition
-         section for someone who has just read their way to a decision, and
-         both carry the bare URL and nothing else.
-
-         Ticket 03 added one more, and it is the only link on the site that
-         leaves it: the support section's copy says the source is public and to
-         go and look, and it said so without a link, which asked a reader to go
-         and find the thing the sentence is about. It is last because the
-         sentence it belongs to is.
-
-         The install link (2026-11-25) sits second, after Start journal: the
-         splash's ways of getting the app are one set, the browser first.
+      /* Start journal appears twice, at the top for someone arriving
+         convinced and in the acquisition section for someone who has just
+         read their way to a decision, and both carry the bare URL and nothing
+         else. The install link sits second, after it (2026-11-25).
 
          Since 2026-12-01 the splash names no Android store and no source
-         link: its third button jumps to the channel list, which explains them. */
+         link: its third button jumps to the channel list, which explains the
+         stores, because most readers have never heard of them. */
       const links = await page
         .locator("main a")
         .evaluateAll((found) => found.map((a) => a.href));
@@ -916,7 +904,7 @@ test("reduced motion disables the moving parts rather than shortening them", asy
     const action = page
       .getByRole("link", { name: ACQUISITION.en.action })
       .first();
-    const channel = page
+    const android = page
       .getByRole("link", { name: "Get it on Android" })
       .first();
 
@@ -935,7 +923,7 @@ test("reduced motion disables the moving parts rather than shortening them", asy
          style on. */
       layers: await page.locator(".rule").first().locator(".layer").count(),
       ctaTransition: await transitionOf(action),
-      badgeTransition: await transitionOf(channel),
+      androidTransition: await transitionOf(android),
     };
 
     assert.equal(
@@ -961,8 +949,8 @@ test("reduced motion disables the moving parts rather than shortening them", asy
       "CTA still transitions transform with reduced motion",
     );
     assert.ok(
-      !reduced.badgeTransition.includes("transform"),
-      "badge still transitions transform with reduced motion",
+      !reduced.androidTransition.includes("transform"),
+      "the Android button still transitions transform with reduced motion",
     );
 
     await page.emulateMedia({ reducedMotion: "no-preference" });

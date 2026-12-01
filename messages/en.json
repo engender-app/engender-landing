@@ -29,7 +29,7 @@
   "promises": [
     {
       "heading": "Free, for good.",
-      "body": "No price, no plan, no ads. The code is public and its licence keeps the app free, so that will never change."
+      "body": "No price, no plan, no ads. The code is public and its licence keeps it free."
     },
     {
       "heading": "Nothing to sell.",
@@ -165,7 +165,7 @@
         "Choose how to unlock the journal in Privacy and data. The journal can stay fully unlocked, but you can also lock it with a PIN, a passphrase or a fingerprint. You can also use a disguise function that changes your lock screen, the app icon and its name in the app drawer to neutral ones.",
         {
           "lead": "Access.",
-          "rest": " Use a passphrase, a PIN, your fingerprint or face, or your device's own lock."
+          "rest": " Use a passphrase, a PIN, your fingerprint or face, or your device's lock."
         },
         {
           "lead": "Disguise.",
@@ -223,7 +223,7 @@
     },
     {
       "name": "Obtainium",
-      "note": "Downloads engender from GitHub, where I publish it, and keeps it up to date."
+      "note": "Gets engender from GitHub, where I publish it, and updates it."
     },
     {
       "name": "Google Play",
@@ -270,7 +270,7 @@
   "sectionSupport": "Who made this",
   "support": [
     "I'm Alicja Barankiewicz, a data engineer in Warsaw. I also run nazwozbior.pl, which searches every name in the Polish PESEL registry for anyone looking for the one that fits.",
-    "Even if I drop the project, your data stays within reach. It lives on your device, and the Android app needs no server, so it keeps working. At any time you can export your journal to CSV, which any spreadsheet opens, or to JSON; an encrypted backup also carries your photos and recordings. The code and the backup format are public, so anyone can keep the app going or build something that reads your backup, and the licence that allows this cannot be taken back."
+    "Even if I drop the project, your data stays within reach. It lives on your device, and the Android app needs no server, so it keeps working. At any time you can export your journal to CSV, which any spreadsheet opens, or to JSON; an encrypted backup also carries your photos and recordings. The code and the backup format are public, so anyone can keep the app going or read your backup with their own tool. The licence cannot be taken back."
   ],
   "privacyPage": {
     "title": "Privacy policy",

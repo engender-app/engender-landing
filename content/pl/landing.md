@@ -96,7 +96,7 @@ until then. The Acquisition section below has the earlier reasoning.
 
 *Gate: shipped.*
 
-> **Za darmo, na zawsze.** Bez opłat, bez abonamentu, bez reklam. Kod jest jawny, a licencja pilnuje, żeby aplikacja została darmowa.
+> **Za darmo, na zawsze.** Bez opłat, bez abonamentu, bez reklam. Kod jest otwarty, a licencja pilnuje, żeby aplikacja została darmowa.
 
 > **Nic na sprzedaż.** Aplikacja nie posiada serwera ani koncepcji konta. Dziennik
 > jest zapisany tylko i wyłącznie na twoim urządzeniu, zaszyfrowany. Nie musisz ufać
@@ -144,7 +144,7 @@ reader.
 > prosi nawet o dostęp do internetu. W przeglądarce serwer WWW widzi pobieranie
 > aplikacji i sprawdzanie aktualizacji, ale nie ma dostępu do dziennika.
 >
-> Jeśli nie chcesz polegać na moim serwerze, możesz postawić wersję przeglądarkową na własnym.
+> Jeśli nie chcesz polegać na moim serwerze, możesz postawić wersję przeglądarkową na własnym serwerze.
 
 ---
 
@@ -318,7 +318,7 @@ address the reader in the past tense, "a day where all you managed was a mood" a
 > **Zrzuty i nagrania ekranu.** Na Androidzie włącz Blokuj zrzuty ekranu, żeby
 > zablokować zrzuty i nagrania oraz ukryć podgląd dziennika na liście ostatnich aplikacji.
 >
-> **Szyfrowanie.** Cały dziennik, razem ze zdjęciami i nagraniami, jest zaszyfrowany. Na Androidzie klucza pilnuje zabezpieczony magazyn kluczy w telefonie.
+> **Szyfrowanie.** Cały dziennik, razem ze zdjęciami i nagraniami, jest zaszyfrowany. Na Androidzie klucza pilnuje magazyn kluczy w telefonie.
 
 ### Wygląd
 
@@ -426,7 +426,7 @@ the heading does not gender the author.*
 *Gate: shipped. The Journal repository is public now, which was the condition this
 block waited on.*
 
-> Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Są na twoim urządzeniu, a aplikacja na Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. W każdej chwili możesz wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON; zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są jawne, więc każdy może utrzymać aplikację przy życiu albo zrobić coś, co odczyta twoją kopię, a licencji, która na to pozwala, nie da się cofnąć.
+> Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Są na twoim urządzeniu, a aplikacja na Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. W każdej chwili możesz wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON; zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są otwarte, więc każdy może prowadzić aplikację dalej albo napisać narzędzie do odczytu twojej kopii. Licencji nie da się cofnąć.
 
 ### Support
 

@@ -232,7 +232,7 @@ export function socialTags(preview: {
     `WebApplication` rather than the wider `SoftwareApplication`, because
     `url` points at the web Journal. The four properties after `inLanguage`
     each have a sentence on the page behind them (search and AI discovery
-    ticket 01): "Free" in the tagline, GPLv3 in the promise strip, "runs
+    ticket 01): "Free" in the tagline, GPLv3 in the questions, "runs
     in a browser" in the acquisition section, the public source in the
     support section. Android is in `operatingSystem` since a channel there
     went live. No `applicationCategory`, because the
