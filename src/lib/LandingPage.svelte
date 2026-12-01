@@ -8,7 +8,7 @@
   import { flagCycle } from '$lib/flagCycle.svelte';
   import { APP_ICONS, type AppIcon } from '$lib/appIcons';
   import CELL_SHOT_SIZES from '$lib/cellShots.json';
-  import { JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, SOURCE_URL, messages, pathFor, type Locale } from '$lib/site';
+  import { JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, messages, pathFor, type Locale } from '$lib/site';
 
   let { locale }: { locale: Locale } = $props();
 
@@ -120,11 +120,7 @@
   <!-- The splash. The definition leads and the claim answers it: a reader
        meets the word, completes the pun themselves, and only then is told what
        the app does (Alicja's decision, 2026-08-27). Nothing here explains the
-       joke, which is the whole trick.
-
-       The channel badges point at this page until each channel has an artifact
-       behind it; flipping them live is redesign ticket 04's, reading the
-       Journal repository's release state. -->
+       joke, which is the whole trick. -->
   <div class="splash">
     <div class="sun-well" aria-hidden="true">
       <!-- Sized in px and vw, never rem. A rem clamp scales with the root
@@ -198,8 +194,10 @@
         <!-- Every way of getting the app, as one set: the same shape, size and
              weight, so none reads as an afterthought (Alicja, 2026-11-25). The
              Journal in a browser leads and is the one in the live flag's
-             accent; installing it as a web app comes next, then the Android
-             channels, then the source. -->
+             accent; installing it as a web app comes next, then Android. The
+             Android button leads to the store list below rather than naming
+             stores here, because most readers have never heard of F-Droid or
+             Obtainium (Alicja, 2026-12-01). -->
         <ul class="ways">
           <li>
             <a class="way primary" href={JOURNAL_URL}>
@@ -213,23 +211,10 @@
               {m.installJournal}
             </a>
           </li>
-          {#each m.channels as channel (channel.name)}
-            {@const url = CHANNEL_URLS[channel.name]}
-            <li>
-              <!-- A channel with nothing behind it is greyed and is not a link. -->
-              <svelte:element this={url ? 'a' : 'span'} class={['way', !url && 'soon']} href={url} rel={url && 'noopener'} title={url ? undefined : m.channelStatus}>
-                {#if CHANNEL_MARKS[channel.name]}
-                  <Mark name={CHANNEL_MARKS[channel.name]} size="1.6em" />
-                {/if}
-                {channel.name}
-                {#if !url}<span class="unheard">{m.channelStatus}</span>{/if}
-              </svelte:element>
-            </li>
-          {/each}
           <li>
-            <a class="way" href={SOURCE_URL} rel="noopener">
-              <Mark name="github" size="1.6em" />
-              github
+            <a class="way" href="#get-it">
+              <Mark name="android" size="1.6em" />
+              {m.getAndroid}
             </a>
           </li>
         </ul>
@@ -345,7 +330,7 @@
     </div>
   </section>
 
-  <section class="acquisition-wrap">
+  <section class="acquisition-wrap" id="get-it">
     <div class="acquisition">
       <div class="acquisition-head">
         <div class="section-head reveal">
@@ -833,25 +818,6 @@
     transition:
       border-color var(--dur-fast),
       background-color var(--dur-fast);
-  }
-
-  /* Grey by colour rather than by opacity, so the name stays readable. */
-  .way.soon,
-  .way.soon:hover {
-    border-color: var(--hairline);
-    background: transparent;
-    color: var(--text-2);
-    cursor: default;
-    transform: none;
-  }
-
-  .unheard {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 
   .channels strong a {

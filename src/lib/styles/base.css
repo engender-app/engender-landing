@@ -516,6 +516,14 @@ a {
   }
 }
 
+/* An in-page link travels to its target instead of jumping there in one
+   frame: the splash's Android button is one, and it crosses the whole page. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Out of the layout, still in the accessibility tree. The theme switch is
    labelled by its visible label, so that label cannot be display:none on narrow
    screens - it would take the switch's accessible name with it. */

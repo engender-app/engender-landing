@@ -96,9 +96,7 @@ until then. The Acquisition section below has the earlier reasoning.
 
 *Gate: shipped.*
 
-> **Za darmo, na zawsze.** Bez opłat, bez abonamentu, bez reklam. Aplikacja jest
-> dostępna na licencji GPLv3, a jej kod jest otwarty, więc nigdy nie zobaczysz w
-> engender reklamy czy płatnej subskrypcji.
+> **Za darmo, na zawsze.** Bez opłat, bez abonamentu, bez reklam. Kod jest otwarty, a licencja pilnuje, żeby aplikacja została darmowa.
 
 > **Nic na sprzedaż.** Aplikacja nie posiada serwera ani koncepcji konta. Dziennik
 > jest zapisany tylko i wyłącznie na twoim urządzeniu, zaszyfrowany. Nie musisz ufać
@@ -128,8 +126,7 @@ future, where Polish does not gender the first person.
 > aplikacja nigdy cię nie oceni. engender wie, że każda tranzycja jest inna - dlatego w
 > ustawieniach możesz samx wybrać, które funkcjonalności cię interesują, a które nie.
 >
-> To wolne oprogramowanie: bez ceny, subskrypcji ani reklam. Licencja GPLv3 pilnuje,
-> żeby tak zostało.
+> To wolne oprogramowanie: bez ceny, subskrypcji ani reklam. Licencja pilnuje, żeby tak zostało.
 
 „Skale nazywasz po swojemu” instead of „sam nazywasz”, which would gender the
 reader.
@@ -147,8 +144,7 @@ reader.
 > prosi nawet o dostęp do internetu. W przeglądarce serwer WWW widzi pobieranie
 > aplikacji i sprawdzanie aktualizacji, ale nie ma dostępu do dziennika.
 >
-> Jeśli nie chcesz polegać na moim serwerze, możesz postawić aplikację u siebie: każdy
-> release publikuje ją jako bundle do wystawienia z własnego serwera.
+> Jeśli nie chcesz polegać na moim serwerze, możesz postawić wersję przeglądarkową na własnym serwerze.
 
 ---
 
@@ -322,9 +318,7 @@ address the reader in the past tense, "a day where all you managed was a mood" a
 > **Zrzuty i nagrania ekranu.** Na Androidzie włącz Blokuj zrzuty ekranu, żeby
 > zablokować zrzuty i nagrania oraz ukryć podgląd dziennika na liście ostatnich aplikacji.
 >
-> **Szyfrowanie.** engender szyfruje bazę dziennika losowym kluczem, a do
-> szyfrowania zdjęć i nagrań używa AES-256-GCM. Na Androidzie klucz dziennika
-> chroni Android Keystore.
+> **Szyfrowanie.** Cały dziennik, razem ze zdjęciami i nagraniami, jest zaszyfrowany. Na Androidzie klucza pilnuje magazyn kluczy w telefonie.
 
 ### Wygląd
 
@@ -403,7 +397,7 @@ tłumaczone. Źródła twierdzeń są w `faq-copy.md` tego ticketu.*
 > Na twoim urządzeniu, zaszyfrowany. engender nie ma kont ani serwera, na którym leżałyby wpisy, więc nie mogę ich przeczytać.
 
 > **Czy engender działa na iPhonie?**
-> Tak, przez przeglądarkę. Aplikacji na iPhone'a nie ma i nie jest planowana, ale wersja webowa to w zasadzie ta sama aplikacja, z prawie tymi samymi funkcjami. Na sprzęcie Apple można ją otworzyć w Safari albo zainstalować jako PWA: Udostępnij, potem „Do ekranu początkowego”.
+> Tak, przez przeglądarkę. Aplikacji na iPhone'a nie ma i nie jest planowana, ale wersja webowa to w zasadzie ta sama aplikacja, z prawie tymi samymi funkcjami. Na sprzęcie Apple można ją otworzyć w Safari albo dodać do ekranu początkowego: Udostępnij, potem „Do ekranu początkowego”.
 
 > **Co, jeśli zgubię telefon albo zapomnę PIN-u?**
 > Nie odzyskam ani dziennika, ani PIN-u. Dziennik ze zgubionego telefonu przepada, chyba że masz kopię zapasową: zaszyfrowany plik wyeksportowany wcześniej i trzymany gdzie indziej. Na zapomniany PIN pomaga klucz odzyskiwania, ale trzeba go utworzyć zawczasu.
@@ -432,7 +426,7 @@ the heading does not gender the author.*
 *Gate: shipped. The Journal repository is public now, which was the condition this
 block waited on.*
 
-> Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Są na twoim urządzeniu, a aplikacja na Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. W każdej chwili możesz wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON; zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są otwarte, więc każdy może postawić własną wersję aplikacji albo napisać narzędzie, które odczyta twoją kopię. Licencji GPLv3 nie da się cofnąć.
+> Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Są na twoim urządzeniu, a aplikacja na Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. W każdej chwili możesz wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON; zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są otwarte, więc każdy może prowadzić aplikację dalej albo napisać narzędzie do odczytu twojej kopii. Licencji nie da się cofnąć.
 
 ### Support
 

@@ -152,14 +152,13 @@ message key is still `startJournal`.
 
 *Gate: shipped.*
 
-Four cells under Start journal and the channel badges, so the whole argument is
+Four cells under the three ways in (browser, web app, Android), so the whole argument is
 read before the first section heading. The cells are not headings, because they
 are not sections.
 
-> **Free, for good.** No price, no plan, no ads. The app is available at GPLv3 license.
-> It's also open source, which means you'll never see an ad or a paid subscription here.
+> **Free, for good.** No price, no plan, no ads. The code is public and its licence keeps it free.
 
-> **Nothing to sell.** The app has no backend or a concept of an account. Your journal
+> **Nothing to sell.** The app has no server and no accounts. Your journal
 > is stored solely on your device, encrypted. You don't have to trust anyone not to sell
 > your most intimate data - I cannot sell what I do not have.
 
@@ -208,8 +207,7 @@ above.
 > ask for internet permission. In a browser, the web host sees the app being loaded
 > and checking for updates, and nothing of what you write.
 >
-> If you would rather not rely on my server at all, you can host the app yourself: every
-> release publishes it as a bundle you can serve from your own server.
+> If you would rather not rely on my server at all, you can put the web app on a server of your own.
 
 Conclusion first, mechanism second, the limit in the same breath. The Android
 line is checkable by anyone: the Journal's `AndroidManifest.xml` declares no
@@ -380,8 +378,7 @@ pitch figure may not be presented as a target.
 > use a disguise function that changes your lock screen, the app icon and its name in
 > the app drawer to neutral ones.
 >
-> **Access.** Use a passphrase, a PIN with a device key, supported biometrics or a
-> device-bound key.
+> **Access.** Use a passphrase, a PIN, your fingerprint or face, or your device's lock.
 >
 > **Disguise.** The browser tab says Notes instead of engender. On Android, the
 > app takes a neutral name and icon, and the lock screen, widgets and
@@ -397,9 +394,7 @@ pitch figure may not be presented as a target.
 > **Screen capture.** On Android, turn on Block screenshots to stop screenshots and
 > screen recording and hide the journal preview in Recents.
 >
-> **Encryption.** engender encrypts the journal database with a random key and
-> uses AES-256-GCM for photos and recordings. Android Keystore protects the journal
-> key.
+> **Encryption.** The whole journal, photos and recordings included, is encrypted. On Android, the phone's own key store protects the key.
 
 ### How it looks
 
@@ -450,6 +445,10 @@ does.
 listing. When the channels go live, Play and F-Droid use their own artwork under their
 own rules, and Aurora and Obtainium get this site's own controls.
 
+**The hero names no store.** Its Android button scrolls here instead of listing
+Aurora, F-Droid and Obtainium, because a reader who has never heard of them meets
+the names with this section's notes beside them (Alicja, 2026-12-01).
+
 **One line each, and none of them is a tutorial.** Every note says the one thing that
 changes a reader's decision and stops. How to point Obtainium at a repository is
 Obtainium's documentation, not this site's.
@@ -497,7 +496,7 @@ already says them.*
 > On your device, encrypted. engender has no account and no server that holds your entries, so I cannot read them.
 
 > **Does engender work on iPhone?**
-> Yes, in the browser. There is no iPhone app and none is planned, but the web version is essentially the same app, with almost the same features. Apple users can open it in Safari or put it on the Home Screen as a PWA: tap Share, then Add to Home Screen.
+> Yes, in the browser. There is no iPhone app and none is planned, but the web version is essentially the same app, with almost the same features. Apple users can open it in Safari or put it on the Home Screen: tap Share, then Add to Home Screen.
 
 > **What happens if I lose my phone or forget my PIN?**
 > I cannot recover either. A journal on a lost phone is gone unless you exported a backup, an encrypted file you keep somewhere else. A forgotten PIN needs the recovery key, if you made one beforehand.
@@ -525,7 +524,7 @@ already says them.*
 *Gate: shipped. The Journal repository is public, so "go and look" is checkable in
 the most literal way this page has.*
 
-> Even if I drop the project, your data stays within reach. It lives on your device, and the Android app needs no server, so it keeps working. At any time you can export your journal to CSV, which any spreadsheet opens, or to JSON; an encrypted backup also carries your photos and recordings. The code and the backup format are open, so anyone can host their own copy of the app or write a tool that reads your backup. The GPLv3 licence cannot be taken back.
+> Even if I drop the project, your data stays within reach. It lives on your device, and the Android app needs no server, so it keeps working. At any time you can export your journal to CSV, which any spreadsheet opens, or to JSON; an encrypted backup also carries your photos and recordings. The code and the backup format are public, so anyone can keep the app going or read your backup with their own tool. The licence cannot be taken back.
 
 No Ko-fi line. Settings has a Ko-fi row, but its link is not live yet, so a
 sentence pointing at it would be false. It can come back once the link works.

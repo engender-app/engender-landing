@@ -48,7 +48,7 @@ what is current.
 
 *Gate: shipped.*
 
-> The Android app does not request the INTERNET permission. It opens no network connections, and it opts out of Android's cloud backup. The privacy policy lists its permissions.
+> The Android app does not ask for internet access. It opens no network connections, and it opts out of Android's cloud backup. The privacy policy lists its permissions.
 
 ### Backups and exports
 
