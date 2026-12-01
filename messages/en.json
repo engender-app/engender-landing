@@ -215,7 +215,7 @@
   "channels": [
     {
       "name": "Aurora",
-      "note": "The same build as Google Play, without your Google account attached to the download."
+      "note": "The same app as on Google Play, downloaded without your Google account."
     },
     {
       "name": "F-Droid",
