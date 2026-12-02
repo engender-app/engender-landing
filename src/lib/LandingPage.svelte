@@ -1245,6 +1245,8 @@
 
   /* ---- Support -------------------------------------------------------- */
 
+  /* The questions share the support section's grid and measure, so the two
+     sections that are mostly prose read as one register. */
   .questions-section,
   .support-section {
     display: grid;
@@ -1253,8 +1255,6 @@
     padding-block: clamp(5rem, 14vh, 9rem);
   }
 
-  /* The questions share the support section's grid and measure, so the two
-     sections that are mostly prose read as one register. */
 
   /* The heading stays on one line: the column grows to fit it. */
   .support-section {

@@ -45,7 +45,7 @@ export const RELEASES_URL = `${SOURCE_URL}/releases/latest`;
     the next deploy simply proves the new one. */
 export const INDEXNOW_KEY = '7839d22266f407bd356c523bb17e7908';
 
-/** The licence the promise strip names, as the text a machine can follow. */
+/** The licence the page names, as the text a machine can follow. */
 export const LICENSE_URL = 'https://www.gnu.org/licenses/gpl-3.0.html';
 
 export const LOCALES = ['en', 'pl'] as const;
@@ -237,8 +237,8 @@ export function socialTags(preview: {
     support section. Android is in `operatingSystem` since a channel there
     went live. No `applicationCategory`, because the
     page names none and the nearest one in the vocabulary is a health
-    category this site does not claim. No screenshot, until ticket 15
-    captures the tour from invented data.
+    category this site does not claim. No screenshot: the tour's frames are
+    invented data, and they live in the Guide now.
 
     It reaches the page through `{@html}` because Svelte compiles a `<script>`
     written in markup as the component's own script, which is why the language
