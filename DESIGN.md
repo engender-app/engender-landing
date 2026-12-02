@@ -460,9 +460,11 @@ more space above a heading than below it throughout.
 
 ### Named Rules
 
-**A picture sits next to the sentences it proves.** The eight screen frames are
-distributed into the feature groups they illustrate rather than collected into a
-strip of their own. Nothing on this page scrolls sideways.
+**A picture sits next to the sentences it proves.** Each feature cell carries a
+crop of its own screen, and the one full frame left on the landing page, Export,
+sits in the group whose sentences it proves. The tour of eight frames is the
+Guide's, at the end of Getting started (2026-12-02), so the landing page shows
+each part of the app once. Nothing on this page scrolls sideways.
 
 **Presentation binds to a group's `id`, never to its position.** English has
 seven feature groups and Polish five, so any index-based mapping is wrong on one
@@ -533,8 +535,8 @@ line-art mark and the channel name. Hover moves to `surface-2` and takes an
 
 ### The frames
 
-Where the eight screenshots will go, one in each feature group whose sentences
-it illustrates. A phone: a 26px device radius and a 4px bezel in that frame's own
+Export on the landing page, and the eight-frame tour in the Guide's Getting
+started chapter (`TourFrames.svelte`). A phone: a 26px device radius and a 4px bezel in that frame's own
 flag colour, around a screen-shaped `surface-2`. Each frame's bezel follows the
 live flag on the motif's own duration, a different stripe each and a little
 later than the one before it.

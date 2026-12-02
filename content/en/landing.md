@@ -150,49 +150,19 @@ message key is still `startJournal`.
 
 ### The promise strip
 
-*Gate: shipped.*
-
-Four cells under the three ways in (browser, web app, Android), so the whole argument is
-read before the first section heading. The cells are not headings, because they
-are not sections.
-
-> **Free, for good.** No price, no plan, no ads. The code is public and its licence keeps it free.
-
-> **Nothing to sell.** The app has no server and no accounts. Your journal
-> is stored solely on your device, encrypted. You don't have to trust anyone not to sell
-> your most intimate data - I cannot sell what I do not have.
-
-> **All of it, in one place.** Journal, stats, HRT, surgeries, tryouts, eras, voice
-> practice and a printable summary for your clinician.
-
-> **By trans people, for trans people.** The app is made by one trans person from
-> Warsaw, Poland. There is no company or corporation behind it.
-
-"I cannot sell what I do not have" states the mechanism instead of promising
-anything, which is how the objections table in the marketing context answers the
-same worry.
+Removed on 2026-12-02 (landing restructure). The four cells restated what the
+tagline under the headline already says and what three later sections say at
+length, so the page made its pitch twice before the first heading. Their content
+went where it is argued in full: "Nothing to sell" to the privacy act, "All of it,
+in one place" to Features, "Free, for good" and "By trans people, for trans
+people" to Who made this.
 
 ### What this is
 
-*Gate: shipped.*
-
-> engender is where you keep your transition: how you feel from day to day, what HRT you
-> take, what you are trying out (such as a name or pronouns), what is coming up
-> (surgeries, appointments) and what has already happened (milestones, eras). It is a
-> journal first. Around it are several modules focused on various aspects of a gender
-> transition.
->
-> Nothing in it decides anything about you. You name your own scales and pick what to
-> track, and the app will never judge you for anything. engender knows, that every
-> transition is different - that's why in settings you can set which features/modules
-> are of interest for you and which can be hidden.
->
-> It is free software: there is no price, no plan and nothing to upsell, and the
-> licence keeps it that way.
-
-The first paragraph answers "is this for me" rather than repeating the hero. The
-third drops the one-trans-person sentence, which now sits in the strip directly
-above.
+Removed on 2026-12-02 (landing restructure). Its first paragraph listed the
+modules the Features grid shows, and its third repeated "free". The second
+paragraph was the only thing nowhere else on the page; it became the line under
+the Features heading.
 
 ### Where it stands on privacy
 
@@ -228,45 +198,11 @@ screenshots still use invented data; the page no longer says so.
 
 ### Captions
 
-*Gate: shipped, all nine. Ticket 06 recaptures the screenshots; the captions hold. Ticket 10 added Voice, so the tour after the grid has eight frames and Export stays in its group.*
+*Gate: shipped.*
 
-**Home**
-
-> The greeting, what is coming up, and the parts of the app you pinned there.
-> The mood faces log an entry for right now in one action, so on a day when you
-> cannot face writing, you can still log something.
-
-**An entry**
-
-> Mood, your scales, tags, a note, photos. Only the mood is required, so a day
-> where all you managed was a mood is still a day you logged.
-
-**The month**
-
-> Coloured by mood, or by any scale you choose, with easy browsing by date and search.
-
-**One day, twice**
-
-> Gender can shift through a day, so a day holds as many entries as it needs and
-> stamps each one with its time. The day's own colour is their average.
-
-**Search**
-
-> Search your notes and your tags as you type.
-
-**Six months of one scale**
-
-> Every scale gets its own chart and its own average over however many days you pick.
-
-**Milestones**
-
-> Dated days that matter, in order. The ones ahead count down. The ones behind come back
-> each year as a reminder of good times.
-
-**Voice**
-
-> The same passage recorded today and a month ago, side by side. Pitch, resonance and
-> speaking rate describe each take.
+The tour moved to the Guide's first chapter on 2026-12-02 (landing restructure),
+with its captions: `guide-getting-started.md`, The screens. Export stays here, in
+the group whose sentences it proves.
 
 **Export**
 
@@ -279,6 +215,14 @@ screenshots still use invented data; the page no longer says so.
 The grid follows the order Alicja gave on 2026-09-29 (ticket 10): what a reader
 came looking for, rather than the app's own Health / Steps / Support / Media map.
 The screenshot tour follows it, then one paragraph for the rest.
+
+### Features intro
+
+*Gate: shipped.*
+
+> Nothing in it decides anything about you. You name your own scales, pick what to track and hide the parts you don't need.
+
+The sentence the old "What this is" section had that nothing else says.
 
 ### Features
 
@@ -515,9 +459,16 @@ already says them.*
 
 *Gate: shipped. Ticket 10 retitled the section and put the person first.*
 
-> I'm Alicja Barankiewicz, a data engineer in Warsaw. I also run nazwozbior.pl, which
-> searches every name in the Polish PESEL registry for anyone looking for the one that
-> fits.
+> I'm Alicja Barankiewicz, a trans data engineer in Warsaw, and I make engender on my
+> own. There is no company behind it. It costs nothing, with no plan and no ads.
+>
+> I also run nazwozbior.pl, which searches every name in the Polish PESEL registry for
+> anyone looking for the one that fits.
+
+Since 2026-12-02 the first paragraph carries what the promise strip's "Free, for
+good" and "By trans people, for trans people" cells said, so the page says each
+once. The licence sentence is not repeated here; the Source paragraph below ends
+on it.
 
 ### Source
 

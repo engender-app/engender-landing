@@ -987,12 +987,11 @@ test("without scripting the page reads, in the system theme", async () => {
   try {
     await page.goto(`${base}/pl/`);
     assert.equal(await documentLanguage(page), "pl");
-    /* One more section than there are headings: the features act is split in
-       two by the privacy act that interrupts it, and the continuation carries
-       no heading of its own. */
+    /* One section per heading. The features act is no longer split by the
+       privacy act; the careful controls that followed it belong to privacy. */
     assert.equal(
       await page.locator("main section").count(),
-      sectionHeadings("pl").length + 1,
+      sectionHeadings("pl").length,
     );
     assert.equal(
       await themeNow(page),
@@ -1179,7 +1178,6 @@ test("a production build is indexable, sitemap and robots in agreement", async (
     Acquisition keeps its heading in ACQUISITION, where it already was. */
 const HEADINGS = {
   en: {
-    overview: "What this is",
     privacy: "What it protects from, and what it doesn't",
     tour: "The screens",
     features: "Features",
@@ -1188,7 +1186,6 @@ const HEADINGS = {
     support: "Who made this",
   },
   pl: {
-    overview: "Co to jest",
     privacy: "Przed czym chroni, a przed czym nie",
     tour: "Ekrany",
     features: "Funkcje",
@@ -1208,14 +1205,18 @@ const HEADINGS = {
     the careful controls, so the threat model is read before the controls that
     answer it. And "the screens" stopped being a section of its own - the eight
     frames moved into the feature groups they illustrate - so its heading is
-    now the frame disclosure inside the features act, one level down. */
+    now the frame disclosure inside the features act, one level down.
+
+    The 2026-12-02 restructure took out the promise strip and "What this is",
+    which restated the hero and the features, moved the tour to the Guide, and
+    put "Who made this" before the acquisition, since who makes the app and
+    why it is free are part of deciding to install it. */
 const SECTION_ORDER = [
-  "overview",
   "features",
   "privacy",
+  "support",
   "acquisition",
   "questions",
-  "support",
 ];
 const sectionHeadings = (locale) =>
   SECTION_ORDER.map((section) => HEADINGS[locale][section]);
@@ -1371,13 +1372,11 @@ for (const locale of ["en", "pl"]) {
         .evaluateAll((found) => found.map((h) => h.textContent.trim()));
       assert.deepEqual(headings, sectionHeadings(locale));
 
-      /* The screens' heading is still on the page and still says what it says;
-         it introduces the frames from inside the features act rather than
-         heading a section of its own. */
-      assert.equal(
-        await page.locator(".screens-note h3").innerText(),
-        HEADINGS[locale].tour,
-        "the frame disclosure lost its heading",
+      /* The tour lives in the Guide now, so the landing page shows each part
+         of the app once. */
+      assert.ok(
+        !(await page.locator("main").innerText()).includes(HEADINGS[locale].tour),
+        "the tour's heading is still on the landing page",
       );
 
       assert.equal(
@@ -1396,27 +1395,46 @@ for (const locale of ["en", "pl"]) {
   test(`${locale}: the tour pairs nine captions with local screenshots`, async () => {
     const { context, page } = await visitor({});
     try {
-      await page.goto(`${base}/${locale}/`);
+      /* Eight frames in the Guide's first chapter, Export on the landing page
+         in the group whose sentences it proves. Collected from both and
+         compared as a set, since their order is that split and not the
+         catalogue's own. */
+      const visited = [];
+      for (const [path, order] of [
+        [`/${locale}/guide/`, ["home", "entry", "month", "day", "search", "scale", "voice", "milestones"]],
+        [`/${locale}/`, ["export"]],
+      ]) {
+        await page.goto(`${base}${path}`);
+        const screens = await page
+          .locator(".frames h4")
+          .evaluateAll((found) => found.map((h) => h.textContent.trim()));
+        const images = await page.locator(".frames img").evaluateAll((found) =>
+          found.map((img) => ({
+            src: img.getAttribute("src"),
+            alt: img.getAttribute("alt"),
+            loading: img.getAttribute("loading"),
+            width: img.getAttribute("width"),
+            height: img.getAttribute("height"),
+          })),
+        );
+        assert.deepEqual(
+          images.map((image) => image.src),
+          order.map((name) => `/screens/${locale}-${name}.webp`),
+          `${path} shows the wrong frames`,
+        );
+        visited.push({ screens, images });
+      }
+      assert.deepEqual(
+        visited.flatMap((at) => at.screens).sort(),
+        [...TOUR[locale]].sort(),
+      );
 
-      /* The captions are distributed across the feature groups they
-         illustrate, so they are collected from the page rather than from one
-         section, and compared as a set: their document order is that
-         distribution and not the catalogue's own order. */
-      const screens = await page
-        .locator(".frames h4")
-        .evaluateAll((found) => found.map((h) => h.textContent.trim()));
-      assert.deepEqual([...screens].sort(), [...TOUR[locale]].sort());
-
-      const images = page.locator(".frames img");
-      const imageOrder = ["home", "entry", "month", "day", "search", "scale", "voice", "milestones", "export"];
-      assert.equal(await images.count(), imageOrder.length);
-      for (const [index, image] of (await images.all()).entries()) {
-        const src = `/screens/${locale}-${imageOrder[index]}.webp`;
-        assert.equal(await image.getAttribute("src"), src);
-        assert.ok((await image.getAttribute("alt"))?.length >= 30, `${src} has no descriptive alt text`);
-        assert.equal(await image.getAttribute("loading"), "lazy");
-        assert.equal(await image.getAttribute("width"), "864");
-        assert.equal(await image.getAttribute("height"), "1536");
+      for (const image of visited.flatMap((at) => at.images)) {
+        const { src } = image;
+        assert.ok(image.alt?.length >= 30, `${src} has no descriptive alt text`);
+        assert.equal(image.loading, "lazy");
+        assert.equal(image.width, "864");
+        assert.equal(image.height, "1536");
         const response = await page.request.get(`${base}${src}`);
         assert.equal(response.status(), 200, `${src} is missing`);
         assert.match(response.headers()["content-type"], /image\/webp/);
@@ -1589,7 +1607,9 @@ for (const locale of ["en", "pl"]) {
       const { context, page } = await visitor({ javaScriptEnabled: false });
       try {
         await page.goto(`${base}${guidePath(locale, chapter)}`);
-        const images = page.locator("main article img");
+        /* The chapter's own shots. Getting started also carries the tour's
+           frames, which the tour test checks. */
+        const images = page.locator("main article .chapter-shots img");
         assert.ok(await images.count() >= 1, `${chapter} has no screenshot`);
         if (["getting-started", "calendar", "health", "support", "privacy"].includes(chapter)) {
           assert.ok(await images.count() >= 2, `${chapter} needs both screen states`);
@@ -3202,31 +3222,34 @@ for (const locale of ["en", "pl"]) {
     const { context, page } = await visitor({});
     try {
       await page.setViewportSize({ width: 390, height: 844 });
-      await page.goto(`${base}/${locale}/`);
-      await page.evaluate(() => {
-        document.documentElement.style.fontSize = "200%";
-      });
-      await nextFrame(page);
+      let frames = 0;
+      for (const path of [`/${locale}/`, `/${locale}/guide/`]) {
+        await page.goto(`${base}${path}`);
+        await page.evaluate(() => {
+          document.documentElement.style.fontSize = "200%";
+        });
+        await nextFrame(page);
 
-      const cut = await page.evaluate(() =>
-        [...document.querySelectorAll(".frames li")]
-          .map((item) => {
-            const caption = item.querySelector("p");
-            return {
-              screen: item.querySelector("h4").textContent,
-              /* Overflowing its own box is the failure a clip would cause. */
-              hidden: Math.round(caption.scrollHeight - caption.clientHeight),
-            };
-          })
-          .filter((item) => item.hidden > 1),
-      );
-      assert.deepEqual(cut, [], `/${locale}/ cuts a caption off at 200% text`);
+        const cut = await page.evaluate(() =>
+          [...document.querySelectorAll(".frames li")]
+            .map((item) => {
+              const caption = item.querySelector("p");
+              return {
+                screen: item.querySelector("h4").textContent,
+                /* Overflowing its own box is the failure a clip would cause. */
+                hidden: Math.round(caption.scrollHeight - caption.clientHeight),
+              };
+            })
+            .filter((item) => item.hidden > 1),
+        );
+        assert.deepEqual(cut, [], `${path} cuts a caption off at 200% text`);
 
-      const frames = await page.locator(".frames li").count();
+        frames += await page.locator(".frames li").count();
+      }
       assert.equal(
         frames,
         9,
-        `/${locale}/ renders ${frames} frames, expected all nine`,
+        `/${locale}/ and its guide render ${frames} frames, expected all nine`,
       );
     } finally {
       await context.close();
@@ -3406,17 +3429,17 @@ test("the frames wear the live flag, a different stripe each", async () => {
      one colour. */
   const { context, page } = await visitor({});
   try {
-    await page.goto(`${base}/en/`);
+    await page.goto(`${base}/en/guide/`);
     await page.waitForLoadState("networkidle");
 
     const frames = page.locator(".frames .frame");
-    assert.equal(await frames.count(), 9, "there are not nine frames");
+    assert.equal(await frames.count(), 8, "the guide's tour is not eight frames");
 
     const edges = await frames.evaluateAll((found) =>
       found.map((node) => getComputedStyle(node).borderTopColor),
     );
 
-    /* One of the sixteen flags has to account for all nine edges. */
+    /* One of the sixteen flags has to account for all eight edges. */
     const owners = FLAG_STRIPES.filter((stripes) => {
       const palette = new Set(stripes.map(asRgb));
       return edges.every((edge) => palette.has(edge));
@@ -4384,20 +4407,23 @@ const HOLDS = {
 const PALETTE_LEAD = { en: "Sixteen palettes", pl: "Szesnaście palet" };
 
 for (const locale of ["en", "pl"]) {
-  test(`${locale}: the promises, the eight holds and the tour sit in order`, async () => {
+  test(`${locale}: the eight holds sit in order and the tour is in the guide`, async () => {
     const { context, page } = await visitor({});
     try {
       await page.goto(`${base}/${locale}/`);
-      assert.equal(await page.locator(".after-field .promises li").count(), 4);
+      /* The promise strip is gone: the tagline says its short form, and the
+         sections after the features say each promise in full, once. */
+      assert.equal(await page.locator(".promises").count(), 0);
       assert.deepEqual(
         await page.locator(".features .holds h3").allInnerTexts(),
         HOLDS[locale],
       );
-      assert.equal(await page.locator(".features .tour .frames li").count(), 8);
       assert.equal(await page.locator(".group .frames li").count(), 1);
       const main = await page.locator("main").innerText();
       assert.ok(main.includes(PALETTE_LEAD[locale]), "the palette count is not sixteen");
       assert.ok(!/ko-fi/i.test(main), "Ko-fi is on the page before its link is live");
+      await page.goto(`${base}/${locale}/guide/`);
+      assert.equal(await page.locator("article .frames li").count(), 8);
     } finally {
       await context.close();
     }

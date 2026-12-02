@@ -80,3 +80,48 @@ what is current.
 > **Done.** Go to Today opens your journal.
 >
 > Every step except Lock can be skipped, and Straight to the app ends setup early and keeps what you chose. After restoring a backup you are only asked about the lock, permissions and disguise.
+
+### The screens
+
+*Gate: shipped.*
+
+Moved from the landing page on 2026-12-02, captions unchanged. The landing page
+keeps Export, in its Keeping it group.
+
+**Home**
+
+> The greeting, what is coming up, and the parts of the app you pinned there.
+> The mood faces log an entry for right now in one action, so on a day when you
+> cannot face writing, you can still log something.
+
+**An entry**
+
+> Mood, your scales, tags, a note, photos. Only the mood is required, so a day
+> where all you managed was a mood is still a day you logged.
+
+**The month**
+
+> Coloured by mood, or by any scale you choose, with easy browsing by date and search.
+
+**One day, twice**
+
+> Gender can shift through a day, so a day holds as many entries as it needs and
+> stamps each one with its time. The day's own colour is their average.
+
+**Search**
+
+> Search your notes and your tags as you type.
+
+**Six months of one scale**
+
+> Every scale gets its own chart and its own average over however many days you pick.
+
+**Milestones**
+
+> Dated days that matter, in order. The ones ahead count down. The ones behind come back
+> each year as a reminder of good times.
+
+**Voice**
+
+> The same passage recorded today and a month ago, side by side. Pitch, resonance and
+> speaking rate describe each take.
