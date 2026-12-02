@@ -534,7 +534,7 @@
      one column, and stating it twice indented the action past the words it
      answers to. */
   .after-field {
-    padding-block: clamp(2rem, 6vh, 3.5rem) clamp(4rem, 12vh, 9rem);
+    padding-block: clamp(2rem, 6vh, 3.5rem) 0;
   }
 
   .sun-well {
@@ -689,7 +689,10 @@
     max-width: 46ch;
   }
 
+  /* Across both columns: in the first alone the third way wrapped onto a
+     line of its own beside an empty column. */
   .actions {
+    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
