@@ -26,37 +26,12 @@
     "subheadline": "engender pomaga ci zrozumieć swój gender, nadając twoim uczuciom czas i kontekst. Prowadź swój dziennik i trackuj swój gender za pomocą proponowanych lub zdefiniowanych przez Ciebie skal, a po jakimś czasie wejdź w statystyki i dowiedz się czegoś nowego o sobie!",
     "tagline": "Za darmo. Bez konta. 100% lokalnie."
   },
-  "promises": [
-    {
-      "heading": "Za darmo, na zawsze.",
-      "body": "Bez opłat, bez abonamentu, bez reklam. Kod jest otwarty, a licencja pilnuje, żeby aplikacja została darmowa."
-    },
-    {
-      "heading": "Nic na sprzedaż.",
-      "body": "Aplikacja nie posiada serwera ani koncepcji konta. Dziennik jest zapisany tylko i wyłącznie na twoim urządzeniu, zaszyfrowany. Nie musisz ufać nikomu, że nie sprzeda Twoich najbardziej intymnych danych - ponieważ zwyczajnie nie mam do nich dostępu."
-    },
-    {
-      "heading": "Wszystko w jednym miejscu.",
-      "body": "Dziennik, statystyki, HRT, operacje, próby genderowe (zaimki, imię, prezentacja), ery (np przed coming out, po HRT), ćwiczenia głosu i podsumowanie do lekarza, które można wydrukować. To tylko wierzchołek góry lodowej!"
-    },
-    {
-      "heading": "Od osób trans dla osób trans.",
-      "body": "Aplikacja jest napisana przez pojedynczą trans programistkę z Warszawy. Nie stoi za nią żadna korporacja."
-    }
-  ],
-  "sectionOverview": "Co to jest",
-  "overview": [
-    "engender to miejsce na twoją tranzycję: jak się czujesz z dnia na dzień, jakie leki przyjmujesz, co próbujesz (np imię czy zaimki), co cię czeka (wizyty, operacje) i co już za tobą (kamienie milowe, ery). Rdzeniem aplikacji jest dziennik. Wokół niego jest kilkanaście modułów poświęconych różnym aspektom tranzycji. ",
-    "Nic o tobie nie decyduje. Skale nazywasz po swojemu i wybierasz, co trackować, a aplikacja nigdy cię nie oceni. engender wie, że każda tranzycja jest inna - dlatego w ustawieniach możesz samx wybrać, które funkcjonalności cię interesują, a które nie.",
-    "To wolne oprogramowanie: bez ceny, subskrypcji ani reklam. Licencja pilnuje, żeby tak zostało."
-  ],
   "sectionPrivacy": "Przed czym chroni, a przed czym nie",
   "privacyHandoff": [
     "Dziennik zostaje tylko na twoim urządzeniu, chyba że samx go wyeksportujesz. To oznacza, że nikt nie sprzeda Twoich danych, ale oznacza również, że nie da się odzyskać dziennika, do którego dostęp stracisz.",
     "Na urządzeniu jest zaszyfrowany, a ty wybierasz, czym go otwierasz: hasłem, PIN-em, odciskiem palca lub twarzą albo blokadą samego urządzenia. Na Androidzie aplikacja nie prosi nawet o dostęp do internetu. W przeglądarce serwer WWW widzi pobieranie aplikacji i sprawdzanie aktualizacji, ale nie ma dostępu do dziennika.",
     "Jeśli nie chcesz polegać na moim serwerze, możesz postawić wersję przeglądarkową na własnym serwerze."
   ],
-  "sectionTour": "Ekrany",
   "tour": [
     {
       "screen": "Ekran główny",
@@ -105,6 +80,7 @@
     }
   ],
   "sectionFeatures": "Funkcje",
+  "featuresIntro": "Nic o tobie nie decyduje. Skale nazywasz po swojemu, wybierasz, co trackować, a to, czego nie potrzebujesz, możesz ukryć.",
   "features": [
     {
       "id": "keeping",
@@ -269,7 +245,8 @@
   ],
   "sectionSupport": "Kto to robi",
   "support": [
-    "Nazywam się Alicja Barankiewicz i na co dzień zajmuję się inżynierią danych w Warszawie. Prowadzę też nazwozbior.pl, wyszukiwarkę wszystkich imion z rejestru PESEL dla osób, które szukają imienia dla siebie.",
+    "Nazywam się Alicja Barankiewicz. Jestem osobą trans, na co dzień zajmuję się inżynierią danych w Warszawie, a engender robię sama. Nie stoi za nim żadna firma. Aplikacja jest darmowa, bez abonamentu i bez reklam.",
+    "Prowadzę też nazwozbior.pl, wyszukiwarkę wszystkich imion z rejestru PESEL dla osób, które szukają imienia dla siebie.",
     "Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Są na twoim urządzeniu, a aplikacja na Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. W każdej chwili możesz wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON; zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są otwarte, więc każdy może prowadzić aplikację dalej albo napisać narzędzie do odczytu twojej kopii. Licencji nie da się cofnąć."
   ],
   "privacyPage": {
@@ -446,6 +423,11 @@
                 "alt": "Krok z imieniem pyta, jak aplikacja ma się do ciebie zwracać, i pozwala pominąć odpowiedź."
               }
             ]
+          },
+          {
+            "heading": "Ekrany",
+            "paragraphs": [],
+            "tour": true
           }
         ]
       },

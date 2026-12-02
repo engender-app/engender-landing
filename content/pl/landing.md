@@ -94,42 +94,15 @@ until then. The Acquisition section below has the earlier reasoning.
 
 ### The promise strip
 
-*Gate: shipped.*
-
-> **Za darmo, na zawsze.** Bez opłat, bez abonamentu, bez reklam. Kod jest otwarty, a licencja pilnuje, żeby aplikacja została darmowa.
-
-> **Nic na sprzedaż.** Aplikacja nie posiada serwera ani koncepcji konta. Dziennik
-> jest zapisany tylko i wyłącznie na twoim urządzeniu, zaszyfrowany. Nie musisz ufać
-> nikomu, że nie sprzeda Twoich najbardziej intymnych danych - ponieważ zwyczajnie nie
-> mam do nich dostępu.
-
-> **Wszystko w jednym miejscu.** Dziennik, statystyki, HRT, operacje, próby genderowe
-> (zaimki, imię, prezentacja), ery (np przed coming out, po HRT), ćwiczenia głosu i
-> podsumowanie do lekarza, które można wydrukować. To tylko wierzchołek góry lodowej!
-
-> **Od osób trans dla osób trans.** Aplikacja jest napisana przez pojedynczą trans
-> programistkę z Warszawy. Nie stoi za nią żadna korporacja.
-
-„Nigdy go nie widzę” and „nie sprzedam” keep the author in the present and the
-future, where Polish does not gender the first person.
+Removed on 2026-12-02 (landing restructure), same as the English: the four cells
+restated the tagline and three later sections. „Nic na sprzedaż” went to the
+privacy act, „Wszystko w jednym miejscu” to Funkcje, „Za darmo, na zawsze” and
+„Od osób trans dla osób trans” to „Kto to robi”.
 
 ### What this is
 
-*Gate: shipped.*
-
-> engender to miejsce na twoją tranzycję: jak się czujesz z dnia na dzień, jakie leki
-> przyjmujesz, co próbujesz (np imię czy zaimki), co cię czeka (wizyty, operacje) i co
-> już za tobą (kamienie milowe, ery). Rdzeniem aplikacji jest dziennik. Wokół niego jest
-> kilkanaście modułów poświęconych różnym aspektom tranzycji.
->
-> Nic o tobie nie decyduje. Skale nazywasz po swojemu i wybierasz, co trackować, a
-> aplikacja nigdy cię nie oceni. engender wie, że każda tranzycja jest inna - dlatego w
-> ustawieniach możesz samx wybrać, które funkcjonalności cię interesują, a które nie.
->
-> To wolne oprogramowanie: bez ceny, subskrypcji ani reklam. Licencja pilnuje, żeby tak zostało.
-
-„Skale nazywasz po swojemu” instead of „sam nazywasz”, which would gender the
-reader.
+Removed on 2026-12-02 (landing restructure). Its second paragraph became the line
+under the Funkcje heading; the rest repeated the grid and the word free.
 
 ### Where it stands on privacy
 
@@ -158,43 +131,11 @@ screenshots still use invented data; the page no longer says so.
 
 ### Captions
 
-*Gate: shipped, all eight.*
+*Gate: shipped.*
 
-**Ekran główny**
-
-> Powitanie, co przed tobą (dawki leków, wizyty, kamienie milowe), szybkie zaznaczenie nastroju oraz przypięte moduły aplikacji.
-
-**Wpis**
-
-> Nastrój, twoje skale, tagi, notatka, zdjęcia. Jedynie nastrój jest obowiązkowy, więc dzień, w którym energii starczyło tylko na nastrój, i tak się liczy.
-
-**Miesiąc**
-
-> Dni pokolorowane według nastroju lub innej skali, którą wybierzesz, a do tego proste przeglądanie wpisów po dacie i wyszukiwanie.
-
-**Jeden dzień, dwa wpisy**
-
-> Gender jest zmienny w czasie, czasem mniej lub bardziej dynamicznie, więc możesz dodać
-> tyle wpisów w ciągu dnia, ile potrzebujesz. Przy wyświetlaniu dnia aplikacja uśrednia
-> do jednej wartości.
-
-**Wyszukiwanie**
-
-> Szukaj w notatkach i tagach w trakcie pisania.
-
-**Pół roku jednej skali**
-
-> Każda skala ma swój wykres i swoją średnią z okresu, który wybierzesz.
-
-**Kamienie milowe**
-
-> Twoje ważne dni. Te przed tobą odliczają czas. Te za tobą wracają co roku jako
-> przypomnienia dobrych chwil.
-
-**Głos**
-
-> Ten sam tekst przeczytany dziś i miesiąc temu, obok siebie. Wysokość, rezonans i tempo
-> mówienia opisują każde nagranie.
+Przewodnik po ekranach przeniesiony 2026-12-02 do pierwszego rozdziału Przewodnika
+(`guide-getting-started.md`, Ekrany), razem z podpisami. Eksport zostaje tutaj, w
+grupie, której zdania pokazuje.
 
 **Eksport**
 
@@ -208,6 +149,15 @@ Same order and same claims as the English grid (ticket 10). Two English sentence
 address the reader in the past tense, "a day where all you managed was a mood" and
 "the chapter you were in when you wrote it", so the Polish is built around them:
 „dzień z samym nastrojem to też dzień z wpisem” and „rozdziału, w którym powstał”.
+
+### Features intro
+
+*Gate: shipped.*
+
+> Nic o tobie nie decyduje. Skale nazywasz po swojemu, wybierasz, co trackować, a to, czego nie potrzebujesz, możesz ukryć.
+
+„Skale nazywasz po swojemu” instead of „sam nazywasz”, which would gender the
+reader. „Trackować” is Alicja's word from the old section and stays.
 
 ### Features
 
@@ -417,9 +367,16 @@ tłumaczone. Źródła twierdzeń są w `faq-copy.md` tego ticketu.*
 *Gate: shipped. Ticket 10 retitled the section „Kto to robi”, present tense, so
 the heading does not gender the author.*
 
-> Nazywam się Alicja Barankiewicz i na co dzień zajmuję się inżynierią danych w
-> Warszawie. Prowadzę też nazwozbior.pl, wyszukiwarkę wszystkich imion z rejestru PESEL
-> dla osób, które szukają imienia dla siebie.
+> Nazywam się Alicja Barankiewicz. Jestem osobą trans, na co dzień zajmuję się
+> inżynierią danych w Warszawie, a engender robię sama. Nie stoi za nim żadna firma.
+> Aplikacja jest darmowa, bez abonamentu i bez reklam.
+>
+> Prowadzę też nazwozbior.pl, wyszukiwarkę wszystkich imion z rejestru PESEL dla osób,
+> które szukają imienia dla siebie.
+
+Since 2026-12-02 the first paragraph carries the promise strip's „Za darmo, na
+zawsze” and „Od osób trans dla osób trans”. „Robię sama” genders the author, who
+is named in the same breath.
 
 ### Source
 

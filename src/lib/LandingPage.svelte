@@ -4,6 +4,7 @@
   import FlagSun from '$lib/FlagSun.svelte';
   import StripeRule from '$lib/StripeRule.svelte';
   import Mark from '$lib/Mark.svelte';
+  import TourFrames from '$lib/TourFrames.svelte';
   import { FLAGS } from '$lib/flags';
   import { flagCycle } from '$lib/flagCycle.svelte';
   import { APP_ICONS, type AppIcon } from '$lib/appIcons';
@@ -14,16 +15,9 @@
 
   const m = $derived(messages[locale]);
 
-  /* The eight screens are not a section of their own. They were a sideways
-     strip of eight placeholder frames a reader had to scroll through before
-     reaching anything the frames illustrated (Alicja's decision, 2026-08-27).
-     Since ticket 10 seven of them follow the grid of what the app holds, so
-     every claim is read before its picture, and Export stays in the group
-     whose sentences it proves.
-
-     Everything below keys on a group's `id`, never on its position. The first
-     build of this section mapped frames by index while the two languages had
-     different groups, and it disabled every frame on the Polish page and
+  /* Everything below keys on a group's `id`, never on its position. The first
+     build of the feature groups mapped frames by index while the two languages
+     had different groups, and it disabled every frame on the Polish page and
      dropped eight approved captions with them.
 
      The ids live in the message catalogue beside each group. They are not copy
@@ -46,14 +40,6 @@
     Obtainium: RELEASES_URL
   };
 
-  /* By index into `m.tour`, whose order is ticket 02's: Home, An entry, The
-     month, One day twice, Search, Six months of one scale, Milestones,
-     Export, Voice. Voice was added last (ticket 10) so the indices before it
-     held; it sits after the scale chart. All but Export illustrate what the grid holds, so they sit
-     together after it (ticket 10); Export stays in the group whose sentences
-     it proves. */
-  const TOUR_FRAMES = [0, 1, 2, 3, 4, 5, 8, 6];
-  const TOUR_SCREENS = ['home', 'entry', 'month', 'day', 'search', 'scale', 'milestones', 'export', 'voice'];
   /* A lazy crop can arrive after its card has been revealed, and painting it
      then would swap the empty panel for the picture in one frame. One that has
      not arrived by hydration waits transparent and fades in when it does;
@@ -97,23 +83,12 @@
   const CAREFUL_GROUP = 'careful';
   const PALETTE_GROUP = 'looks';
 
-  /* Where the privacy act interrupts the run: immediately before the careful
-     group, in whichever position that group happens to occupy. Privacy used to
-     be a single handoff paragraph two sections above eight placeholder frames,
-     which gave the page's strongest claim its least room. It is a full act
-     now, and putting it here is what lets "if you need to be careful" read
-     straight after the threat model rather than from the middle of a feature
-     list. Anchored to the group rather than to a number so it lands in the
-     same place in both languages. */
-  const split = $derived(
-    (() => {
-      const at = m.features.findIndex((group) => group.id === CAREFUL_GROUP);
-      /* A catalogue with no careful group at all puts the whole run before the
-         privacy act rather than losing half of it. */
-      const cut = at === -1 ? m.features.length : at;
-      return { before: m.features.slice(0, cut), after: m.features.slice(cut) };
-    })(),
-  );
+  /* The careful group belongs to the privacy act, read straight after the
+     threat model it answers; every other group is a feature. Anchored to the
+     group's id rather than to a position so it lands in the same place in both
+     languages. */
+  const featureGroups = $derived(m.features.filter((group) => group.id !== CAREFUL_GROUP));
+  const carefulGroup = $derived(m.features.find((group) => group.id === CAREFUL_GROUP));
 </script>
 
 <PageShell {locale} page="landing" title={m.pageTitle}>
@@ -219,35 +194,8 @@
           </li>
         </ul>
       </div>
-      <!-- The whole argument before the first section heading (ticket 10):
-           four short claims a reader takes in before scrolling on a desktop.
-           Not headings, because they are not sections; the page's outline
-           still starts at the overview. -->
-      <ul class="promises cells">
-        {#each m.promises as promise, index (promise.heading)}
-          <!-- The hero's own entrance, continuing its stagger, rather than a
-               scroll wipe: on a desktop the strip starts just above the fold,
-               and a scrubbed wipe would sit there half uncovered until the
-               reader scrolled (47% clipped at 1440x900). -->
-          <li class="enter" style:--enter={5 + index}>
-            <p class="cell-head">{promise.heading}</p>
-            <p>{promise.body}</p>
-          </li>
-        {/each}
-      </ul>
     </div>
   </div>
-
-  <section class="overview">
-    <div class="section-head reveal">
-      <h2>{m.sectionOverview}</h2>
-      <StripeRule />
-    </div>
-    <div class="overview-copy">
-      <div class="lede"><Prose paragraphs={m.overview.slice(0, 1)} reveal /></div>
-      <Prose paragraphs={m.overview.slice(1)} reveal />
-    </div>
-  </section>
 
   <section class="features">
     <div class="features-head">
@@ -255,6 +203,9 @@
         <h2>{m.sectionFeatures}</h2>
         <StripeRule />
       </div>
+      <!-- The one thing the old "What this is" section said that nothing else
+           on the page does: the app decides nothing about you. -->
+      <p class="features-intro reveal">{m.featuresIntro}</p>
     </div>
     <!-- What a reader came looking for, in the order Alicja gave (ticket
          10), rather than the app's own information architecture. -->
@@ -283,18 +234,10 @@
         </li>
       {/each}
     </ul>
-    <div class="tour">
-      <!-- The heading alone since ticket 10: Alicja cut the invented-data
-           notice that used to sit under it. -->
-      <div class="screens-note reveal">
-        <h3>{m.sectionTour}</h3>
-      </div>
-      {@render frames(TOUR_FRAMES, 4)}
-    </div>
     <p class="also reveal">{m.holdsAlso}</p>
 
     <div class="feature-groups">
-      {#each split.before as group (group.id)}
+      {#each featureGroups as group (group.id)}
         {@render featureGroup(group)}
       {/each}
     </div>
@@ -322,11 +265,22 @@
     </div>
   </section>
 
-  <section class="features features-tail">
-    <div class="feature-groups">
-      {#each split.after as group (group.id)}
-        {@render featureGroup(group)}
-      {/each}
+  <!-- Straight after the threat model, the controls that answer it: still
+       the privacy act, on the page rather than the field, because the
+       notice's hairlines and the group's text colours are measured there. -->
+  {#if carefulGroup}
+    <div class="careful-section">
+      {@render featureGroup(carefulGroup)}
+    </div>
+  {/if}
+
+  <section class="support-section">
+    <div class="section-head reveal">
+      <h2>{m.sectionSupport}</h2>
+      <StripeRule />
+    </div>
+    <div class="support reveal">
+      <Prose paragraphs={m.support} reveal />
     </div>
   </section>
 
@@ -406,53 +360,7 @@
     </div>
   </section>
 
-  <section class="support-section">
-    <div class="section-head reveal">
-      <h2>{m.sectionSupport}</h2>
-      <StripeRule />
-    </div>
-    <div class="support reveal">
-      <Prose paragraphs={m.support} reveal />
-    </div>
-  </section>
 </PageShell>
-
-{#snippet frames(screens: number[], across: number)}
-  <ol class="frames" style:--across={across}>
-    {#each screens as screen, at (screen)}
-      <li class="wipe" style:--reveal-index={screen}>
-        <!-- Shaped like the phone the screenshot will be of, and edged in
-             the live flag. The motif used to fill it, which read as
-             abstract art rather than as a place a picture goes; then each
-             frame was pinned to a flag of its own, which made the strip a
-             chart of all eight while everything else on the page was
-             showing one. They move together now (Alicja's note,
-             2026-08-28), so the frames belong to the same moment as the
-             motif and the rules. -->
-        <!-- A different stripe of the live flag each, so a row of frames
-             is several of the flag's colours rather than copies of one,
-             and each lands a little after the one before it (Alicja's note,
-             2026-08-28). Modulo the stripe count, so a three-stripe flag
-             repeats rather than leaving a frame with no colour. -->
-        <div
-          class="frame"
-          style:--frame-ink={flagCycle.flag.stripes[at % flagCycle.flag.stripes.length]}
-          style:--frame-delay="{at * 130}ms"
-        >
-          <img
-            src="/screens/{locale}-{TOUR_SCREENS[screen]}.webp"
-            alt={m.tour[screen].alt}
-            width="864"
-            height="1536"
-            loading="lazy"
-          />
-        </div>
-        <h4>{m.tour[screen].screen}</h4>
-        <p>{m.tour[screen].caption}</p>
-      </li>
-    {/each}
-  </ol>
-{/snippet}
 
 {#snippet featureGroup(group: (typeof messages)['en']['features'][number])}
   <article
@@ -466,7 +374,7 @@
     </div>
 
     {#if GROUP_FRAMES[group.id]}
-      {@render frames(GROUP_FRAMES[group.id], GROUP_FRAMES[group.id].length)}
+      <TourFrames {locale} screens={GROUP_FRAMES[group.id]} across={GROUP_FRAMES[group.id].length} />
     {/if}
 
     {#if group.id === PALETTE_GROUP}
@@ -518,8 +426,8 @@
 <style>
   /* ---- Shared ---------------------------------------------------------- */
 
-  .overview,
   .features,
+  .careful-section,
   .acquisition-wrap,
   .questions-section,
   .support-section,
@@ -881,25 +789,6 @@
     opacity: 0.75;
   }
 
-  /* ---- Overview -------------------------------------------------------- */
-
-  .overview {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
-    gap: clamp(2rem, 8vw, 7rem);
-    align-items: start;
-    padding-block: clamp(4rem, 12vh, 8rem);
-  }
-
-  .overview-copy :global(p) {
-    max-width: 54ch;
-    font-size: 1.0625rem;
-  }
-
-  .overview-copy .lede :global(p) {
-    margin-bottom: 2rem;
-  }
-
   /* ---- The ink field -------------------------------------------------- */
 
   .field {
@@ -948,28 +837,23 @@
     padding-block: clamp(4rem, 12vh, 8rem) clamp(3.5rem, 10vh, 6rem);
   }
 
-  .features-tail {
-    padding-block: clamp(4rem, 12vh, 8rem);
+  .careful-section {
+    padding-block: clamp(3.5rem, 10vh, 6rem) clamp(4rem, 12vh, 8rem);
+  }
+
+  /* What the old overview section added: one sentence, in the size a group's
+     own intro is set at. */
+  .features-intro {
+    margin: 1.5rem 0 0;
+    max-width: 56ch;
+    font-size: clamp(1.125rem, 1.7vw, 1.35rem);
+    font-weight: var(--weight-medium);
+    line-height: 1.4;
+    color: var(--text);
   }
 
   .features-head {
     margin-bottom: clamp(2.5rem, 7vh, 4.5rem);
-  }
-
-  /* The frames' heading, one level under the act's, because it introduces
-     the pictures rather than a body of copy. */
-  .screens-note {
-    max-width: 46rem;
-  }
-
-  /* A content title: the body face at 750, not the display face, because it
-     names a body of copy rather than an act. */
-  .screens-note h3 {
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: 1.125rem;
-    font-weight: var(--weight-bold);
-    letter-spacing: normal;
   }
 
   .feature-groups {
@@ -1000,10 +884,13 @@
     max-width: 26rem;
   }
 
+  /* A step under the act's heading rather than level with it: at 2.4rem
+     "Keeping it" and "On your phone" read as acts of their own, and the
+     features looked like four sections instead of one. */
   .group h3 {
     margin: 0;
-    font-size: clamp(1.5rem, 3vw, 2.4rem);
-    line-height: 1.02;
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    line-height: 1.1;
   }
 
   /* Readability was the note that started this rebuild. The entries were
@@ -1044,63 +931,7 @@
     margin-bottom: 0.5rem;
   }
 
-  /* ---- The frames ----------------------------------------------------- */
-
-  /* After the claims they illustrate, in a plain grid. No sideways strip and no
-     pinned pan: the strip made a reader scroll horizontally through eight
-     placeholders before meeting anything they explained. */
-  .frames {
-    display: grid;
-    grid-template-columns: repeat(var(--across), minmax(0, 1fr));
-    gap: clamp(1rem, 2.5vw, 2rem);
-    list-style: none;
-    margin: 0 0 clamp(2rem, 5vh, 3rem);
-    padding: 0;
-    /* A frame is 9:16, so a column's width decides its height. One frame in a
-       full-width grid was a placeholder two thirds of a window tall - the
-       Keeping it group was a poster of an empty box. Capped at what four across
-       would each get, so a group with one frame shows it at the same size as a
-       group with four. */
-    max-width: calc(var(--across) * 15rem + (var(--across) - 1) * 2rem);
-  }
-
-  .frame {
-    position: relative;
-    aspect-ratio: 9 / 16;
-    /* The one radius on the site that is not 6px, and it survives the budget
-       because a frame is a drawing of a device rather than a surface of this
-       site's: a phone has a corner radius out in the world. */
-    border-radius: 26px;
-    border: 4px solid var(--frame-ink);
-    transition: border-color var(--dur-motif) var(--ease-out) var(--frame-delay, 0ms);
-    background: var(--surface-2);
-    overflow: clip;
-    margin-bottom: 1rem;
-  }
-
-  .frame img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* A content title, so the body face at 750 - the app's rule 2 again, and
-     the same treatment a channel's name gets below. */
-  .frames h4 {
-    margin: 0 0 0.4rem;
-    font-size: 1.125rem;
-    font-weight: var(--weight-bold);
-  }
-
-  .frames p {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.55;
-    color: var(--text-2);
-  }
-
-  /* ---- Cells: the promise strip and what it holds -------------------- */
+  /* ---- Cells: what it holds ------------------------------------------ */
 
   /* Cells held by one hairline each, not cards. The app's rule 4 has three
      treatments and a box of surface colour is none of them: a thing is flush
@@ -1194,23 +1025,11 @@
     color: var(--text);
   }
 
-  /* Across the whole sheet, not in the text column: the after-field reuses the
-     splash's two-column sheet, and in its first column four cells were a word
-     or two wide. */
-  .promises {
-    grid-column: 1 / -1;
-    margin-top: clamp(2.5rem, 6vh, 4rem);
-  }
-
   .holds {
     margin-bottom: clamp(3.5rem, 10vh, 6rem);
   }
 
-  .tour .screens-note {
-    margin-bottom: clamp(1.75rem, 4vh, 2.5rem);
-  }
-
-  /* Full width, level with the four frames above it (Alicja, 2026-11-29). */
+  /* Full width, level with the row of cells above it. */
   .also {
     margin: 0 0 clamp(3.5rem, 10vh, 7rem);
     font-size: 1.0625rem;
@@ -1435,11 +1254,7 @@
   }
 
   /* The questions share the support section's grid and measure, so the two
-     reference sections before the footer read as one register. The bottom
-     padding goes to "Who made this", which opens with its own. */
-  .questions-section {
-    padding-bottom: 0;
-  }
+     sections that are mostly prose read as one register. */
 
   /* The heading stays on one line: the column grows to fit it. */
   .support-section {
@@ -1469,17 +1284,10 @@
   }
 
   @media (max-width: 60rem) {
-    .overview,
     .privacy-copy,
     .questions-section,
     .support-section {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    /* Four frames in a row is unreadable on a phone; two is the most that
-       leaves a caption a measure. A single frame stays single. */
-    .frames {
-      grid-template-columns: repeat(min(var(--across), 2), minmax(0, 1fr));
     }
 
     .acquisition-head {
@@ -1492,8 +1300,7 @@
   }
 
   @media (max-width: 48rem) {
-    .cells,
-    .frames {
+    .cells {
       grid-template-columns: minmax(0, 1fr);
     }
 
@@ -1505,12 +1312,6 @@
 
     .cell-shot img {
       height: auto;
-    }
-
-    /* Seven frames one above another would be a wall of empty phones, so the
-       tour keeps two across; a group's single frame stays single. */
-    .tour .frames {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .acquisition {

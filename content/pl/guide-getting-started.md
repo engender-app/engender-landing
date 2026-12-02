@@ -65,3 +65,46 @@ jest rozdział.
 > **Gotowe.** „Otwórz Dziś” przenosi cię do dziennika.
 >
 > Każdy krok oprócz Blokady można pominąć, a „Od razu do aplikacji” kończy konfigurację wcześniej i zachowuje to, co już wybrano. Po przywróceniu kopii zapasowej aplikacja pyta tylko o blokadę, uprawnienia i kamuflaż.
+
+### Ekrany
+
+*Gate: shipped.*
+
+Przeniesione ze strony głównej 2026-12-02, podpisy bez zmian. Eksport zostaje na
+stronie głównej, w grupie Kopie i eksport.
+
+**Ekran główny**
+
+> Powitanie, co przed tobą (dawki leków, wizyty, kamienie milowe), szybkie zaznaczenie nastroju oraz przypięte moduły aplikacji.
+
+**Wpis**
+
+> Nastrój, twoje skale, tagi, notatka, zdjęcia. Jedynie nastrój jest obowiązkowy, więc dzień, w którym energii starczyło tylko na nastrój, i tak się liczy.
+
+**Miesiąc**
+
+> Dni pokolorowane według nastroju lub innej skali, którą wybierzesz, a do tego proste przeglądanie wpisów po dacie i wyszukiwanie.
+
+**Jeden dzień, dwa wpisy**
+
+> Gender jest zmienny w czasie, czasem mniej lub bardziej dynamicznie, więc możesz dodać
+> tyle wpisów w ciągu dnia, ile potrzebujesz. Przy wyświetlaniu dnia aplikacja uśrednia
+> do jednej wartości.
+
+**Wyszukiwanie**
+
+> Szukaj w notatkach i tagach w trakcie pisania.
+
+**Pół roku jednej skali**
+
+> Każda skala ma swój wykres i swoją średnią z okresu, który wybierzesz.
+
+**Kamienie milowe**
+
+> Twoje ważne dni. Te przed tobą odliczają czas. Te za tobą wracają co roku jako
+> przypomnienia dobrych chwil.
+
+**Głos**
+
+> Ten sam tekst przeczytany dziś i miesiąc temu, obok siebie. Wysokość, rezonans i tempo
+> mówienia opisują każde nagranie.

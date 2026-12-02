@@ -5,6 +5,7 @@
   import Prose from '$lib/Prose.svelte';
   import FlagSun from '$lib/FlagSun.svelte';
   import StripeRule from '$lib/StripeRule.svelte';
+  import TourFrames, { TOUR_FRAMES } from '$lib/TourFrames.svelte';
   import { flagCycle } from '$lib/flagCycle.svelte';
   import { guidePage, messages, type GuideChapter, type Locale } from '$lib/site';
 
@@ -62,6 +63,11 @@
             <StripeRule />
           </div>
           <Prose paragraphs={section.paragraphs} />
+          {#if 'tour' in section}
+            <!-- The landing page's tour of the app, moved here so the landing
+                 page shows each part once (Alicja, 2026-12-02). -->
+            <TourFrames {locale} screens={TOUR_FRAMES} across={4} />
+          {/if}
           {#if 'images' in section}
             <div class="chapter-shots">
               {#each section.images as shot, at (shot.src)}

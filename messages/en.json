@@ -26,37 +26,12 @@
     "subheadline": "engender helps you understand your gender by giving time and context to your feelings. Keep a diary and track your gender with either proposed or custom-made scales. After a while, check out the statistics and learn something new about your gender!",
     "tagline": "Free. No account. 100% local."
   },
-  "promises": [
-    {
-      "heading": "Free, for good.",
-      "body": "No price, no plan, no ads. The code is public and its licence keeps it free."
-    },
-    {
-      "heading": "Nothing to sell.",
-      "body": "The app has no server and no accounts. Your journal is stored solely on your device, encrypted. You don't have to trust anyone not to sell your most intimate data - I cannot sell what I do not have."
-    },
-    {
-      "heading": "All of it, in one place.",
-      "body": "Journal, stats, HRT, surgeries, tryouts, eras, voice practice and a printable summary for your clinician."
-    },
-    {
-      "heading": "By trans people, for trans people.",
-      "body": "The app is made by one trans person from Warsaw, Poland. There is no company or corporation behind it."
-    }
-  ],
-  "sectionOverview": "What this is",
-  "overview": [
-    "engender is where you keep your transition: how you feel from day to day, what HRT you take, what you are trying out (such as a name or pronouns), what is coming up (surgeries, appointments) and what has already happened (milestones, eras). It is a journal first. Around it are several modules focused on various aspects of a gender transition.",
-    "Nothing in it decides anything about you. You name your own scales and pick what to track, and the app will never judge you for anything. engender knows, that every transition is different - that's why in settings you can set which features/modules are of interest for you and which can be hidden.",
-    "It is free software: there is no price, no plan and nothing to upsell, and the licence keeps it that way."
-  ],
   "sectionPrivacy": "What it protects from, and what it doesn't",
   "privacyHandoff": [
     "Your journal stays on your device. There is no engender account, no server, and no copy of your entries anywhere but where you put them. I cannot read your journal, but I also cannot recover it.",
     "On your device it is encrypted, and you choose what opens it: a passphrase, a PIN, your fingerprint or face, or the device's own lock. On Android the app does not even ask for internet permission. In a browser, the web host sees the app being loaded and checking for updates, and nothing of what you write.",
     "If you would rather not rely on my server at all, you can put the web app on a server of your own."
   ],
-  "sectionTour": "The screens",
   "tour": [
     {
       "screen": "Home",
@@ -105,6 +80,7 @@
     }
   ],
   "sectionFeatures": "Features",
+  "featuresIntro": "Nothing in it decides anything about you. You name your own scales, pick what to track and hide the parts you don't need.",
   "features": [
     {
       "id": "keeping",
@@ -269,7 +245,8 @@
   ],
   "sectionSupport": "Who made this",
   "support": [
-    "I'm Alicja Barankiewicz, a data engineer in Warsaw. I also run nazwozbior.pl, which searches every name in the Polish PESEL registry for anyone looking for the one that fits.",
+    "I'm Alicja Barankiewicz, a trans data engineer in Warsaw, and I make engender on my own. There is no company behind it. It costs nothing, with no plan and no ads.",
+    "I also run nazwozbior.pl, which searches every name in the Polish PESEL registry for anyone looking for the one that fits.",
     "Even if I drop the project, your data stays within reach. It lives on your device, and the Android app needs no server, so it keeps working. At any time you can export your journal to CSV, which any spreadsheet opens, or to JSON; an encrypted backup also carries your photos and recordings. The code and the backup format are public, so anyone can keep the app going or read your backup with their own tool. The licence cannot be taken back."
   ],
   "privacyPage": {
@@ -446,6 +423,11 @@
                 "alt": "Name step asks what the app should call you and says the answer can be skipped."
               }
             ]
+          },
+          {
+            "heading": "The screens",
+            "paragraphs": [],
+            "tour": true
           }
         ]
       },
