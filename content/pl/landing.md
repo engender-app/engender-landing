@@ -134,8 +134,21 @@ screenshots still use invented data; the page no longer says so.
 *Gate: shipped.*
 
 Przewodnik po ekranach przeniesiony 2026-12-02 do pierwszego rozdziału Przewodnika
-(`guide-getting-started.md`, Ekrany), razem z podpisami. Eksport zostaje tutaj, w
-grupie, której zdania pokazuje.
+(`guide-getting-started.md`, Ekrany), razem z podpisami. Eksport zostaje tutaj.
+2026-12-03 przeszedł z Kopii i eksportu, gdzie jedna klatka zajmowała wysokość
+telefonu, do grupy prywatności, jako ostatnia z rzędu czterech.
+
+**Prywatność i dane**
+
+> Blokada, kamuflaż i kopie zapasowe są w jednym miejscu w ustawieniach.
+
+**Blokada i odzyskiwanie**
+
+> Wybierasz, jak otwiera się dziennik i kiedy znowu się blokuje.
+
+**Kamuflaż**
+
+> Po włączeniu karta przeglądarki ma tytuł Notatki.
 
 **Eksport**
 
@@ -243,7 +256,9 @@ reader. „Trackować” is Alicja's word from the old section and stays.
 >
 > **Działa bez sieci.** Po pierwszej wizycie otworzysz dziennik także bez internetu.
 
-### Jeśli potrzebujesz prywatności
+### Funkcje prywatności
+
+Do 2026-12-03 „Jeśli potrzebujesz prywatności”; zmiana nazwy razem z rzędem ekranów.
 
 *Gate: shipped.*
 

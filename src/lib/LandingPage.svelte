@@ -75,8 +75,11 @@
   const SHOT_PANEL = Math.max(
     ...Object.values(CELL_SHOT_SIZES).flatMap((sizes) => Object.values(sizes).map(([w, h]) => h / w)),
   );
+  /* One frame alone under Keeping it took a phone's height for one
+     sentence (Alicja, 2026-12-03). The privacy group shows a row instead:
+     where its settings are, the lock, the disguise, the encrypted export. */
   const GROUP_FRAMES: Record<string, number[]> = {
-    keeping: [7],
+    careful: [9, 10, 11, 7],
   };
 
   /* The groups whose presentation is not a plain list of sentences. */

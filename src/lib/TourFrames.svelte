@@ -1,13 +1,13 @@
 <script lang="ts" module>
   /* By index into `m.tour`, whose order is ticket 02's: Home, An entry, The
      month, One day twice, Search, Six months of one scale, Milestones,
-     Export, Voice. Voice was added last (ticket 10) so the indices before it
-     held. */
-  const TOUR_SCREENS = ['home', 'entry', 'month', 'day', 'search', 'scale', 'milestones', 'export', 'voice'];
+     Export, Voice, then the privacy group's three. Each was added at the end
+     so the indices before it held. */
+  const TOUR_SCREENS = ['home', 'entry', 'month', 'day', 'search', 'scale', 'milestones', 'export', 'voice', 'privacy', 'lock', 'disguise'];
 
-  /* The tour as the guide shows it: everything but Export, with Voice after
-     the scale chart. Export stays on the landing page, in the group whose
-     sentences it proves. */
+  /* The tour as the guide shows it: everything but Export and the privacy
+     screens, with Voice after the scale chart. Those four are the landing
+     page's privacy group. */
   export const TOUR_FRAMES = [0, 1, 2, 3, 4, 5, 8, 6];
 </script>
 
