@@ -407,10 +407,12 @@ ever changes, these strings change in the same commit as the Journal's `SECURITY
 *Gate: shipped, in `messages/en.json` under `demo`, not quoted here for the reason above.*
 
 A second, quieter way in, under the three buttons in the hero (Alicja chose this
-placement on 2026-12-04): a text link to `https://demo.engender.app/`, the app opened
-on an invented journal. It is a link and never a button, so Start today keeps the only
-filled shape on the page, and its wording says the journal is invented, in the words
-the demo's own bar uses ("This journal is made up"). The host serves its first build at
+placement on 2026-12-04): a link to `https://demo.engender.app/`, the app opened on
+a sample journal. It is a link and never a button, so Start today keeps the only
+filled shape on the page. On 2026-12-05 Alicja picked its present shape from three
+rendered options: an eye, the link in bold with an arrow, and a note under it,
+"a sample journal with 270 entries". She asked for "sample" over "made-up", in
+Polish "przykładowy" or "testowy" over "zmyślony". The host serves its first build at
 the v1.3.0 release; `scripts/check-links.mjs` lists it as pending until then.
 
 ### Staged: the Play signing warning

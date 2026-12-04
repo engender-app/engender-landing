@@ -190,7 +190,16 @@
             </a>
           </li>
         </ul>
-        <p class="demo">{@render demoLink(m.demo)}</p>
+        <!-- The demo is a second, quieter way in, so it is a link and never a
+             button: the primary action keeps the only filled shape on the
+             page. The note under it says what is behind it, and is the link's
+             description. A plain link to the demo's origin, in this tab like
+             the Journal's. -->
+        <p class="demo">
+          <Mark name="eye" size="1.4em" />
+          <a class="demo-link" href={DEMO_URL} aria-describedby="demo-note"><span class="label">{m.demo.link}</span><span class="arrow" aria-hidden="true">→</span></a>
+          <span class="demo-note" id="demo-note">{m.demo.note}</span>
+        </p>
       </div>
     </div>
   </div>
@@ -359,14 +368,6 @@
   </section>
 
 </PageShell>
-
-<!-- The demo is a second, quieter way in, so it is a text link and never a
-     button: the primary action keeps the only filled shape on the page. A plain
-     link to the demo's origin with nothing appended, in this tab like the
-     Journal's. -->
-{#snippet demoLink(line: { before: string; link: string })}
-  {#if line.before}<span>{line.before}</span>{/if}<a class="demo-link" href={DEMO_URL}>{line.link}</a>
-{/snippet}
 
 {#snippet featureGroup(group: (typeof messages)['en']['features'][number])}
   <article
@@ -701,35 +702,55 @@
     gap: 0.5rem;
   }
 
+  /* The eye, then the link, then the note under the link, the note lined up
+     with the link's first letter rather than with the eye. */
   .demo {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto 1fr;
     align-items: center;
-    column-gap: 0.35em;
-    margin: 0 0 0 0.35rem;
+    column-gap: 0.6rem;
+    margin: 0.25rem 0 0 0.35rem;
     font-size: 1.0625rem;
-    line-height: 1.6;
+    line-height: 1.4;
     color: var(--text-2);
   }
 
   .demo-link {
+    justify-self: start;
     display: inline-flex;
     align-items: center;
+    gap: 0.4em;
     min-height: var(--target);
     color: var(--text);
-    font-weight: var(--weight-medium);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
-    text-decoration-color: var(--text-2);
-    /* The underline changes on hover and the ink does not: the contrast
-       probe clears every colour to read what is behind the words, and a colour
-       still mid-transition would not clear. */
-    transition: text-decoration-color var(--dur-fast);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
   }
 
-  .demo-link:hover {
+  /* The words carry the line and the arrow does not, so the line never
+     breaks at the gap between them. */
+  .demo-link .label {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
     text-decoration-color: var(--accent-2);
+  }
+
+  /* The arrow leans toward where the link goes. The ink never changes on
+     hover: the contrast probe clears every colour to read what is behind
+     the words, and a colour still mid-transition would not clear. */
+  .demo-link .arrow {
+    transition: translate var(--dur-fast) var(--ease-out);
+  }
+
+  .demo-link:hover .arrow,
+  .demo-link:focus-visible .arrow {
+    translate: 0.25em 0;
+  }
+
+  .demo-note {
+    grid-column: 2;
+    margin-top: -0.35rem;
+    font-size: 0.9375rem;
   }
 
   .ways {

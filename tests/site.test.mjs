@@ -31,11 +31,11 @@ const JOURNAL_URL = "https://journal.engender.app/";
    these tests only read the link and never request it. */
 const DEMO_URL = "https://demo.engender.app/";
 
-/* What the demo link says, by language: the one thing it must say is that the
-   journal behind it is invented. */
+/* What the demo link says, by language, and the note that describes it: the
+   one thing the pair must say is that the journal behind it is a sample. */
 const DEMO_LINK = {
-  en: "Look around a made-up journal first",
-  pl: "Zajrzyj do testowego dziennika",
+  en: { name: "Try the demo", note: "a sample journal with 270 entries" },
+  pl: { name: "Zajrzyj do testowego dziennika", note: "270 przykładowych wpisów" },
 };
 
 /* The Journal again, asked to offer to install itself: a browser installs an
@@ -509,10 +509,15 @@ for (const locale of ["en", "pl"]) {
         "main offered something besides the splash actions, the privacy page and Start journal",
       );
 
-      const demo = page.getByRole("link", { name: DEMO_LINK[locale] });
+      const demo = page.getByRole("link", { name: DEMO_LINK[locale].name });
       assert.equal(await demo.count(), 1, "the demo link is on the page once");
       assert.equal(await demo.getAttribute("href"), DEMO_URL);
       assert.equal(await demo.getAttribute("target"), null, "the demo opened a second tab");
+      assert.equal(
+        await demo.evaluate((link) => document.getElementById(link.getAttribute("aria-describedby"))?.textContent),
+        DEMO_LINK[locale].note,
+        "the demo link is not described by its note",
+      );
 
       const actions = page.getByRole("link", {
         name: ACQUISITION[locale].action,
