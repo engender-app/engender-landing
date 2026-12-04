@@ -9,6 +9,7 @@
   },
   "scripts": {
     "prepare": "svelte-kit sync",
+    "screens": "node scripts/app-screens.mjs",
     "dev": "vite dev",
     "build": "vite build && node scripts/crawl-policy.mjs && node scripts/markdown-copies.mjs",
     "build:production": "SITE_ENV=production npm run build",

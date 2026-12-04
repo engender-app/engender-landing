@@ -37,6 +37,11 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      # The Journal's screenshots, from its latest stable release; this
+      # repository keeps no copy (docs/landing-screenshots.md).
+      - run: npm run screens
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: npm run check
       # The tests drive a real Chromium against the built files, and the
       # harness takes the binary from CHROMIUM_PATH rather than guessing.
@@ -60,6 +65,11 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      # The Journal's screenshots, from its latest stable release; this
+      # repository keeps no copy (docs/landing-screenshots.md).
+      - run: npm run screens
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: npm run links
 
   preview:
@@ -73,6 +83,11 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      # The Journal's screenshots, from its latest stable release; this
+      # repository keeps no copy (docs/landing-screenshots.md).
+      - run: npm run screens
+        env:
+          GH_TOKEN: ${{ github.token }}
       # Plain `npm run build`, with SITE_ENV unset, which is what puts a robots
       # noindex on every page and ships no sitemap (ticket 14). The exclusion
       # is in the files themselves, so it survives being downloaded, unzipped
@@ -98,6 +113,11 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      # The Journal's screenshots, from its latest stable release; this
+      # repository keeps no copy (docs/landing-screenshots.md).
+      - run: npm run screens
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       # The blast radius of this workflow is one directory on a shared account.
       # An unset or root target would make the upload mirror over everything on
