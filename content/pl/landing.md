@@ -328,9 +328,10 @@ where a reader is looking when it matters.
 
 Drugi, cichszy sposób wejścia: odnośnik tekstowy do `https://demo.engender.app/`,
 czyli aplikacji otwartej na zmyślonym dzienniku. To odnośnik, nie przycisk, więc
-„Zacznij dziś” zostaje jedynym wypełnionym kształtem na stronie. Sformułowanie mówi,
-że dziennik jest zmyślony, tak jak pasek dema („Ten dziennik jest zmyślony”). Polski
-tekst jest pisany po polsku, nie tłumaczony z angielskiego.
+„Zacznij dziś” zostaje jedynym wypełnionym kształtem na stronie. Polski tekst jest
+Alicji (2026-12-04): „Chcesz zobaczyć, jak działa appka? Zajrzyj do testowego
+dziennika”, bez kropki na końcu, tak jak angielski. Mówi „testowy”, nie „zmyślony”;
+to ona wybrała to słowo, a angielski zostaje przy „made-up”.
 
 ### Staged: the Play signing warning
 

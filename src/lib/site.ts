@@ -31,14 +31,6 @@ export const JOURNAL_INSTALL_URL = `${JOURNAL_URL}?install`;
     release, so before then it answers 500 and scripts/check-links.mjs says so. */
 export const DEMO_URL = 'https://demo.engender.app/';
 
-/** Where the demo link sits. A build-time choice (VITE_DEMO_PLACEMENT) so the
-    sign-off page can show each placement from its own build; the default is the
-    placement the branch recommends. */
-export type DemoPlacement = 'hero' | 'features' | 'acquisition';
-const PLACEMENTS: DemoPlacement[] = ['hero', 'features', 'acquisition'];
-const chosen = import.meta.env?.VITE_DEMO_PLACEMENT as DemoPlacement | undefined;
-export const DEMO_PLACEMENT: DemoPlacement = chosen && PLACEMENTS.includes(chosen) ? chosen : 'hero';
-
 /** The public source, which the support section's copy invites a reader to go
     and read. Named in `.agents/product-marketing.md` under Evidence, and the
     reason the privacy claims on this site are checkable rather than asserted.

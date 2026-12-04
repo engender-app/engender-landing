@@ -35,7 +35,7 @@ const DEMO_URL = "https://demo.engender.app/";
    journal behind it is invented. */
 const DEMO_LINK = {
   en: "Look around a made-up journal first",
-  pl: "Zajrzyj najpierw do zmyślonego dziennika",
+  pl: "Zajrzyj do testowego dziennika",
 };
 
 /* The Journal again, asked to offer to install itself: a browser installs an

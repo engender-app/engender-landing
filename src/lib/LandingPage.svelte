@@ -9,7 +9,7 @@
   import { flagCycle } from '$lib/flagCycle.svelte';
   import { APP_ICONS, type AppIcon } from '$lib/appIcons';
   import CELL_SHOT_SIZES from '$lib/cellShots.json';
-  import { DEMO_PLACEMENT, DEMO_URL, JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, messages, pathFor, type Locale } from '$lib/site';
+  import { DEMO_URL, JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, messages, pathFor, type Locale } from '$lib/site';
 
   let { locale }: { locale: Locale } = $props();
 
@@ -193,9 +193,7 @@
             </a>
           </li>
         </ul>
-        {#if DEMO_PLACEMENT === 'hero'}
-          <p class="demo demo-hero">{@render demoLink(m.demo.hero)}</p>
-        {/if}
+        <p class="demo">{@render demoLink(m.demo)}</p>
       </div>
     </div>
   </div>
@@ -238,9 +236,6 @@
       {/each}
     </ul>
     <p class="also reveal">{m.holdsAlso}</p>
-    {#if DEMO_PLACEMENT === 'features'}
-      <p class="demo demo-features reveal">{@render demoLink(m.demo.features)}</p>
-    {/if}
 
     <div class="feature-groups">
       {#each featureGroups as group (group.id)}
@@ -298,9 +293,6 @@
           <StripeRule />
         </div>
         <p class="reveal">{m.acquisitionIntro}</p>
-        {#if DEMO_PLACEMENT === 'acquisition'}
-          <p class="demo demo-acquisition reveal">{@render demoLink(m.demo.acquisition)}</p>
-        {/if}
       </div>
 
       <!-- The primary action, again at the moment a reader has just finished
@@ -714,29 +706,14 @@
   }
 
   .demo {
-    margin: 0;
+    margin: 0 0 0 0.35rem;
+    padding-block: 0.4rem;
     font-size: 1.0625rem;
     line-height: 1.6;
     color: var(--text-2);
   }
 
-  .demo-hero {
-    margin-inline-start: 0.35rem;
-  }
-
-  /* The line shares the paragraph above's closing gap instead of adding one. */
-  .also:has(+ .demo-features) {
-    margin-bottom: 0.75rem;
-  }
-
-  .demo-features {
-    margin-bottom: clamp(3.5rem, 10vh, 7rem);
-  }
-
   .demo-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--target);
     color: var(--text);
     font-weight: var(--weight-medium);
     text-decoration: underline;
@@ -751,13 +728,6 @@
 
   .demo-link:hover {
     text-decoration-color: var(--accent-2);
-  }
-
-  /* Inside a sentence the link is part of the line, not a block of its own. */
-  .demo-features .demo-link,
-  .demo-acquisition .demo-link {
-    display: inline;
-    min-height: 0;
   }
 
   .ways {

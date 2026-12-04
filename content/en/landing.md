@@ -414,7 +414,8 @@ ever changes, these strings change in the same commit as the Journal's `SECURITY
 
 *Gate: shipped, in `messages/en.json` under `demo`, not quoted here for the reason above.*
 
-A second, quieter way in: a text link to `https://demo.engender.app/`, the app opened
+A second, quieter way in, under the three buttons in the hero (Alicja chose this
+placement on 2026-12-04): a text link to `https://demo.engender.app/`, the app opened
 on an invented journal. It is a link and never a button, so Start today keeps the only
 filled shape on the page, and its wording says the journal is invented, in the words
 the demo's own bar uses ("This journal is made up"). The host serves its first build at
