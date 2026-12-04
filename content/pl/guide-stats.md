@@ -11,7 +11,7 @@ nad cytatem mówi, czy wolno go opublikować (docs/adr/0001).
 „Odczyty”, nazwy odczytów („Dzień po dniu”, „Dwie skale naraz”, „Jak rozłożyły
 się dni”, „Słowa, które się wyróżniają”, „Tagi i to, jak poruszyła się skala”,
 „Najwyższe dni”, „Mapa ciała”, „Porównanie okresów”, „Motywy dające spokój”),
-„Bilans”, „Wspomnienia”. Wybrany odcinek czasu aplikacja nazywa
+„Wrapped”, „Wspomnienia”. Wybrany odcinek czasu aplikacja nazywa
 okresem („Początek okresu”, „Wybierz okres z listy”), więc tekst też.
 
 **Źródła i decyzje** są te same co w `content/en/guide-stats.md`.
@@ -53,10 +53,10 @@ jest rozdział.
 >
 > **Ile to kosztowało.** Wydatki według obszaru i tego, czy zostały zwrócone, każda waluta osobno.
 
-### Bilans i Wspomnienia
+### Wrapped i Wspomnienia
 
 *Gate: shipped.*
 
-> **Bilans.** Podsumowanie zamkniętego tygodnia, miesiąca albo roku.
+> **Wrapped.** Podsumowanie zamkniętego tygodnia, miesiąca albo roku.
 >
 > **Wspomnienia.** Dobry dzień albo dzień z listem sprzed miesiąca, pół roku, roku lub kilku lat.

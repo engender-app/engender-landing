@@ -284,7 +284,7 @@ pitch figure may not be presented as a target.
 > anniversaries behind, letters that open on a date you choose, a roadmap of the legal
 > steps in Poland with room for your own, the offices to update after a name change,
 > binder and tucking wear time, hair removal sessions, waiting lists, notes on the
-> people you see, what each visit or prescription cost, appointment prep, Safe Space
+> people you see, what each visit or prescription cost, appointment prep, Safe space
 > with your good days and your own comfort list, a directory of trans organisations and
 > helplines you can read offline, one photo library across all of it, and a place for
 > referrals and court orders. If you already have a diary in Daylio, it imports.
@@ -294,9 +294,9 @@ pitch figure may not be presented as a target.
 *Gate: shipped.*
 
 > **Backups.** Export packs your journal into one file, encrypted with a password you
-> choose Import puts it back, either merged into what is here or replacing it.
+> choose. Import puts it back, either merged into what is here or replacing it.
 >
-> **Automatic backups.** On Android, an encrypted backup saved weekly or monthly to a
+> **Scheduled backups.** On Android, an encrypted backup saved weekly or monthly to a
 > folder you pick, on the phone or with a cloud provider. The app shows when the last
 > one worked and when one failed.
 >
@@ -334,15 +334,13 @@ Was "If you need privacy" until 2026-12-03, renamed when the group got its row o
 
 > Choose how to unlock the journal in Privacy and data. The journal can stay fully
 > unlocked, but you can also lock it with a PIN, a passphrase or a fingerprint. You can also
-> use a disguise function that changes your lock screen, the app icon and its name in
+> use Disguise, which changes your lock screen, the app icon and its name in
 > the app drawer to neutral ones.
 >
 > **Access.** Use a passphrase, a PIN, your fingerprint or face, or your device's lock.
 >
-> **Disguise.** The browser tab says Notes instead of engender. On Android, the
-> app takes a neutral name and icon, and the lock screen, widgets and
-> notifications stop naming it. Once the journal is unlocked, nothing inside
-> changes.
+> **Disguise.** The browser tab says Notes instead of engender. On Android, the app takes a
+> neutral name and icon. Once the journal is unlocked, nothing inside changes.
 >
 > **Locking again.** The journal can lock as soon as you switch away, after one or five
 > minutes away, or only when the app restarts.

@@ -56,4 +56,4 @@ what is current.
 
 > Lock & recovery sets how your journal opens, when it locks and the recovery key. Permissions and Disguise app are here too.
 >
-> Export / import makes or restores a backup, imports from Daylio and, on Android, sets a backup folder. Journal book prints a range. Trash keeps deleted entries for 30 days. Delete everything erases the journal from this device.
+> Export & import makes or restores a backup, imports from Daylio and, on Android, sets a backup folder. Journal book prints a range. Trash keeps deleted entries for 30 days. Delete everything erases the journal from this device.

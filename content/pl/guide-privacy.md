@@ -42,7 +42,7 @@ jest rozdział.
 
 *Gate: shipped.*
 
-> Kamuflaż aplikacji zmienia jej nazwę na Notatki w launcherze, na ekranie blokady, w widżetach, powiadomieniach i na karcie przeglądarki, a na Androidzie blokuje zrzuty ekranu. To nie szyfrowanie, a Android nadal pokazuje prawdziwą nazwę w informacjach o aplikacji. Powiadomienia ukrywają wrażliwe tytuły, dopóki tego nie wyłączysz.
+> Kamuflaż aplikacji zmienia jej nazwę na Notatki w launcherze, na ekranie blokady i na karcie przeglądarki, a na Androidzie blokuje zrzuty ekranu. To nie szyfrowanie, a Android nadal pokazuje prawdziwą nazwę w informacjach o aplikacji, przy prośbach o uprawnienia, w nagłówkach powiadomień i w wyborze widżetów. Powiadomienia ukrywają wrażliwe tytuły, dopóki tego nie wyłączysz.
 
 ### Android i połączenie z siecią
 
@@ -54,9 +54,9 @@ jest rozdział.
 
 *Gate: shipped.*
 
-> Zaszyfrowaną kopię zapasową (.ttbackup) otwiera tylko hasło, które dla niej ustalasz, i nikt tego hasła nie odzyska. Na Androidzie Eksport automatyczny zapisuje ją w wybranym folderze co tydzień albo co miesiąc, a „Dołączaj kopie z innych urządzeń” dołącza nowsze kopie zapisane tam przez twoje inne urządzenia.
+> Zaszyfrowaną kopię zapasową (.ttbackup) otwiera tylko hasło, które dla niej ustalasz, i nikt tego hasła nie odzyska. Na Androidzie Zaplanowane kopie zapisują ją w wybranym folderze co tydzień albo co miesiąc, a „Dołączaj kopie z innych urządzeń” dołącza nowsze kopie zapisane tam przez twoje inne urządzenia.
 >
-> Pozostałe eksporty służą do czytania i nie są szyfrowane: CSV i JSON, książka dziennika, podsumowanie dla osoby lekarskiej, kolaże i filmy poklatkowe, pliki PDF i pliki kalendarza. Aplikacja pyta, zanim taki plik utworzy.
+> Pozostałe eksporty służą do czytania i nie są szyfrowane: CSV i JSON, dziennik do druku, zestawienie dla lekarza, kolaże i filmy poklatkowe, pliki PDF i pliki kalendarza. Aplikacja pyta, zanim taki plik utworzy.
 
 ### Usuwanie wszystkiego
 
