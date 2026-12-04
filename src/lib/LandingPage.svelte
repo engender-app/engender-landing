@@ -753,6 +753,13 @@
     text-decoration-color: var(--accent-2);
   }
 
+  /* Inside a sentence the link is part of the line, not a block of its own. */
+  .demo-features .demo-link,
+  .demo-acquisition .demo-link {
+    display: inline;
+    min-height: 0;
+  }
+
   .ways {
     display: flex;
     flex-wrap: wrap;
