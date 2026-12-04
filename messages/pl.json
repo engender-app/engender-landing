@@ -184,6 +184,11 @@
   "acquisitionIntro": "engender działa w przeglądarce. Otwiera się od razu, bez instalacji i bez konta.",
   "startJournal": "Zacznij dziś",
   "installJournal": "Zainstaluj z przeglądarki",
+  "demo": {
+    "hero": { "before": "", "link": "Zajrzyj najpierw do zmyślonego dziennika", "after": "" },
+    "features": { "before": "Zrzuty ekranu to nie wszystko. ", "link": "Poklikaj w zmyślonym dzienniku", "after": "." },
+    "acquisition": { "before": "Chcesz najpierw zobaczyć? ", "link": "Zajrzyj do zmyślonego dziennika", "after": "." }
+  },
   "getAndroid": "Pobierz na Androida",
   "acquisitionAndroid": "Aplikacja na Androida ma te same funkcje, co appka webowa. Poniżej są cztery miejsca pobrania; odnośniki pojawią się, gdy wydania będą dostępne.",
   "channelStatus": "Jeszcze niedostępne.",

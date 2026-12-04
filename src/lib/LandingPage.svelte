@@ -9,7 +9,7 @@
   import { flagCycle } from '$lib/flagCycle.svelte';
   import { APP_ICONS, type AppIcon } from '$lib/appIcons';
   import CELL_SHOT_SIZES from '$lib/cellShots.json';
-  import { JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, messages, pathFor, type Locale } from '$lib/site';
+  import { DEMO_PLACEMENT, DEMO_URL, JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, messages, pathFor, type Locale } from '$lib/site';
 
   let { locale }: { locale: Locale } = $props();
 
@@ -193,6 +193,9 @@
             </a>
           </li>
         </ul>
+        {#if DEMO_PLACEMENT === 'hero'}
+          <p class="demo demo-hero">{@render demoLink(m.demo.hero)}</p>
+        {/if}
       </div>
     </div>
   </div>
@@ -235,6 +238,9 @@
       {/each}
     </ul>
     <p class="also reveal">{m.holdsAlso}</p>
+    {#if DEMO_PLACEMENT === 'features'}
+      <p class="demo demo-features reveal">{@render demoLink(m.demo.features)}</p>
+    {/if}
 
     <div class="feature-groups">
       {#each featureGroups as group (group.id)}
@@ -292,6 +298,9 @@
           <StripeRule />
         </div>
         <p class="reveal">{m.acquisitionIntro}</p>
+        {#if DEMO_PLACEMENT === 'acquisition'}
+          <p class="demo demo-acquisition reveal">{@render demoLink(m.demo.acquisition)}</p>
+        {/if}
       </div>
 
       <!-- The primary action, again at the moment a reader has just finished
@@ -361,6 +370,14 @@
   </section>
 
 </PageShell>
+
+<!-- The demo is a second, quieter way in, so it is a text link and never a
+     button: the primary action keeps the only filled shape on the page. A plain
+     link to the demo's origin with nothing appended, in this tab like the
+     Journal's. -->
+{#snippet demoLink(line: { before: string; link: string; after: string })}
+  {line.before}<a class="demo-link" href={DEMO_URL}>{line.link}</a>{line.after}
+{/snippet}
 
 {#snippet featureGroup(group: (typeof messages)['en']['features'][number])}
   <article
@@ -691,9 +708,49 @@
 
   .actions {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .demo {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .demo-hero {
+    margin-inline-start: 0.35rem;
+  }
+
+  /* The line shares the paragraph above's closing gap instead of adding one. */
+  .also:has(+ .demo-features) {
+    margin-bottom: 0.75rem;
+  }
+
+  .demo-features {
+    margin-bottom: clamp(3.5rem, 10vh, 7rem);
+  }
+
+  .demo-link {
+    display: inline-flex;
     align-items: center;
-    gap: 1.25rem 2rem;
+    min-height: var(--target);
+    color: var(--text);
+    font-weight: var(--weight-medium);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--outline);
+    /* The underline changes on hover and the ink does not: the contrast
+       probe clears every colour to read what is behind the words, and a colour
+       still mid-transition would not clear. */
+    transition: text-decoration-color var(--dur-fast);
+  }
+
+  .demo-link:hover {
+    text-decoration-color: var(--accent-2);
   }
 
   .ways {

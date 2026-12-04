@@ -26,6 +26,18 @@ const SITE_ORIGIN = "https://engender.app";
   src/lib/site.ts, and changing it there means changing it here. */
 const JOURNAL_URL = "https://journal.engender.app/";
 
+/* The public demo, on an origin of its own. The string is the assertion, as
+   for the Journal above. It serves its first build at the v1.3.0 release, so
+   these tests only read the link and never request it. */
+const DEMO_URL = "https://demo.engender.app/";
+
+/* What the demo link says, by language: the one thing it must say is that the
+   journal behind it is invented. */
+const DEMO_LINK = {
+  en: "Look around a made-up journal first",
+  pl: "Zajrzyj najpierw do zmyślonego dziennika",
+};
+
 /* The Journal again, asked to offer to install itself: a browser installs an
    app only from its own origin, so the install has to happen there. */
 const JOURNAL_INSTALL_URL = `${JOURNAL_URL}?install`;
@@ -489,12 +501,18 @@ for (const locale of ["en", "pl"]) {
           JOURNAL_URL,
           JOURNAL_INSTALL_URL,
           `${base}/${locale}/#get-it`, // Get it on Android
+          DEMO_URL, // the quieter second way in, under the three actions
           `${base}/${locale}/privacy/`,
           JOURNAL_URL,
           RELEASES_URL, // its row in the channel list
         ],
         "main offered something besides the splash actions, the privacy page and Start journal",
       );
+
+      const demo = page.getByRole("link", { name: DEMO_LINK[locale] });
+      assert.equal(await demo.count(), 1, "the demo link is on the page once");
+      assert.equal(await demo.getAttribute("href"), DEMO_URL);
+      assert.equal(await demo.getAttribute("target"), null, "the demo opened a second tab");
 
       const actions = page.getByRole("link", {
         name: ACQUISITION[locale].action,
@@ -674,8 +692,8 @@ test("the site keeps to its own origin and its own storage", async () => {
        it carries rel="noopener" and no referrer - the document-wide referrer
        policy in app.html is what makes that true of every link here, so
        following it tells GitHub nothing about which page it came from. */
-    /* Five, and every one deliberate: Start journal twice, the install link
-       beside the first, the one live channel in the channel list, and the
+    /* Six, and every one deliberate: Start journal twice, the install link
+       and the demo beside the first, the one live channel in the channel list, and the
        source in the footer. Both destinations carry
        rel="noopener", and the document-wide referrer policy in app.html means
        following either tells the far end nothing about which page it came
@@ -683,6 +701,7 @@ test("the site keeps to its own origin and its own storage", async () => {
     assert.deepEqual(outbound, [
       JOURNAL_URL,
       JOURNAL_INSTALL_URL,
+      DEMO_URL,
       JOURNAL_URL,
       RELEASES_URL,
       SOURCE_URL,

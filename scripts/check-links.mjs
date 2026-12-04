@@ -15,7 +15,7 @@
    and says the same thing on a laptop as in CI. */
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { SITE_ORIGIN } from '../src/lib/site.ts';
+import { DEMO_URL, SITE_ORIGIN } from '../src/lib/site.ts';
 
 const buildDirectory = fileURLToPath(new URL('../build', import.meta.url));
 
@@ -41,6 +41,14 @@ for (const file of files) {
     links.get(value).add(from);
   }
 }
+
+/** Links that are meant to be dead for now, each with the reason. A pending
+    link is still requested and its answer is printed, so nothing is hidden;
+    it just does not fail the run. The demo's host is set up but serves its
+    first build at the v1.3.0 release, and answers 500 until then. Delete the
+    entry when the release is out: from then on a failure fails the run. */
+const pending = new Map([[DEMO_URL, 'the demo serves its first build at the v1.3.0 release']]);
+const stillPending = [];
 
 const problems = [];
 const report = (target, detail) =>
@@ -91,12 +99,22 @@ for (const target of [...links.keys()].sort()) {
 
   external++;
   const failure = await failureFetching(url.href);
-  if (failure) report(target, failure);
+  if (failure && pending.has(url.href)) {
+    stillPending.push(`${target}\n    ${failure}, expected: ${pending.get(url.href)}`);
+  } else if (failure) {
+    report(target, failure);
+  } else if (pending.has(url.href)) {
+    console.log(`${target} now answers: remove it from \`pending\` in scripts/check-links.mjs`);
+  }
 }
 
 console.log(
   `links: ${links.size} across ${files.length} pages, ${external} of them off this origin`,
 );
+if (stillPending.length) {
+  console.log(`\n${stillPending.length} pending, not failing:\n`);
+  for (const line of stillPending) console.log(`  ${line}\n`);
+}
 if (problems.length) {
   console.log(`\n${problems.length} broken:\n`);
   for (const problem of problems) console.log(`  ${problem}\n`);
