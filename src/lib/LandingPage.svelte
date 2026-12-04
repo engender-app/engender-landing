@@ -941,9 +941,8 @@
     max-width: 26rem;
   }
 
-  /* A step under the act's heading rather than level with it: at 2.4rem
-     "Keeping it" and "On your phone" read as acts of their own, and the
-     features looked like four sections instead of one. */
+  /* A step under the act's heading rather than level with it: at 2.4rem a
+     group's heading read as an act of its own. */
   .group h3 {
     margin: 0;
     font-size: clamp(1.25rem, 2vw, 1.6rem);

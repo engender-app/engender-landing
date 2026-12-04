@@ -198,45 +198,6 @@ reader. „Trackować” is Alicja's word from the old section and stays.
 > miejsce na skierowania i postanowienia sądu. Rok zapisków w Daylio da się
 > zaimportować.
 
-### Kopie zapasowe i eksport
-
-*Gate: shipped.*
-
-> **Kopie zapasowe.** Eksport pakuje dziennik do jednego pliku i szyfruje go wybranym przez
-> ciebie hasłem. Import działa w jednym z dwóch trybów - dopisanie (dopisuje
-> zaimportowane wpisy do istniejącego dziennika) lub nadpisanie
->
-> **Zaplanowane kopie.** Na Androidzie zaszyfrowana kopia zapasowa trafia co tydzień albo co
-> miesiąc do wybranego folderu. Aplikacja pokazuje, kiedy ostatnia kopia się udała, a
-> kiedy nie.
->
-> **Przejście z Daylio.** Import z pliku CSV lub kopii zapasowej z Daylio. Zanim
-> cokolwiek zapisze, pokazuje podsumowanie.
->
-> **Eksport.** CSV albo JSON. Taki plik nie jest zaszyfrowany, więc używaj na własną
-> odpowiedzialność!
->
-> **Przypomnienia o kopii.** Jeśli ostatnia kopia ma więcej niż 30 dni, aplikacja
-> przypomina o zrobieniu kopii. Można wyłączyć w ustawieniach.
-
-### Na telefonie
-
-*Gate: shipped.*
-
-> **Na Androidzie.** Działa bez sieci i nawet nie prosi o dostęp do internetu, więc nie
-> ma jak nigdzie wysłać twojego dziennika.
->
-> **Przypomnienia.** Jednorazowe lub powtarzalne powiadomienia na telefonie.
-> Przypomnienie o leku otwiera zapis dawek tego leku, a na samym powiadomieniu
-> są przyciski Przyjęto i Pomiń.
->
-> **Codzienne pytanie.** Raz dziennie, o wybranej porze. Nie pojawia się w dni, w które
-> jest już wpis.
->
-> **Instalacja.** Dodaj aplikację do ekranu głównego i otwieraj ją stamtąd.
->
-> **Działa bez sieci.** Po pierwszej wizycie otworzysz dziennik także bez internetu.
-
 ### Jeśli potrzebujesz prywatności
 
 *Gate: shipped.*

@@ -78,58 +78,6 @@
   "featuresIntro": "Nic o tobie nie decyduje. Skale nazywasz po swojemu, wybierasz, co trackować, a to, czego nie potrzebujesz, możesz ukryć.",
   "features": [
     {
-      "id": "keeping",
-      "group": "Kopie zapasowe i eksport",
-      "paragraphs": [
-        {
-          "lead": "Kopie zapasowe.",
-          "rest": " Eksport pakuje dziennik do jednego pliku i szyfruje go wybranym przez ciebie hasłem. Import działa w jednym z dwóch trybów - dopisanie (dopisuje zaimportowane wpisy do istniejącego dziennika) lub nadpisanie"
-        },
-        {
-          "lead": "Zaplanowane kopie.",
-          "rest": " Na Androidzie zaszyfrowana kopia zapasowa trafia co tydzień albo co miesiąc do wybranego folderu. Aplikacja pokazuje, kiedy ostatnia kopia się udała, a kiedy nie."
-        },
-        {
-          "lead": "Przejście z Daylio.",
-          "rest": " Import z pliku CSV lub kopii zapasowej z Daylio. Zanim cokolwiek zapisze, pokazuje podsumowanie."
-        },
-        {
-          "lead": "Eksport.",
-          "rest": " CSV albo JSON. Taki plik nie jest zaszyfrowany, więc używaj na własną odpowiedzialność!"
-        },
-        {
-          "lead": "Przypomnienia o kopii.",
-          "rest": " Jeśli ostatnia kopia ma więcej niż 30 dni, aplikacja przypomina o zrobieniu kopii. Można wyłączyć w ustawieniach."
-        }
-      ]
-    },
-    {
-      "id": "phone",
-      "group": "Na telefonie",
-      "paragraphs": [
-        {
-          "lead": "Na Androidzie.",
-          "rest": " Działa bez sieci i nawet nie prosi o dostęp do internetu, więc nie ma jak nigdzie wysłać twojego dziennika."
-        },
-        {
-          "lead": "Przypomnienia.",
-          "rest": " Jednorazowe lub powtarzalne powiadomienia na telefonie. Przypomnienie o leku otwiera zapis dawek tego leku, a na samym powiadomieniu są przyciski Przyjęto i Pomiń."
-        },
-        {
-          "lead": "Codzienne pytanie.",
-          "rest": " Raz dziennie, o wybranej porze. Nie pojawia się w dni, w które jest już wpis."
-        },
-        {
-          "lead": "Instalacja.",
-          "rest": " Dodaj aplikację do ekranu głównego i otwieraj ją stamtąd."
-        },
-        {
-          "lead": "Działa bez sieci.",
-          "rest": " Po pierwszej wizycie otworzysz dziennik także bez internetu."
-        }
-      ]
-    },
-    {
       "id": "careful",
       "group": "Jeśli potrzebujesz prywatności",
       "paragraphs": [

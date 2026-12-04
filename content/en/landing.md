@@ -270,43 +270,6 @@ pitch figure may not be presented as a target.
 > helplines you can read offline, one photo library across all of it, and a place for
 > referrals and court orders. If you already have a diary in Daylio, it imports.
 
-### Keeping it
-
-*Gate: shipped.*
-
-> **Backups.** Export packs your journal into one file, encrypted with a password you
-> choose. Import puts it back, either merged into what is here or replacing it.
->
-> **Scheduled backups.** On Android, an encrypted backup saved weekly or monthly to a
-> folder you pick, on the phone or with a cloud provider. The app shows when the last
-> one worked and when one failed.
->
-> **Coming from Daylio.** Import a Daylio CSV or a Daylio backup. It shows you the
-> counts and how the moods will map before it writes anything.
->
-> **Plain export.** CSV or JSON. It is not encrypted, so use at your own discretion!
->
-> **Backup reminders.** If your last backup is more than 30 days old, the app will
-> remind you to make a backup. Can be turned off.
-
-### On your phone
-
-*Gate: shipped.*
-
-> **On Android.** It works offline and never even asks for internet permission, so the
-> app has no way to send your journal anywhere.
->
-> **Reminders.** Once or repeating, as notifications on your phone. A medication
-> reminder opens that drug's dose log, with Taken and Skip on the notification
-> itself.
->
-> **The daily check-in.** One prompt a day, at a time you choose, skipped on days you have
-> already written something.
->
-> **Install it.** Add it to your home screen and open it without a browser in the way.
->
-> **Works offline.** After the first visit it opens without the network.
-
 ### If you need privacy
 
 *Gate: shipped.*
