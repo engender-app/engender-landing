@@ -514,7 +514,8 @@ address the reader in a way Polish cannot copy without picking a gender for them
 ## Search and share
 
 The description is shared by search, Open Graph and Twitter metadata. Since
-2026-11-11 it is the opening of the store's full description, cut at the last
-whole sentence inside 160 characters (Alicja's choice).
+2026-12-04 it is the store description's first sentence, reworded to say
+engender is a transition journal (Alicja's choice; from 2026-11-11 it was the
+opening cut at 160 characters).
 
-How masculine or feminine are you feeling today? Any dysphoria? Mark those and anything you want on your own scales.
+engender is a transition journal that helps you understand your gender by giving time and context to your feelings.

@@ -425,6 +425,8 @@ and the Play listing will.
 ## Search and share
 
 The description is shared by search, Open Graph and Twitter metadata. Use
-the full wording supplied by Alicja, including the final sentence.
+Alicja's wording, including the final sentence. Since 2026-12-04 it opens by
+calling engender a transition journal, and the scales sentence went to stay
+inside the 168-character limit the site tests hold.
 
-engender pomaga ci zrozumieć swój gender, nadając uczuciom czas i kontekst. Zaznaczaj euforię i dysforię na własnych skalach. Zapisany dziennik i media są zaszyfrowane.
+engender to dziennik tranzycji, który pomaga ci zrozumieć swój gender, nadając uczuciom czas i kontekst. Zapisany dziennik i media są zaszyfrowane.

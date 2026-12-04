@@ -2166,9 +2166,9 @@ const TITLES = {
     the page a visitor asking for neither language is about to be sent to. */
 const DESCRIPTIONS = {
   "/en/":
-    "How masculine or feminine are you feeling today? Any dysphoria? Mark those and anything you want on your own scales.",
+    "engender is a transition journal that helps you understand your gender by giving time and context to your feelings.",
   "/pl/":
-    "engender pomaga ci zrozumieć swój gender, nadając uczuciom czas i kontekst. Zaznaczaj euforię i dysforię na własnych skalach. Zapisany dziennik i media są zaszyfrowane.",
+    "engender to dziennik tranzycji, który pomaga ci zrozumieć swój gender, nadając uczuciom czas i kontekst. Zapisany dziennik i media są zaszyfrowane.",
   "/en/privacy/":
     "How engender encrypts your journal, how access and recovery keys work, what exports reveal, and what the web host sees.",
   "/pl/privacy/":
