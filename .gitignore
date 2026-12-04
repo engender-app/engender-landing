@@ -1,6 +1,13 @@
 node_modules/
 .svelte-kit/
 build/
+
+# The Journal's screenshots, copied in by `npm run screens` from its latest
+# stable release (docs/landing-screenshots.md).
+static/screens/
+static/guide/
+static/splash/
+src/lib/cellShots.json
 vite.config.ts.timestamp-*
 
 # What scripts/lhpl-setup.sh remembers between runs: the hosting account's

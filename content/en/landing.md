@@ -198,15 +198,9 @@ screenshots still use invented data; the page no longer says so.
 
 ### Captions
 
-*Gate: shipped.*
-
 The tour moved to the Guide's first chapter on 2026-12-02 (landing restructure),
-with its captions: `guide-getting-started.md`, The screens. Export stays here, in
-the group whose sentences it proves.
-
-**Export**
-
-> Export packs everything into one backup, encrypted with a password you choose.
+with its captions: `guide-getting-started.md`, The screens. The landing page
+shows no full frames since 2026-12-04.
 
 ---
 
@@ -271,47 +265,10 @@ pitch figure may not be presented as a target.
 > anniversaries behind, letters that open on a date you choose, a roadmap of the legal
 > steps in Poland with room for your own, the offices to update after a name change,
 > binder and tucking wear time, hair removal sessions, waiting lists, notes on the
-> people you see, what each visit or prescription cost, appointment prep, Safe Space
+> people you see, what each visit or prescription cost, appointment prep, Safe space
 > with your good days and your own comfort list, a directory of trans organisations and
 > helplines you can read offline, one photo library across all of it, and a place for
 > referrals and court orders. If you already have a diary in Daylio, it imports.
-
-### Keeping it
-
-*Gate: shipped.*
-
-> **Backups.** Export packs your journal into one file, encrypted with a password you
-> choose Import puts it back, either merged into what is here or replacing it.
->
-> **Automatic backups.** On Android, an encrypted backup saved weekly or monthly to a
-> folder you pick, on the phone or with a cloud provider. The app shows when the last
-> one worked and when one failed.
->
-> **Coming from Daylio.** Import a Daylio CSV or a Daylio backup. It shows you the
-> counts and how the moods will map before it writes anything.
->
-> **Plain export.** CSV or JSON. It is not encrypted, so use at your own discretion!
->
-> **Backup reminders.** If your last backup is more than 30 days old, the app will
-> remind you to make a backup. Can be turned off.
-
-### On your phone
-
-*Gate: shipped.*
-
-> **On Android.** It works offline and never even asks for internet permission, so the
-> app has no way to send your journal anywhere.
->
-> **Reminders.** Once or repeating, as notifications on your phone. A medication
-> reminder opens that drug's dose log, with Taken and Skip on the notification
-> itself.
->
-> **The daily check-in.** One prompt a day, at a time you choose, skipped on days you have
-> already written something.
->
-> **Install it.** Add it to your home screen and open it without a browser in the way.
->
-> **Works offline.** After the first visit it opens without the network.
 
 ### If you need privacy
 
@@ -319,15 +276,13 @@ pitch figure may not be presented as a target.
 
 > Choose how to unlock the journal in Privacy and data. The journal can stay fully
 > unlocked, but you can also lock it with a PIN, a passphrase or a fingerprint. You can also
-> use a disguise function that changes your lock screen, the app icon and its name in
+> use Disguise, which changes your lock screen, the app icon and its name in
 > the app drawer to neutral ones.
 >
 > **Access.** Use a passphrase, a PIN, your fingerprint or face, or your device's lock.
 >
-> **Disguise.** The browser tab says Notes instead of engender. On Android, the
-> app takes a neutral name and icon, and the lock screen, widgets and
-> notifications stop naming it. Once the journal is unlocked, nothing inside
-> changes.
+> **Disguise.** The browser tab says Notes instead of engender. On Android, the app takes a
+> neutral name and icon. Once the journal is unlocked, nothing inside changes.
 >
 > **Locking again.** The journal can lock as soon as you switch away, after one or five
 > minutes away, or only when the app restarts.
@@ -409,6 +364,19 @@ because Play re-signs with Google's key (`8fa369eb...`), while GitHub, Obtainium
 reproducible F-Droid build carry the developer key (`093e1e29...`). Both values come
 from the Journal's pre-release-human ticket 14 and its release artifacts. If either key
 ever changes, these strings change in the same commit as the Journal's `SECURITY.md`.
+
+### The demo link
+
+*Gate: shipped, in `messages/en.json` under `demo`, not quoted here for the reason above.*
+
+A second, quieter way in, under the three buttons in the hero (Alicja chose this
+placement on 2026-12-04): a link to `https://demo.engender.app/`, the app opened on
+a sample journal. It is a link and never a button, so Start today keeps the only
+filled shape on the page. On 2026-12-05 Alicja picked its present shape from three
+rendered options: an eye, the link in bold with an arrow, and a note under it,
+"a sample journal with 270 entries". She asked for "sample" over "made-up", in
+Polish "przykładowy" or "testowy" over "zmyślony". The host serves its first build at
+the v1.3.0 release; `scripts/check-links.mjs` lists it as pending until then.
 
 ### Staged: the Play signing warning
 

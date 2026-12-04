@@ -25,6 +25,12 @@ export const SITE_ORIGIN = 'https://engender.app';
     (ADR-0019 in the Journal repository). */
 export const JOURNAL_INSTALL_URL = `${JOURNAL_URL}?install`;
 
+/** The public demo: the same app opened on an invented journal, on an origin
+    of its own like the Journal's (public-demo spec in the Journal repository).
+    A plain link, nothing appended. It serves its first build at the v1.3.0
+    release, so before then it answers 500 and scripts/check-links.mjs says so. */
+export const DEMO_URL = 'https://demo.engender.app/';
+
 /** The public source, which the support section's copy invites a reader to go
     and read. Named in `.agents/product-marketing.md` under Evidence, and the
     reason the privacy claims on this site are checkable rather than asserted.

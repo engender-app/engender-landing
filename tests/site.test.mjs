@@ -26,6 +26,18 @@ const SITE_ORIGIN = "https://engender.app";
   src/lib/site.ts, and changing it there means changing it here. */
 const JOURNAL_URL = "https://journal.engender.app/";
 
+/* The public demo, on an origin of its own. The string is the assertion, as
+   for the Journal above. It serves its first build at the v1.3.0 release, so
+   these tests only read the link and never request it. */
+const DEMO_URL = "https://demo.engender.app/";
+
+/* What the demo link says, by language, and the note that describes it: the
+   one thing the pair must say is that the journal behind it is a sample. */
+const DEMO_LINK = {
+  en: { name: "Try the demo", note: "a sample journal with 270 entries" },
+  pl: { name: "Zajrzyj do testowego dziennika", note: "270 przykładowych wpisów" },
+};
+
 /* The Journal again, asked to offer to install itself: a browser installs an
    app only from its own origin, so the install has to happen there. */
 const JOURNAL_INSTALL_URL = `${JOURNAL_URL}?install`;
@@ -489,11 +501,22 @@ for (const locale of ["en", "pl"]) {
           JOURNAL_URL,
           JOURNAL_INSTALL_URL,
           `${base}/${locale}/#get-it`, // Get it on Android
+          DEMO_URL, // the quieter second way in, under the three actions
           `${base}/${locale}/privacy/`,
           JOURNAL_URL,
           RELEASES_URL, // its row in the channel list
         ],
         "main offered something besides the splash actions, the privacy page and Start journal",
+      );
+
+      const demo = page.getByRole("link", { name: DEMO_LINK[locale].name });
+      assert.equal(await demo.count(), 1, "the demo link is on the page once");
+      assert.equal(await demo.getAttribute("href"), DEMO_URL);
+      assert.equal(await demo.getAttribute("target"), null, "the demo opened a second tab");
+      assert.equal(
+        await demo.evaluate((link) => document.getElementById(link.getAttribute("aria-describedby"))?.textContent),
+        DEMO_LINK[locale].note,
+        "the demo link is not described by its note",
       );
 
       const actions = page.getByRole("link", {
@@ -674,15 +697,17 @@ test("the site keeps to its own origin and its own storage", async () => {
        it carries rel="noopener" and no referrer - the document-wide referrer
        policy in app.html is what makes that true of every link here, so
        following it tells GitHub nothing about which page it came from. */
-    /* Five, and every one deliberate: Start journal twice, the install link
-       beside the first, the one live channel in the channel list, and the
-       source in the footer. Both destinations carry
-       rel="noopener", and the document-wide referrer policy in app.html means
-       following either tells the far end nothing about which page it came
+    /* Six, and every one deliberate: Start journal twice, the install link
+       and the demo beside the first, the one live channel in the channel list, and the
+       source in the footer. The channel and source links carry
+       rel="noopener"; the Journal, install and demo links are plain links in
+       this tab. The document-wide referrer policy in app.html means following
+       any of them tells the far end nothing about which page it came
        from. */
     assert.deepEqual(outbound, [
       JOURNAL_URL,
       JOURNAL_INSTALL_URL,
+      DEMO_URL,
       JOURNAL_URL,
       RELEASES_URL,
       SOURCE_URL,
@@ -1242,7 +1267,7 @@ const ENCRYPTION_FALLBACK = {
   pl: "Dziennik nie jest jeszcze szyfrowany tam, gdzie jest zapisany.",
 };
 
-/** The eight screens of the visual tour, by the name each caption is filed
+/** The eight screens of the Guide's tour, by the name each caption is filed
     under in the copy files. Ticket 09 makes the screenshots. */
 const TOUR = {
   en: [
@@ -1253,7 +1278,6 @@ const TOUR = {
     "Search",
     "Six months of one scale",
     "Milestones",
-    "Export",
     "Voice",
   ],
   pl: [
@@ -1264,7 +1288,6 @@ const TOUR = {
     "Wyszukiwanie",
     "Pół roku jednej skali",
     "Kamienie milowe",
-    "Eksport",
     "Głos",
   ],
 };
@@ -1392,17 +1415,14 @@ for (const locale of ["en", "pl"]) {
     }
   });
 
-  test(`${locale}: the tour pairs nine captions with local screenshots`, async () => {
+  test(`${locale}: the tour pairs eight captions with local screenshots`, async () => {
     const { context, page } = await visitor({});
     try {
-      /* Eight frames in the Guide's first chapter, Export on the landing page
-         in the group whose sentences it proves. Collected from both and
-         compared as a set, since their order is that split and not the
-         catalogue's own. */
+      /* Eight frames, all in the Guide's first chapter. Compared as a set,
+         since the Guide's order is not the catalogue's own. */
       const visited = [];
       for (const [path, order] of [
         [`/${locale}/guide/`, ["home", "entry", "month", "day", "search", "scale", "voice", "milestones"]],
-        [`/${locale}/`, ["export"]],
       ]) {
         await page.goto(`${base}${path}`);
         const screens = await page
@@ -1868,7 +1888,7 @@ const TAB_TOUR = {
     stats: [
       "osi czasu", "Dzień po dniu", "Dwie skale naraz", "O czym piszesz",
       "Tagi a zmiany na skali", "Mapa ciała", "Porównanie okresów",
-      "Ile to kosztowało", "Bilans", "Wspomnienia",
+      "Ile to kosztowało", "Wrapped", "Wspomnienia",
     ],
   },
 };
@@ -1940,7 +1960,7 @@ const GROUP_TOUR = {
     health: [
       "Leki", "Kuracja", "Dawki", "Wyniki badań", "pobranie krwi", "Zapas leków",
       "Cykl", "Śledzenia cyklu", "Operacje", "Rozszerzanie", "Wizyty", "Co poruszyć",
-      "Na wizycie", "Za tobą", "Kolejkach", "Do kogo chodzisz", "Podsumowanie dla osoby lekarskiej",
+      "Na wizycie", "Za tobą", "Kolejkach", "Do kogo chodzisz", "Zestawienie dla lekarza",
       "Zdjęcia postępów", "Zauważone zmiany", "skutki uboczne",
       "Depilacja", "Czas noszenia", "Głos", "Próbka",
     ],
@@ -2006,7 +2026,7 @@ const PRIVACY_CLAIMS = {
     "ask for internet access",
     "no network connections",
     ".ttbackup",
-    "Auto-export",
+    "Scheduled backups",
     "calendar files",
     "private vulnerability reporting",
   ],
@@ -2017,7 +2037,7 @@ const PRIVACY_CLAIMS = {
     "dostęp do internetu",
     "połączeń sieciowych",
     ".ttbackup",
-    "Eksport automatyczny",
+    "Zaplanowane kopie",
     "pliki kalendarza",
     "prywatny formularz podatności",
   ],
@@ -3248,8 +3268,8 @@ for (const locale of ["en", "pl"]) {
       }
       assert.equal(
         frames,
-        9,
-        `/${locale}/ and its guide render ${frames} frames, expected all nine`,
+        8,
+        `/${locale}/ and its guide render ${frames} frames, expected all eight`,
       );
     } finally {
       await context.close();
@@ -4402,7 +4422,7 @@ test("the motion system ships no animation runtime at all", async () => {
    its group, and the two corrections the fact check made to the copy. */
 const HOLDS = {
   en: ["Journal", "Look back", "HRT", "Surgeries", "Tryouts", "Eras", "Voice", "Clinician summary"],
-  pl: ["Dziennik", "Statystyki", "HRT", "Operacje", "Próbowanie", "Ery", "Głos", "Podsumowanie do lekarza"],
+  pl: ["Dziennik", "Statystyki", "HRT", "Operacje", "Próbowanie", "Ery", "Głos", "Zestawienie dla lekarza"],
 };
 const PALETTE_LEAD = { en: "Sixteen palettes", pl: "Szesnaście palet" };
 
@@ -4418,7 +4438,7 @@ for (const locale of ["en", "pl"]) {
         await page.locator(".features .holds h3").allInnerTexts(),
         HOLDS[locale],
       );
-      assert.equal(await page.locator(".group .frames li").count(), 1);
+      assert.equal(await page.locator(".group .frames li").count(), 0);
       const main = await page.locator("main").innerText();
       assert.ok(main.includes(PALETTE_LEAD[locale]), "the palette count is not sixteen");
       assert.ok(!/ko-fi/i.test(main), "Ko-fi is on the page before its link is live");

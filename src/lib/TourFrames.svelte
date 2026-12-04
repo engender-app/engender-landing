@@ -1,14 +1,11 @@
 <script lang="ts" module>
   /* By index into `m.tour`, whose order is ticket 02's: Home, An entry, The
      month, One day twice, Search, Six months of one scale, Milestones,
-     Export, Voice. Voice was added last (ticket 10) so the indices before it
-     held. */
-  const TOUR_SCREENS = ['home', 'entry', 'month', 'day', 'search', 'scale', 'milestones', 'export', 'voice'];
+     Voice. */
+  const TOUR_SCREENS = ['home', 'entry', 'month', 'day', 'search', 'scale', 'milestones', 'voice'];
 
-  /* The tour as the guide shows it: everything but Export, with Voice after
-     the scale chart. Export stays on the landing page, in the group whose
-     sentences it proves. */
-  export const TOUR_FRAMES = [0, 1, 2, 3, 4, 5, 8, 6];
+  /* The tour as the guide shows it, with Voice after the scale chart. */
+  export const TOUR_FRAMES = [0, 1, 2, 3, 4, 5, 7, 6];
 </script>
 
 <script lang="ts">

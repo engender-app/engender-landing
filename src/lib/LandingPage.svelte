@@ -4,12 +4,11 @@
   import FlagSun from '$lib/FlagSun.svelte';
   import StripeRule from '$lib/StripeRule.svelte';
   import Mark from '$lib/Mark.svelte';
-  import TourFrames from '$lib/TourFrames.svelte';
   import { FLAGS } from '$lib/flags';
   import { flagCycle } from '$lib/flagCycle.svelte';
   import { APP_ICONS, type AppIcon } from '$lib/appIcons';
   import CELL_SHOT_SIZES from '$lib/cellShots.json';
-  import { JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, messages, pathFor, type Locale } from '$lib/site';
+  import { DEMO_URL, JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, messages, pathFor, type Locale } from '$lib/site';
 
   let { locale }: { locale: Locale } = $props();
 
@@ -57,7 +56,8 @@
   }
 
   /* By index into `m.holds`: the icon the app gives each cell's area, and the
-     crop of its screen that scripts/capture-landing-screens.mjs takes under
+     crop of its screen that the Journal's
+     scripts/site-screens/capture-landing-screens.mjs takes under
      that name. The cells show what each area looks like rather than only
      saying it (Alicja, 2026-11-30). */
   const CELLS: { icon: AppIcon; shot: keyof (typeof CELL_SHOT_SIZES)['en'] }[] = [
@@ -75,9 +75,6 @@
   const SHOT_PANEL = Math.max(
     ...Object.values(CELL_SHOT_SIZES).flatMap((sizes) => Object.values(sizes).map(([w, h]) => h / w)),
   );
-  const GROUP_FRAMES: Record<string, number[]> = {
-    keeping: [7],
-  };
 
   /* The groups whose presentation is not a plain list of sentences. */
   const CAREFUL_GROUP = 'careful';
@@ -193,6 +190,16 @@
             </a>
           </li>
         </ul>
+        <!-- The demo is a second, quieter way in, so it is a link and never a
+             button: the primary action keeps the only filled shape on the
+             page. The note under it says what is behind it, and is the link's
+             description. A plain link to the demo's origin, in this tab like
+             the Journal's. -->
+        <p class="demo">
+          <Mark name="eye" size="1.4em" />
+          <a class="demo-link" href={DEMO_URL} aria-describedby="demo-note"><span class="label">{m.demo.link}</span><span class="arrow" aria-hidden="true">→</span></a>
+          <span class="demo-note" id="demo-note">{m.demo.note}</span>
+        </p>
       </div>
     </div>
   </div>
@@ -373,10 +380,6 @@
       <StripeRule />
     </div>
 
-    {#if GROUP_FRAMES[group.id]}
-      <TourFrames {locale} screens={GROUP_FRAMES[group.id]} across={GROUP_FRAMES[group.id].length} />
-    {/if}
-
     {#if group.id === PALETTE_GROUP}
       <!-- The one group the page can prove instead of assert: the sun and the
            strip cycle the sixteen flags in step, and the swatch currently inking
@@ -534,7 +537,7 @@
      one column, and stating it twice indented the action past the words it
      answers to. */
   .after-field {
-    padding-block: clamp(2rem, 6vh, 3.5rem) clamp(4rem, 12vh, 9rem);
+    padding-block: clamp(2rem, 6vh, 3.5rem) 0;
   }
 
   .sun-well {
@@ -689,11 +692,65 @@
     max-width: 46ch;
   }
 
+  /* Across both columns: in the first alone the third way wrapped onto a
+     line of its own beside an empty column. */
   .actions {
+    grid-column: 1 / -1;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  /* The eye, then the link, then the note under the link, the note lined up
+     with the link's first letter rather than with the eye. */
+  .demo {
+    display: grid;
+    grid-template-columns: auto 1fr;
     align-items: center;
-    gap: 1.25rem 2rem;
+    column-gap: 0.6rem;
+    margin: 0.25rem 0 0 0.35rem;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    color: var(--text-2);
+  }
+
+  .demo-link {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: var(--target);
+    color: var(--text);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+  }
+
+  /* The words carry the line and the arrow does not, so the line never
+     breaks at the gap between them. */
+  .demo-link .label {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: var(--accent-2);
+  }
+
+  /* The arrow leans toward where the link goes. The ink never changes on
+     hover: the contrast probe clears every colour to read what is behind
+     the words, and a colour still mid-transition would not clear. */
+  .demo-link .arrow {
+    transition: translate var(--dur-fast) var(--ease-out);
+  }
+
+  .demo-link:hover .arrow,
+  .demo-link:focus-visible .arrow {
+    translate: 0.25em 0;
+  }
+
+  .demo-note {
+    grid-column: 2;
+    margin-top: -0.35rem;
+    font-size: 0.9375rem;
   }
 
   .ways {
@@ -884,9 +941,8 @@
     max-width: 26rem;
   }
 
-  /* A step under the act's heading rather than level with it: at 2.4rem
-     "Keeping it" and "On your phone" read as acts of their own, and the
-     features looked like four sections instead of one. */
+  /* A step under the act's heading rather than level with it: at 2.4rem a
+     group's heading read as an act of its own. */
   .group h3 {
     margin: 0;
     font-size: clamp(1.25rem, 2vw, 1.6rem);

@@ -131,15 +131,9 @@ screenshots still use invented data; the page no longer says so.
 
 ### Captions
 
-*Gate: shipped.*
-
 Przewodnik po ekranach przeniesiony 2026-12-02 do pierwszego rozdziału Przewodnika
-(`guide-getting-started.md`, Ekrany), razem z podpisami. Eksport zostaje tutaj, w
-grupie, której zdania pokazuje.
-
-**Eksport**
-
-> Eksport pakuje dziennik do jednego pliku i szyfruje go wybranym hasłem.
+(`guide-getting-started.md`, Ekrany), razem z podpisami. Od 2026-12-04 strona
+główna nie pokazuje pełnych ekranów.
 
 ---
 
@@ -188,7 +182,7 @@ reader. „Trackować” is Alicja's word from the old section and stays.
 > wcześniejszymi nagraniami. Wysokość, rezonans i tempo mówienia opisują nagranie, ale
 > nie oceniają głosu.
 
-> **Podsumowanie do lekarza** Już nic nie umknie ci na wizycie u endo. Dawki, wyniki badań, skutki uboczne i zauważone zmiany pokażesz na jednym wydruku, za wybrany okres i tylko z tymi sekcjami, które wybierzesz.
+> **Zestawienie dla lekarza** Już nic nie umknie ci na wizycie u endo. Dawki, wyniki badań, skutki uboczne i zauważone zmiany pokażesz na jednym wydruku, za wybrany okres i tylko z tymi sekcjami, które wybierzesz.
 
 ### Also in there
 
@@ -204,60 +198,20 @@ reader. „Trackować” is Alicja's word from the old section and stays.
 > miejsce na skierowania i postanowienia sądu. Rok zapisków w Daylio da się
 > zaimportować.
 
-### Kopie i eksport
-
-*Gate: shipped.*
-
-> **Kopie zapasowe.** Eksport pakuje dziennik do jednego pliku i szyfruje go wybranym przez
-> ciebie hasłem. Import działa w jednym z dwóch trybów - dopisanie (dopisuje
-> zaimportowane wpisy do istniejącego dziennika) lub nadpisanie
->
-> **Automatyczne kopie.** Na Androidzie zaszyfrowana kopia zapasowa trafia co tydzień albo co
-> miesiąc do wybranego folderu. Aplikacja pokazuje, kiedy ostatnia kopia się udała, a
-> kiedy nie.
->
-> **Przejście z Daylio.** Import z pliku CSV lub kopii zapasowej z Daylio. Zanim
-> cokolwiek zapisze, pokazuje podsumowanie.
->
-> **Eksport.** CSV albo JSON. Taki plik nie jest zaszyfrowany, więc używaj na własną
-> odpowiedzialność!
->
-> **Przypomnienia o kopii.** Jeśli ostatnia kopia ma więcej niż 30 dni, aplikacja
-> przypomina o zrobieniu kopii. Można wyłączyć w ustawieniach.
-
-### Na telefonie
-
-*Gate: shipped.*
-
-> **Na Androidzie.** Działa bez sieci i nawet nie prosi o dostęp do internetu, więc nie
-> ma jak nigdzie wysłać twojego dziennika.
->
-> **Przypomnienia.** Jednorazowe lub powtarzalne powiadomienia na telefonie.
-> Przypomnienie o leku otwiera zapis dawek tego leku, a na samym powiadomieniu
-> są przyciski Przyjęto i Pomiń.
->
-> **Codzienne pytanie.** Raz dziennie, o wybranej porze. Nie pojawia się w dni, w które
-> jest już wpis.
->
-> **Instalacja.** Dodaj aplikację do ekranu głównego i otwieraj ją stamtąd.
->
-> **Działa bez sieci.** Po pierwszej wizycie otworzysz dziennik także bez internetu.
-
 ### Jeśli potrzebujesz prywatności
 
 *Gate: shipped.*
 
-> W sekcji Prywatność i dane wybierasz, jak otwierać dziennik. Może być stale
-> odblokowany, ale może również korzystać z PINu, hasła czy odcisku palca. Możesz
-> również skorzystać z opcji kamuflażu, który zmieni ekran blokady, ikonę oraz nazwę
-> aplikacji w systemie na neutralną.
+> W sekcji Prywatność i dane wybierasz, jak otwierać dziennik. Może być stale odblokowany,
+> ale może również korzystać z PIN-u, hasła czy odcisku palca. Możesz również skorzystać z
+> opcji kamuflażu, który zmieni ekran blokady, ikonę oraz nazwę aplikacji w systemie na
+> neutralną.
 >
 > **Dostęp.** Hasło, PIN lub biometria.
 >
 > **Kamuflaż.** Karta przeglądarki pokazuje „Notatki” zamiast engender. Na Androidzie
-> aplikacja dostaje neutralną nazwę i ikonę, a ekran blokady, widżety i powiadomienia
-> zmieniają nazwy na neutralne. Po odblokowaniu dziennika w środku aplikacja nie zmienia
-> się w ogóle.
+> aplikacja dostaje neutralną nazwę i ikonę. Po odblokowaniu dziennika w środku aplikacja
+> nie zmienia się w ogóle.
 >
 > **Ponowna blokada.** Dziennik może się blokować od razu po wyjściu z aplikacji, po
 > minucie, pięciu minutach albo dopiero po ponownym uruchomieniu.
@@ -321,6 +275,18 @@ this without a euphemism, so it does not get one.
 Play is listed last in both languages, and both say so. „Nie bez powodu” is the whole
 argument compressed, with the reason one line below on the Play entry itself, which is
 where a reader is looking when it matters.
+
+### Odnośnik do dema
+
+*Gate: shipped, w `messages/pl.json` pod `demo`, tu nie cytowany z powodu podanego wyżej.*
+
+Drugi, cichszy sposób wejścia: odnośnik do `https://demo.engender.app/`, czyli
+aplikacji otwartej na przykładowym dzienniku. To odnośnik, nie przycisk, więc
+„Zacznij dziś” zostaje jedynym wypełnionym kształtem na stronie. Kształt Alicja
+wybrała 2026-12-05 z trzech wariantów: oko, pogrubiony odnośnik ze strzałką
+„Zajrzyj do testowego dziennika” i pod nim „270 przykładowych wpisów”. Słowa
+„testowy” i „przykładowy” są jej, zamiast „zmyślony”; po angielsku „sample”
+zamiast „made-up”.
 
 ### Staged: the Play signing warning
 

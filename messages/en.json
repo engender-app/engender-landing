@@ -69,11 +69,6 @@
       "caption": "Dated days that matter, in order. The ones ahead count down. The ones behind come back each year as a reminder of good times."
     },
     {
-      "screen": "Export",
-      "alt": "The export screen with a field for the backup password.",
-      "caption": "Export packs everything into one backup, encrypted with a password you choose."
-    },
-    {
       "screen": "Voice",
       "alt": "A pitch chart compares two voice recordings, with a waveform for each take.",
       "caption": "The same passage recorded today and a month ago, side by side. Pitch, resonance and speaking rate describe each take."
@@ -83,69 +78,17 @@
   "featuresIntro": "Nothing in it decides anything about you. You name your own scales, pick what to track and hide the parts you don't need.",
   "features": [
     {
-      "id": "keeping",
-      "group": "Keeping it",
-      "paragraphs": [
-        {
-          "lead": "Backups.",
-          "rest": " Export packs your journal into one file, encrypted with a password you choose Import puts it back, either merged into what is here or replacing it."
-        },
-        {
-          "lead": "Automatic backups.",
-          "rest": " On Android, an encrypted backup saved weekly or monthly to a folder you pick, on the phone or with a cloud provider. The app shows when the last one worked and when one failed."
-        },
-        {
-          "lead": "Coming from Daylio.",
-          "rest": " Import a Daylio CSV or a Daylio backup. It shows you the counts and how the moods will map before it writes anything."
-        },
-        {
-          "lead": "Plain export.",
-          "rest": " CSV or JSON. It is not encrypted, so use at your own discretion!"
-        },
-        {
-          "lead": "Backup reminders.",
-          "rest": " If your last backup is more than 30 days old, the app will remind you to make a backup. Can be turned off."
-        }
-      ]
-    },
-    {
-      "id": "phone",
-      "group": "On your phone",
-      "paragraphs": [
-        {
-          "lead": "On Android.",
-          "rest": " It works offline and never even asks for internet permission, so the app has no way to send your journal anywhere."
-        },
-        {
-          "lead": "Reminders.",
-          "rest": " Once or repeating, as notifications on your phone. A medication reminder opens that drug's dose log, with Taken and Skip on the notification itself."
-        },
-        {
-          "lead": "The daily check-in.",
-          "rest": " One prompt a day, at a time you choose, skipped on days you have already written something."
-        },
-        {
-          "lead": "Install it.",
-          "rest": " Add it to your home screen and open it without a browser in the way."
-        },
-        {
-          "lead": "Works offline.",
-          "rest": " After the first visit it opens without the network."
-        }
-      ]
-    },
-    {
       "id": "careful",
       "group": "If you need privacy",
       "paragraphs": [
-        "Choose how to unlock the journal in Privacy and data. The journal can stay fully unlocked, but you can also lock it with a PIN, a passphrase or a fingerprint. You can also use a disguise function that changes your lock screen, the app icon and its name in the app drawer to neutral ones.",
+        "Choose how to unlock the journal in Privacy and data. The journal can stay fully unlocked, but you can also lock it with a PIN, a passphrase or a fingerprint. You can also use Disguise, which changes your lock screen, the app icon and its name in the app drawer to neutral ones.",
         {
           "lead": "Access.",
           "rest": " Use a passphrase, a PIN, your fingerprint or face, or your device's lock."
         },
         {
           "lead": "Disguise.",
-          "rest": " The browser tab says Notes instead of engender. On Android, the app takes a neutral name and icon, and the lock screen, widgets and notifications stop naming it. Once the journal is unlocked, nothing inside changes."
+          "rest": " The browser tab says Notes instead of engender. On Android, the app takes a neutral name and icon. Once the journal is unlocked, nothing inside changes."
         },
         {
           "lead": "Locking again.",
@@ -184,6 +127,7 @@
   "acquisitionIntro": "engender runs in a browser. It opens straight away, with nothing to install and no account to make.",
   "startJournal": "Start today",
   "installJournal": "Install the web app",
+  "demo": { "link": "Try the demo", "note": "a sample journal with 270 entries" },
   "getAndroid": "Get it on Android",
   "acquisitionAndroid": "The Android app is the same journal as an app. These are the four places to get it, and each becomes a link as it goes live. Google Play is last for a reason.",
   "channelStatus": "Not available yet.",
@@ -251,13 +195,13 @@
   ],
   "privacyPage": {
     "title": "Privacy policy",
-    "intro": "Last updated: 2026-11-11 engender is a journal for tracking a gender transition, made and published by Alicja Barankiewicz in Warsaw, Poland. This policy covers the Android app, the web app, the website and guide, and support messages.",
+    "intro": "Last updated: 2026-12-04 engender is a journal for tracking a gender transition, made and published by Alicja Barankiewicz in Warsaw, Poland. This policy covers the Android app, the web app, the website and guide, and support messages.",
     "guideLink": "Read the Privacy chapter in the Guide.",
     "sections": [
       {
         "heading": "Contact",
         "paragraphs": [
-          "Email: engender-app@pm.me",
+          "Email: help@engender.app",
           "Bugs and general questions: https://github.com/engender-app/engender/issues",
           "Security problems: https://github.com/engender-app/engender/blob/main/SECURITY.md",
           "You never need to send journal content, a backup file or a key to get help."
@@ -267,7 +211,8 @@
         "heading": "Your journal",
         "paragraphs": [
           "There is no engender account and no server holding your journal. Your journal stays on your device, and none of it is sent to the developer or to anyone else. Its database and media are encrypted at rest.",
-          "Two things sit outside that encryption. What the app needs before you unlock it is stored unencrypted: theme, palette, language, disguise, lock timing and the details of how the journal unlocks. On Android, a photo you take passes through an unencrypted temporary file in the app's cache before engender imports and encrypts it."
+          "A few things sit outside that encryption. What the app needs before you unlock it is stored unencrypted: theme, palette, language, disguise, lock timing and the details of how the journal unlocks. On Android, a photo you take passes through an unencrypted temporary file in the app's cache before engender imports and encrypts it.",
+          "If the app hits an error it did not expect, it keeps a short note of it on your device, unencrypted, because the journal may be locked at that moment: the kind of error, where in the app's code it happened, the app version and the day. Never the error's message, which could quote your journal. The note is deleted the next time you get into the app, after offering it to you as a problem report, and goes with Delete everything. On Android, if the app itself stops, the same kind of note is kept in the app's private storage, which Android does not back up. The app also counts the times in a row it was opened without getting in, and forgets the count once you do. Neither leaves your device unless you send a report yourself."
         ]
       },
       {
@@ -313,7 +258,7 @@
       {
         "heading": "Files you export",
         "paragraphs": [
-          "A backup or an export goes where you send it, and whatever app or service receives it handles it under its own terms. An encrypted backup (.ttbackup) can only be opened with the backup password you chose. Other exports are meant to be read, shared or printed, so they are not encrypted: CSV and JSON data, journal books, clinician summaries, photo collages and timelapses, PDFs and calendar files. Anyone who gets one of those can read it."
+          "A backup or an export goes where you send it, and whatever app or service receives it handles it under its own terms. In Chrome and Edge the web app can also write encrypted backups into a folder you pick, and only while the browser lets it use that folder. An encrypted backup can only be opened with the backup password you chose. Other exports are meant to be read, shared or printed, so they are not encrypted: CSV and JSON data, journal books, clinician summaries, photo collages and timelapses, PDFs and calendar files. Anyone who gets one of those can read it."
         ]
       },
       {
@@ -328,7 +273,8 @@
       {
         "heading": "Support messages",
         "paragraphs": [
-          "If you write to engender-app@pm.me, the developer receives your email address, your message and any attachments, and uses them to answer you. Please don't send a real journal, backup, password or recovery key. If you send one by mistake, it is deleted when noticed. Support email is deleted within 30 days of the request being resolved, and you can ask for it to be deleted sooner.",
+          "If you write to help@engender.app, the developer receives your email address, your message and any attachments, and uses them to answer you. Please don't send a real journal, backup, password or recovery key. If you send one by mistake, it is deleted when noticed. Support email is deleted within 30 days of the request being resolved, and you can ask for it to be deleted sooner.",
+          "Report a problem, under About, fills in an email for you to send. It holds the app and schema version, web or Android, your phone's model, the browser or WebView version, the system version and build, how the journal opens, whether disguise is on and the app language, and after an error the note described under Your journal. Nothing from your journal is in it. You see all of it first, and nothing leaves until you send it from your own mail app.",
           "GitHub issues are public, and GitHub's own policies apply to them."
         ]
       },
@@ -821,7 +767,7 @@
             "heading": "Privacy & data",
             "paragraphs": [
               "Lock & recovery sets how your journal opens, when it locks and the recovery key. Permissions and Disguise app are here too.",
-              "Export / import makes or restores a backup, imports from Daylio and, on Android, sets a backup folder. Journal book prints a range. Trash keeps deleted entries for 30 days. Delete everything erases the journal from this device."
+              "Export & import makes or restores a backup, imports from Daylio and, on Android, sets a backup folder. Journal book prints a range. Trash keeps deleted entries for 30 days. Delete everything erases the journal from this device."
             ]
           }
         ]
@@ -847,7 +793,7 @@
           {
             "heading": "What other people can see",
             "paragraphs": [
-              "Disguise app renames the app to Notes on the launcher, lock screen, widgets, notifications and the browser tab, and on Android it blocks screenshots. It is not encryption, and Android still shows the real name in App info. Notifications hide sensitive titles unless you turn that off."
+              "Disguise app renames the app to Notes on the launcher, lock screen and browser tab, and on Android it blocks screenshots. It is not encryption, and Android still shows the real name in App info, permission prompts, notification headers and the widget picker. Notifications hide sensitive titles unless you turn that off."
             ],
             "images": [
               {
@@ -865,7 +811,7 @@
           {
             "heading": "Backups and exports",
             "paragraphs": [
-              "An encrypted backup (.ttbackup) can only be opened with the password you chose for it, and nobody can recover that password. On Android, Auto-export writes one to a folder you pick every week or month, and Merge backups from other devices merges in newer ones your other devices saved there.",
+              "An encrypted backup (.ttbackup) can only be opened with the password you chose for it, and nobody can recover that password. On Android, Scheduled backups write one to a folder you pick every week or month, and Merge backups from other devices merges in newer ones your other devices saved there.",
               "Other exports are meant to be read and are not encrypted: CSV and JSON, journal books, clinician summaries, collages and timelapses, PDFs and calendar files. The app asks before it makes one."
             ],
             "images": [
@@ -967,5 +913,5 @@
       "alt": "The regimen part of a clinician visit summary, with estradiol valerate at 4 mg intramuscular, weekly, since 30 May 2025."
     }
   ],
-  "holdsAlso": "Also in there: search across your notes and tags, milestones with countdowns ahead and anniversaries behind, letters that open on a date you choose, a roadmap of the legal steps in Poland with room for your own, the offices to update after a name change, binder and tucking wear time, hair removal sessions, waiting lists, notes on the people you see, what each visit or prescription cost, appointment prep, Safe Space with your good days and your own comfort list, a directory of trans organisations and helplines you can read offline, one photo library across all of it, and a place for referrals and court orders. If you already have a diary in Daylio, it imports."
+  "holdsAlso": "Also in there: search across your notes and tags, milestones with countdowns ahead and anniversaries behind, letters that open on a date you choose, a roadmap of the legal steps in Poland with room for your own, the offices to update after a name change, binder and tucking wear time, hair removal sessions, waiting lists, notes on the people you see, what each visit or prescription cost, appointment prep, Safe space with your good days and your own comfort list, a directory of trans organisations and helplines you can read offline, one photo library across all of it, and a place for referrals and court orders. If you already have a diary in Daylio, it imports."
 }

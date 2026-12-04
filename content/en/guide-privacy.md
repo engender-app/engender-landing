@@ -42,7 +42,7 @@ what is current.
 
 *Gate: shipped.*
 
-> Disguise app renames the app to Notes on the launcher, lock screen, widgets, notifications and the browser tab, and on Android it blocks screenshots. It is not encryption, and Android still shows the real name in App info. Notifications hide sensitive titles unless you turn that off.
+> Disguise app renames the app to Notes on the launcher, lock screen and browser tab, and on Android it blocks screenshots. It is not encryption, and Android still shows the real name in App info, permission prompts, notification headers and the widget picker. Notifications hide sensitive titles unless you turn that off.
 
 ### Android and network access
 
@@ -54,7 +54,7 @@ what is current.
 
 *Gate: shipped.*
 
-> An encrypted backup (.ttbackup) can only be opened with the password you chose for it, and nobody can recover that password. On Android, Auto-export writes one to a folder you pick every week or month, and Merge backups from other devices merges in newer ones your other devices saved there.
+> An encrypted backup (.ttbackup) can only be opened with the password you chose for it, and nobody can recover that password. On Android, Scheduled backups write one to a folder you pick every week or month, and Merge backups from other devices merges in newer ones your other devices saved there.
 >
 > Other exports are meant to be read and are not encrypted: CSV and JSON, journal books, clinician summaries, collages and timelapses, PDFs and calendar files. The app asks before it makes one.
 
