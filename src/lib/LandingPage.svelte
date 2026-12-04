@@ -75,8 +75,11 @@
   const SHOT_PANEL = Math.max(
     ...Object.values(CELL_SHOT_SIZES).flatMap((sizes) => Object.values(sizes).map(([w, h]) => h / w)),
   );
+  /* One frame alone under Keeping it took a phone's height for one
+     sentence (Alicja, 2026-12-03). The privacy group shows a row instead:
+     where its settings are, the lock, the disguise, the encrypted export. */
   const GROUP_FRAMES: Record<string, number[]> = {
-    keeping: [7],
+    careful: [9, 10, 11, 7],
   };
 
   /* The groups whose presentation is not a plain list of sentences. */
@@ -543,7 +546,7 @@
      one column, and stating it twice indented the action past the words it
      answers to. */
   .after-field {
-    padding-block: clamp(2rem, 6vh, 3.5rem) clamp(4rem, 12vh, 9rem);
+    padding-block: clamp(2rem, 6vh, 3.5rem) 0;
   }
 
   .sun-well {
@@ -698,7 +701,10 @@
     max-width: 46ch;
   }
 
+  /* Across both columns: in the first alone the third way wrapped onto a
+     line of its own beside an empty column. */
   .actions {
+    grid-column: 1 / -1;
     display: flex;
     flex-direction: column;
     align-items: flex-start;

@@ -1262,8 +1262,9 @@ const ENCRYPTION_FALLBACK = {
   pl: "Dziennik nie jest jeszcze szyfrowany tam, gdzie jest zapisany.",
 };
 
-/** The eight screens of the visual tour, by the name each caption is filed
-    under in the copy files. Ticket 09 makes the screenshots. */
+/** The screens of the visual tour and the privacy group's row, by the name
+    each caption is filed under in the copy files. Ticket 09 makes the
+    screenshots. */
 const TOUR = {
   en: [
     "Home",
@@ -1275,6 +1276,9 @@ const TOUR = {
     "Milestones",
     "Export",
     "Voice",
+    "Privacy & data",
+    "Lock & recovery",
+    "Disguise",
   ],
   pl: [
     "Ekran główny",
@@ -1286,6 +1290,9 @@ const TOUR = {
     "Kamienie milowe",
     "Eksport",
     "Głos",
+    "Prywatność i dane",
+    "Blokada i odzyskiwanie",
+    "Kamuflaż",
   ],
 };
 
@@ -1412,17 +1419,17 @@ for (const locale of ["en", "pl"]) {
     }
   });
 
-  test(`${locale}: the tour pairs nine captions with local screenshots`, async () => {
+  test(`${locale}: the tour pairs twelve captions with local screenshots`, async () => {
     const { context, page } = await visitor({});
     try {
-      /* Eight frames in the Guide's first chapter, Export on the landing page
-         in the group whose sentences it proves. Collected from both and
+      /* Eight frames in the Guide's first chapter, four in the landing
+         page's privacy group. Collected from both and
          compared as a set, since their order is that split and not the
          catalogue's own. */
       const visited = [];
       for (const [path, order] of [
         [`/${locale}/guide/`, ["home", "entry", "month", "day", "search", "scale", "voice", "milestones"]],
-        [`/${locale}/`, ["export"]],
+        [`/${locale}/`, ["privacy", "lock", "disguise", "export"]],
       ]) {
         await page.goto(`${base}${path}`);
         const screens = await page
@@ -3268,8 +3275,8 @@ for (const locale of ["en", "pl"]) {
       }
       assert.equal(
         frames,
-        9,
-        `/${locale}/ and its guide render ${frames} frames, expected all nine`,
+        12,
+        `/${locale}/ and its guide render ${frames} frames, expected all twelve`,
       );
     } finally {
       await context.close();
@@ -4438,7 +4445,7 @@ for (const locale of ["en", "pl"]) {
         await page.locator(".features .holds h3").allInnerTexts(),
         HOLDS[locale],
       );
-      assert.equal(await page.locator(".group .frames li").count(), 1);
+      assert.equal(await page.locator(".group .frames li").count(), 4);
       const main = await page.locator("main").innerText();
       assert.ok(main.includes(PALETTE_LEAD[locale]), "the palette count is not sixteen");
       assert.ok(!/ko-fi/i.test(main), "Ko-fi is on the page before its link is live");

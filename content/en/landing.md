@@ -201,8 +201,21 @@ screenshots still use invented data; the page no longer says so.
 *Gate: shipped.*
 
 The tour moved to the Guide's first chapter on 2026-12-02 (landing restructure),
-with its captions: `guide-getting-started.md`, The screens. Export stays here, in
-the group whose sentences it proves.
+with its captions: `guide-getting-started.md`, The screens. Export stays here.
+On 2026-12-03 it moved from Keeping it, where one frame took a phone's height,
+into the privacy group, as the last of a row of four.
+
+**Privacy & data**
+
+> The lock, the disguise and your backups are in one place in settings.
+
+**Lock & recovery**
+
+> Pick how the journal opens and when it locks again.
+
+**Disguise**
+
+> Turn it on and the browser tab says Notes.
 
 **Export**
 
@@ -313,7 +326,9 @@ pitch figure may not be presented as a target.
 >
 > **Works offline.** After the first visit it opens without the network.
 
-### If you need privacy
+### Privacy features
+
+Was "If you need privacy" until 2026-12-03, renamed when the group got its row of screens.
 
 *Gate: shipped.*
 

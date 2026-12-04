@@ -77,6 +77,21 @@
       "screen": "Głos",
       "alt": "Wykres porównuje wysokość głosu w dwóch nagraniach. Poniżej widać przebieg obu nagrań.",
       "caption": "Ten sam tekst przeczytany dziś i miesiąc temu, obok siebie. Wysokość, rezonans i tempo mówienia opisują każde nagranie."
+    },
+    {
+      "screen": "Prywatność i dane",
+      "alt": "Sekcja Prywatność i dane w ustawieniach: blokada, kamuflaż, eksport, uprawnienia i kosz.",
+      "caption": "Blokada, kamuflaż i kopie zapasowe są w jednym miejscu w ustawieniach."
+    },
+    {
+      "screen": "Blokada i odzyskiwanie",
+      "alt": "Ekran Blokada i odzyskiwanie ze sposobem otwierania dziennika i kluczem odzyskiwania.",
+      "caption": "Wybierasz, jak otwiera się dziennik i kiedy znowu się blokuje."
+    },
+    {
+      "screen": "Kamuflaż",
+      "alt": "Panel kamuflażu z włączonym przełącznikiem i podglądem karty przeglądarki o nazwie Notatki.",
+      "caption": "Po włączeniu karta przeglądarki ma tytuł Notatki."
     }
   ],
   "sectionFeatures": "Funkcje",
@@ -136,7 +151,7 @@
     },
     {
       "id": "careful",
-      "group": "Jeśli potrzebujesz prywatności",
+      "group": "Funkcje prywatności",
       "paragraphs": [
         "W sekcji Prywatność i dane wybierasz, jak otwierać dziennik. Może być stale odblokowany, ale może również korzystać z PINu, hasła czy odcisku palca. Możesz również skorzystać z opcji kamuflażu, który zmieni ekran blokady, ikonę oraz nazwę aplikacji w systemie na neutralną.",
         {
