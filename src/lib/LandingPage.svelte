@@ -742,7 +742,7 @@
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
-    text-decoration-color: var(--outline);
+    text-decoration-color: var(--text-2);
     /* The underline changes on hover and the ink does not: the contrast
        probe clears every colour to read what is behind the words, and a colour
        still mid-transition would not clear. */

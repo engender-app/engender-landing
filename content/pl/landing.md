@@ -322,6 +322,16 @@ Play is listed last in both languages, and both say so. „Nie bez powodu” is 
 argument compressed, with the reason one line below on the Play entry itself, which is
 where a reader is looking when it matters.
 
+### Odnośnik do dema
+
+*Gate: shipped, w `messages/pl.json` pod `demo`, tu nie cytowany z powodu podanego wyżej.*
+
+Drugi, cichszy sposób wejścia: odnośnik tekstowy do `https://demo.engender.app/`,
+czyli aplikacji otwartej na zmyślonym dzienniku. To odnośnik, nie przycisk, więc
+„Zacznij dziś” zostaje jedynym wypełnionym kształtem na stronie. Sformułowanie mówi,
+że dziennik jest zmyślony, tak jak pasek dema („Ten dziennik jest zmyślony”). Polski
+tekst jest pisany po polsku, nie tłumaczony z angielskiego.
+
 ### Staged: the Play signing warning
 
 *Gate: Play going live, same as the English block, published in both languages at once or
