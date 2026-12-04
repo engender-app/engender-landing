@@ -15,7 +15,7 @@
    and says the same thing on a laptop as in CI. */
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { SITE_ORIGIN } from '../src/lib/site.ts';
+import { DEMO_URL, SITE_ORIGIN } from '../src/lib/site.ts';
 
 const buildDirectory = fileURLToPath(new URL('../build', import.meta.url));
 
@@ -41,6 +41,19 @@ for (const file of files) {
     links.get(value).add(from);
   }
 }
+
+/** Links that are meant to fail for now, each with the one status it is
+    expected to answer and the reason. A pending link is still requested and
+    its answer is printed, so nothing is hidden; only that exact status is
+    tolerated. Any other answer (a DNS or TLS failure, a 404, another status)
+    fails the run like any broken link, and a 2xx prints a note to remove the
+    entry. The demo's host is set up but serves its first build at the v1.3.0
+    release, and answers 500 until then. Delete the entry when the release is
+    out. */
+const pending = new Map([
+  [DEMO_URL, { status: 500, reason: 'the demo serves its first build at the v1.3.0 release' }],
+]);
+const stillPending = [];
 
 const problems = [];
 const report = (target, detail) =>
@@ -91,12 +104,23 @@ for (const target of [...links.keys()].sort()) {
 
   external++;
   const failure = await failureFetching(url.href);
-  if (failure) report(target, failure);
+  const expected = pending.get(url.href);
+  if (failure && expected && failure === `answered ${expected.status}`) {
+    stillPending.push(`${target}\n    ${failure}, expected: ${expected.reason}`);
+  } else if (failure) {
+    report(target, failure);
+  } else if (expected) {
+    console.log(`${target} now answers: remove it from \`pending\` in scripts/check-links.mjs`);
+  }
 }
 
 console.log(
   `links: ${links.size} across ${files.length} pages, ${external} of them off this origin`,
 );
+if (stillPending.length) {
+  console.log(`\n${stillPending.length} pending, not failing:\n`);
+  for (const line of stillPending) console.log(`  ${line}\n`);
+}
 if (problems.length) {
   console.log(`\n${problems.length} broken:\n`);
   for (const problem of problems) console.log(`  ${problem}\n`);

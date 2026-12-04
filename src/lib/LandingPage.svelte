@@ -9,7 +9,7 @@
   import { flagCycle } from '$lib/flagCycle.svelte';
   import { APP_ICONS, type AppIcon } from '$lib/appIcons';
   import CELL_SHOT_SIZES from '$lib/cellShots.json';
-  import { JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, messages, pathFor, type Locale } from '$lib/site';
+  import { DEMO_URL, JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, messages, pathFor, type Locale } from '$lib/site';
 
   let { locale }: { locale: Locale } = $props();
 
@@ -193,6 +193,7 @@
             </a>
           </li>
         </ul>
+        <p class="demo">{@render demoLink(m.demo)}</p>
       </div>
     </div>
   </div>
@@ -361,6 +362,14 @@
   </section>
 
 </PageShell>
+
+<!-- The demo is a second, quieter way in, so it is a text link and never a
+     button: the primary action keeps the only filled shape on the page. A plain
+     link to the demo's origin with nothing appended, in this tab like the
+     Journal's. -->
+{#snippet demoLink(line: { before: string; link: string })}
+  {#if line.before}<span>{line.before}</span>{/if}<a class="demo-link" href={DEMO_URL}>{line.link}</a>
+{/snippet}
 
 {#snippet featureGroup(group: (typeof messages)['en']['features'][number])}
   <article
@@ -691,9 +700,40 @@
 
   .actions {
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .demo {
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.25rem 2rem;
+    column-gap: 0.35em;
+    margin: 0 0 0 0.35rem;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .demo-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    color: var(--text);
+    font-weight: var(--weight-medium);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--text-2);
+    /* The underline changes on hover and the ink does not: the contrast
+       probe clears every colour to read what is behind the words, and a colour
+       still mid-transition would not clear. */
+    transition: text-decoration-color var(--dur-fast);
+  }
+
+  .demo-link:hover {
+    text-decoration-color: var(--accent-2);
   }
 
   .ways {
