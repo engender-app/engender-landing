@@ -69,29 +69,9 @@
       "caption": "Twoje ważne dni. Te przed tobą odliczają czas. Te za tobą wracają co roku jako przypomnienia dobrych chwil."
     },
     {
-      "screen": "Eksport",
-      "alt": "Ekran eksportu z miejscem na hasło kopii zapasowej.",
-      "caption": "Eksport pakuje dziennik do jednego pliku i szyfruje go wybranym hasłem."
-    },
-    {
       "screen": "Głos",
       "alt": "Wykres porównuje wysokość głosu w dwóch nagraniach. Poniżej widać przebieg obu nagrań.",
       "caption": "Ten sam tekst przeczytany dziś i miesiąc temu, obok siebie. Wysokość, rezonans i tempo mówienia opisują każde nagranie."
-    },
-    {
-      "screen": "Prywatność i dane",
-      "alt": "Sekcja Prywatność i dane w ustawieniach: blokada, kamuflaż, eksport, uprawnienia i kosz.",
-      "caption": "Blokada, kamuflaż i kopie zapasowe są w jednym miejscu w ustawieniach."
-    },
-    {
-      "screen": "Blokada i odzyskiwanie",
-      "alt": "Ekran Blokada i odzyskiwanie ze sposobem otwierania dziennika i kluczem odzyskiwania.",
-      "caption": "Wybierasz, jak otwiera się dziennik i kiedy znowu się blokuje."
-    },
-    {
-      "screen": "Kamuflaż",
-      "alt": "Panel kamuflażu z włączonym przełącznikiem i podglądem karty przeglądarki o nazwie Notatki.",
-      "caption": "Po włączeniu karta przeglądarki ma tytuł Notatki."
     }
   ],
   "sectionFeatures": "Funkcje",
@@ -151,7 +131,7 @@
     },
     {
       "id": "careful",
-      "group": "Funkcje prywatności",
+      "group": "Jeśli potrzebujesz prywatności",
       "paragraphs": [
         "W sekcji Prywatność i dane wybierasz, jak otwierać dziennik. Może być stale odblokowany, ale może również korzystać z PIN-u, hasła czy odcisku palca. Możesz również skorzystać z opcji kamuflażu, który zmieni ekran blokady, ikonę oraz nazwę aplikacji w systemie na neutralną.",
         {

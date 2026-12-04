@@ -4,7 +4,6 @@
   import FlagSun from '$lib/FlagSun.svelte';
   import StripeRule from '$lib/StripeRule.svelte';
   import Mark from '$lib/Mark.svelte';
-  import TourFrames from '$lib/TourFrames.svelte';
   import { FLAGS } from '$lib/flags';
   import { flagCycle } from '$lib/flagCycle.svelte';
   import { APP_ICONS, type AppIcon } from '$lib/appIcons';
@@ -76,12 +75,6 @@
   const SHOT_PANEL = Math.max(
     ...Object.values(CELL_SHOT_SIZES).flatMap((sizes) => Object.values(sizes).map(([w, h]) => h / w)),
   );
-  /* One frame alone under Keeping it took a phone's height for one
-     sentence (Alicja, 2026-12-03). The privacy group shows a row instead:
-     where its settings are, the lock, the disguise, the encrypted export. */
-  const GROUP_FRAMES: Record<string, number[]> = {
-    careful: [9, 10, 11, 7],
-  };
 
   /* The groups whose presentation is not a plain list of sentences. */
   const CAREFUL_GROUP = 'careful';
@@ -385,10 +378,6 @@
       <h3>{group.group}</h3>
       <StripeRule />
     </div>
-
-    {#if GROUP_FRAMES[group.id]}
-      <TourFrames {locale} screens={GROUP_FRAMES[group.id]} across={GROUP_FRAMES[group.id].length} />
-    {/if}
 
     {#if group.id === PALETTE_GROUP}
       <!-- The one group the page can prove instead of assert: the sun and the

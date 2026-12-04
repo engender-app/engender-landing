@@ -69,29 +69,9 @@
       "caption": "Dated days that matter, in order. The ones ahead count down. The ones behind come back each year as a reminder of good times."
     },
     {
-      "screen": "Export",
-      "alt": "The export screen with a field for the backup password.",
-      "caption": "Export packs everything into one backup, encrypted with a password you choose."
-    },
-    {
       "screen": "Voice",
       "alt": "A pitch chart compares two voice recordings, with a waveform for each take.",
       "caption": "The same passage recorded today and a month ago, side by side. Pitch, resonance and speaking rate describe each take."
-    },
-    {
-      "screen": "Privacy & data",
-      "alt": "The Privacy and data section of settings, with the lock, disguise, export, permissions and trash rows.",
-      "caption": "The lock, the disguise and your backups are in one place in settings."
-    },
-    {
-      "screen": "Lock & recovery",
-      "alt": "The Lock and recovery screen, showing how the journal opens and whether a recovery key is set up.",
-      "caption": "Pick how the journal opens and when it locks again."
-    },
-    {
-      "screen": "Disguise",
-      "alt": "The disguise sheet with its switch on and a preview of the browser tab named Notes.",
-      "caption": "Turn it on and the browser tab says Notes."
     }
   ],
   "sectionFeatures": "Features",
@@ -151,7 +131,7 @@
     },
     {
       "id": "careful",
-      "group": "Privacy features",
+      "group": "If you need privacy",
       "paragraphs": [
         "Choose how to unlock the journal in Privacy and data. The journal can stay fully unlocked, but you can also lock it with a PIN, a passphrase or a fingerprint. You can also use Disguise, which changes your lock screen, the app icon and its name in the app drawer to neutral ones.",
         {
