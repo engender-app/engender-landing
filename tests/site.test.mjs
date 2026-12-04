@@ -2168,7 +2168,7 @@ const DESCRIPTIONS = {
   "/en/":
     "engender is a transition journal that helps you understand your gender by giving time and context to your feelings.",
   "/pl/":
-    "engender pomaga ci zrozumieć swój gender, nadając uczuciom czas i kontekst. Zaznaczaj euforię i dysforię na własnych skalach. Zapisany dziennik i media są zaszyfrowane.",
+    "engender to dziennik tranzycji, który pomaga ci zrozumieć swój gender, nadając uczuciom czas i kontekst. Zapisany dziennik i media są zaszyfrowane.",
   "/en/privacy/":
     "How engender encrypts your journal, how access and recovery keys work, what exports reveal, and what the web host sees.",
   "/pl/privacy/":
