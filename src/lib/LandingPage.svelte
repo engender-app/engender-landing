@@ -57,7 +57,8 @@
   }
 
   /* By index into `m.holds`: the icon the app gives each cell's area, and the
-     crop of its screen that scripts/capture-landing-screens.mjs takes under
+     crop of its screen that the Journal's
+     scripts/site-screens/capture-landing-screens.mjs takes under
      that name. The cells show what each area looks like rather than only
      saying it (Alicja, 2026-11-30). */
   const CELLS: { icon: AppIcon; shot: keyof (typeof CELL_SHOT_SIZES)['en'] }[] = [
