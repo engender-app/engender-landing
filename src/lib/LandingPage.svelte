@@ -367,8 +367,8 @@
      button: the primary action keeps the only filled shape on the page. A plain
      link to the demo's origin with nothing appended, in this tab like the
      Journal's. -->
-{#snippet demoLink(line: { before: string; link: string; after: string })}
-  {line.before}<a class="demo-link" href={DEMO_URL}>{line.link}</a>{line.after}
+{#snippet demoLink(line: { before: string; link: string })}
+  {#if line.before}<span>{line.before}</span>{/if}<a class="demo-link" href={DEMO_URL}>{line.link}</a>
 {/snippet}
 
 {#snippet featureGroup(group: (typeof messages)['en']['features'][number])}
@@ -706,14 +706,20 @@
   }
 
   .demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.35em;
     margin: 0 0 0 0.35rem;
-    padding-block: 0.4rem;
     font-size: 1.0625rem;
     line-height: 1.6;
     color: var(--text-2);
   }
 
   .demo-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
     color: var(--text);
     font-weight: var(--weight-medium);
     text-decoration: underline;
