@@ -694,9 +694,10 @@ test("the site keeps to its own origin and its own storage", async () => {
        following it tells GitHub nothing about which page it came from. */
     /* Six, and every one deliberate: Start journal twice, the install link
        and the demo beside the first, the one live channel in the channel list, and the
-       source in the footer. Both destinations carry
-       rel="noopener", and the document-wide referrer policy in app.html means
-       following either tells the far end nothing about which page it came
+       source in the footer. The channel and source links carry
+       rel="noopener"; the Journal, install and demo links are plain links in
+       this tab. The document-wide referrer policy in app.html means following
+       any of them tells the far end nothing about which page it came
        from. */
     assert.deepEqual(outbound, [
       JOURNAL_URL,

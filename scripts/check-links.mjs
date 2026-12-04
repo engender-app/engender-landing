@@ -42,12 +42,17 @@ for (const file of files) {
   }
 }
 
-/** Links that are meant to be dead for now, each with the reason. A pending
-    link is still requested and its answer is printed, so nothing is hidden;
-    it just does not fail the run. The demo's host is set up but serves its
-    first build at the v1.3.0 release, and answers 500 until then. Delete the
-    entry when the release is out: from then on a failure fails the run. */
-const pending = new Map([[DEMO_URL, 'the demo serves its first build at the v1.3.0 release']]);
+/** Links that are meant to fail for now, each with the one status it is
+    expected to answer and the reason. A pending link is still requested and
+    its answer is printed, so nothing is hidden; only that exact status is
+    tolerated. Any other answer (a DNS or TLS failure, a 404, another status)
+    fails the run like any broken link, and a 2xx prints a note to remove the
+    entry. The demo's host is set up but serves its first build at the v1.3.0
+    release, and answers 500 until then. Delete the entry when the release is
+    out. */
+const pending = new Map([
+  [DEMO_URL, { status: 500, reason: 'the demo serves its first build at the v1.3.0 release' }],
+]);
 const stillPending = [];
 
 const problems = [];
@@ -99,11 +104,12 @@ for (const target of [...links.keys()].sort()) {
 
   external++;
   const failure = await failureFetching(url.href);
-  if (failure && pending.has(url.href)) {
-    stillPending.push(`${target}\n    ${failure}, expected: ${pending.get(url.href)}`);
+  const expected = pending.get(url.href);
+  if (failure && expected && failure === `answered ${expected.status}`) {
+    stillPending.push(`${target}\n    ${failure}, expected: ${expected.reason}`);
   } else if (failure) {
     report(target, failure);
-  } else if (pending.has(url.href)) {
+  } else if (expected) {
     console.log(`${target} now answers: remove it from \`pending\` in scripts/check-links.mjs`);
   }
 }
