@@ -1257,7 +1257,7 @@ const PRIVACY_TITLE = {
     inside a section and so is not covered by the heading assertions. */
 const HEADLINE = {
   en: "Small entries. Big picture.",
-  pl: "Czas lepiej zrozumieć swój gender.",
+  pl: "Małe wpisy. Pełen obraz.",
 };
 
 /** Both languages describe encryption and reject the retired plaintext fallback. */

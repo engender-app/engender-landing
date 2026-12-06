@@ -7,7 +7,7 @@
   "themeLight": "Jasny",
   "themeDark": "Ciemny",
   "meta": {
-    "cardAlt": "Logo i nazwa engender nad hasłem „Czas lepiej zrozumieć swój gender”, z flagą transpłciową jako paskiem u dołu.",
+    "cardAlt": "Logo i nazwa engender nad hasłem „Małe wpisy, pełen obraz”, z flagą transpłciową jako paskiem u dołu.",
     "landing": {
       "description": "engender to dziennik tranzycji, który pomaga ci zrozumieć swój gender, nadając uczuciom czas i kontekst. Zapisany dziennik i media są zaszyfrowane."
     },
@@ -16,7 +16,7 @@
     }
   },
   "hero": {
-    "headline": "Czas lepiej zrozumieć swój gender.",
+    "headline": "Małe wpisy. Pełen obraz.",
     "definition": {
       "headword": "engender",
       "grammar": "czas.",

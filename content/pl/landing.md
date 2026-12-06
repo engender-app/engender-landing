@@ -46,9 +46,11 @@ decided here and recorded in `.agents/product-marketing.md`.
 
 **Headline**
 
-> Czas lepiej zrozumieć swój gender.
+> Małe wpisy. Pełen obraz.
 
-Alicja's own line, 2026-11-24, not to be reworded. It replaced her
+Alicja's own line, 2026-12-06, not to be reworded: „Małe wpisy, pełen
+obraz”, set with the English headline's full stops. It replaced her
+2026-11-24 line „Czas lepiej zrozumieć swój gender.”, which replaced her
 2026-11-11 line „Nieważne, czy znasz swój gender. Pora go zrozumieć.”
 (tester-report-02 ticket 06), whose first clause read as condescending and
 whose „Pora” as a telling-off. That line read „czy znasz już swój gender” until she dropped „już” the same day. An earlier draft read „Poznaj swój gender z własnych wpisów.”; she

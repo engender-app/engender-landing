@@ -14,10 +14,10 @@ the same text byte for byte, one paragraph per line.
 
 ## Short description
 
-33 of 80 characters.
+23 of 80 characters.
 F-Droid reads this as its Summary, which must have no sentence punctuation.
 
-> Czas lepiej zrozumieć swój gender
+> Małe wpisy, pełen obraz
 
 ## Full description
 

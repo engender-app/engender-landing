@@ -22,11 +22,10 @@ Polish title match no Polish search.
 
 The short descriptions are the landing headline as one phrase (Journal
 tester-report-02 ticket 06; Alicja's lines of 2026-11-24): "Small entries,
-big picture" and "Czas lepiej zrozumieć swój gender". The repetition of the headline in the store is
-intended (Alicja, 2026-11-11, after trying a separate tracking line there). Both drop the headline's full stops (the English takes a comma), because
-F-Droid's summary rule allows no sentence punctuation. The Polish carries
-"gender" and the English does not; neither carries HRT, mood or "transition"
-any more. "Transition" stays in the title, and HRT and
+big picture" and, since 2026-12-06, "Małe wpisy, pełen obraz". The repetition of the headline in the store is
+intended (Alicja, 2026-11-11, after trying a separate tracking line there). Both drop the headline's full stops and take a comma, because
+F-Droid's summary rule allows no sentence punctuation. Neither carries
+"gender", HRT, mood or "transition" any more. "Transition" stays in the title, and HRT and
 mood move to the full description. The rows that say "short description"
 below record the 2026-10-07 plan; where they disagree with this paragraph,
 this paragraph is current.
