@@ -174,6 +174,12 @@ test('the header file the host is asked to read is in the build', async () => {
   const htaccess = await readFile(`${buildDirectory}/.htaccess`, 'utf8');
   assert.match(htaccess, /Referrer-Policy/, 'the .htaccess stopped asking for a referrer policy');
   assert.match(htaccess, /frame-ancestors/, 'the .htaccess stopped refusing to be framed');
+  /* Installed apps link to /support; without this rule their Support row is a 404. */
+  assert.match(
+    htaccess,
+    /RewriteRule \^support\/\?\$ https:\/\/buymeacoffee\.com\/\S+ \[R=302,L\]/,
+    'the .htaccess stopped redirecting /support to the tip page',
+  );
 });
 
 for (const { name, run } of tests) {
