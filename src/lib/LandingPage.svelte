@@ -173,13 +173,13 @@
         <ul class="ways">
           <li>
             <a class="way primary" href={JOURNAL_URL}>
-              <Mark name="web" size="1.6em" />
+              <Mark name="globe" size="1.6em" />
               {m.startJournal}
             </a>
           </li>
           <li>
             <a class="way" href={JOURNAL_INSTALL_URL}>
-              <Mark name="install" size="1.6em" />
+              <Mark name="download" size="1.6em" />
               {m.installJournal}
             </a>
           </li>
