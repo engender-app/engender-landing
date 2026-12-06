@@ -31,7 +31,9 @@
 
      The logos share one geometry: Arcticons' own 48-unit box, with stroke,
      fill, caps and joins set once on the wrapper so every mark is the same
-     weight. The stroke is currentColor, so a mark on an ink field is knocked
+     weight. That weight is 3 of 48, so a logo beside an app icon in the hero
+     reads at about the app's 2 of 24; a full 4 would match it exactly but
+     fills in Aurora's inner triangle and GitHub's cat. The stroke is currentColor, so a mark on an ink field is knocked
      out of it the way the words are. */
   import { APP_ICONS, type AppIcon } from '$lib/appIcons';
 
@@ -46,7 +48,7 @@
   style:--mark-size={size}
   fill="none"
   stroke="currentColor"
-  stroke-width={appIcon ? 2 : 2.2}
+  stroke-width={appIcon ? 2 : 3}
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"
