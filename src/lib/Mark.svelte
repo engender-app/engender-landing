@@ -81,6 +81,11 @@
     <line x1="33" y1="20" x2="36.5" y2="14"/>
     <line x1="17.5" y1="27.5" x2="18" y2="27.5"/>
     <line x1="30" y1="27.5" x2="30.5" y2="27.5"/>
+  {:else if name === 'apple'}
+    <!-- An apple with its leaf, for iPhone and iPad, drawn here in Arcticons'
+         box and weight beside the Android head. -->
+    <path d="M24,16C20,12.5,9,12.5,9,25.5c0,9,6,17,10,17c2,0,3-1,5-1s3,1,5,1c4,0,10-8,10-17C39,12.5,28,12.5,24,16Z"/>
+    <path d="M24,13c0-4.5,2.5-7.5,6.5-8.5C30.5,9,28,12,24,13Z"/>
   {:else if name === 'eye'}
     <!-- An open eye for the demo, to look around in: drawn here in Arcticons'
          box and weight. -->

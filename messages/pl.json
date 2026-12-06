@@ -129,6 +129,13 @@
   "installJournal": "Zainstaluj z przeglądarki",
   "demo": { "link": "Zajrzyj do testowego dziennika", "note": "270 przykładowych wpisów" },
   "getAndroid": "Pobierz na Androida",
+  "getIphone": "Dodaj na iPhone'a",
+  "iphone": {
+    "heading": "Na iPhonie i iPadzie",
+    "intro": "engender nie ma aplikacji w App Store. Dodaj wersję webową do ekranu początkowego, a będzie się otwierać jak zwykła aplikacja: z własną ikoną i bez pasków przeglądarki.",
+    "steps": ["Otwórz journal.engender.app w Safari.", "Dotknij Udostępnij (może się chować pod ⋯).", "Wybierz Do ekranu początkowego."],
+    "note": "Safari usuwa dane stron, których dawno nie otwierano. Dziennik dodany do ekranu początkowego jest przed tym chroniony."
+  },
   "acquisitionAndroid": "Aplikacja na Androida ma te same funkcje, co appka webowa. Poniżej są cztery miejsca pobrania; odnośniki pojawią się, gdy wydania będą dostępne.",
   "channelStatus": "Jeszcze niedostępne.",
   "channelReleased": "Dostępne.",

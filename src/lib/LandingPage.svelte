@@ -189,6 +189,14 @@
               {m.getAndroid}
             </a>
           </li>
+          <!-- iPhone has no store build, so this jumps to the three steps
+               for adding the web app to the Home Screen (Alicja, 2026-12-06). -->
+          <li>
+            <a class="way" href="#iphone">
+              <Mark name="apple" size="1.6em" />
+              {m.getIphone}
+            </a>
+          </li>
         </ul>
         <!-- The demo is a second, quieter way in, so it is a link and never a
              button: the primary action keeps the only filled shape on the
@@ -306,6 +314,17 @@
            to it. What may not ride along with it is on JOURNAL_URL in
            $lib/site. -->
       <p class="acquisition-action reveal"><a class="cta" href={JOURNAL_URL}>{m.startJournal}</a></p>
+
+      <div class="iphone reveal" id="iphone">
+        <h3>{m.iphone.heading}</h3>
+        <p>{m.iphone.intro}</p>
+        <ol>
+          {#each m.iphone.steps as step (step)}
+            <li>{step}</li>
+          {/each}
+        </ol>
+        <p>{m.iphone.note}</p>
+      </div>
 
       <p class="android reveal">{m.acquisitionAndroid}</p>
 
@@ -1191,10 +1210,49 @@
     margin: 0;
   }
 
+  .iphone,
   .android,
   .channels,
   .signature {
     grid-column: 1 / -1;
+  }
+
+  /* The steps sit on the page like the Android paragraph below them, with a
+     heading the hero's iPhone button lands on. scroll-margin keeps that
+     heading clear of the viewport's top edge after the jump. */
+  .iphone {
+    margin-top: clamp(2rem, 6vh, 3.5rem);
+    max-width: 60ch;
+    scroll-margin-top: 2rem;
+    font-size: 1.0625rem;
+    color: var(--text-2);
+  }
+
+  .iphone h3 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-body);
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    font-weight: var(--weight-bold);
+    letter-spacing: normal;
+    color: var(--text);
+  }
+
+  .iphone p {
+    margin: 0;
+  }
+
+  .iphone ol {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+    color: var(--text);
+  }
+
+  .iphone li + li {
+    margin-top: 0.35rem;
+  }
+
+  .iphone li::marker {
+    font-weight: var(--weight-bold);
   }
 
   .android {

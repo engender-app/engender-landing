@@ -145,6 +145,11 @@ const acquisitionSection = (page, locale) =>
     has: page.getByRole("heading", { name: ACQUISITION[locale].heading }),
   });
 
+/** The channel list's rows. The section also holds the iPhone steps, a list
+    of its own, so this picks the list that names Google Play. */
+const channelEntries = (section) =>
+  section.getByRole("list").filter({ hasText: "Google Play" }).getByRole("listitem");
+
 /** Presses Tab until the named control holds focus, and says whether it ever
     did. Reaching a control this way is the claim - that somebody arriving by
     keyboard alone gets there - which `.focus()` would assume rather than test.
@@ -501,6 +506,7 @@ for (const locale of ["en", "pl"]) {
           JOURNAL_URL,
           JOURNAL_INSTALL_URL,
           `${base}/${locale}/#get-it`, // Get it on Android
+          `${base}/${locale}/#iphone`, // Get it on iPhone
           DEMO_URL, // the quieter second way in, under the three actions
           `${base}/${locale}/privacy/`,
           JOURNAL_URL,
@@ -508,6 +514,13 @@ for (const locale of ["en", "pl"]) {
         ],
         "main offered something besides the splash actions, the privacy page and Start journal",
       );
+
+      /* The iPhone button lands on three steps for the Home Screen, with
+         nothing to tap in them (2026-12-06). */
+      const iphone = page.locator("#iphone");
+      assert.equal(await iphone.locator("h3").count(), 1, "the iPhone steps have no heading");
+      assert.equal(await iphone.locator("ol > li").count(), 3, "the iPhone steps are not three");
+      assert.equal(await iphone.locator("a").count(), 0, "the iPhone steps carry a link");
 
       const demo = page.getByRole("link", { name: DEMO_LINK[locale].name });
       assert.equal(await demo.count(), 1, "the demo link is on the page once");
@@ -563,7 +576,7 @@ for (const locale of ["en", "pl"]) {
         "the page listed Android channels without saying they are not live yet",
       );
 
-      const entries = section.getByRole("listitem");
+      const entries = channelEntries(section);
       assert.equal(
         await entries.count(),
         CHANNELS.length,
@@ -611,7 +624,7 @@ for (const locale of ["en", "pl"]) {
     const { context, page } = await visitor({});
     try {
       await page.goto(`${base}/${locale}/`);
-      const entries = acquisitionSection(page, locale).getByRole("listitem");
+      const entries = channelEntries(acquisitionSection(page, locale));
 
       const aurora = await entries.nth(CHANNELS.indexOf("Aurora")).innerText();
       assert.ok(
@@ -643,7 +656,7 @@ for (const locale of ["en", "pl"]) {
 
       /* The opinion is the point of the ordering, so a silent reorder back to
          alphabetical has to fail here rather than pass quietly. */
-      const entries = section.getByRole("listitem");
+      const entries = channelEntries(section);
       const last = await entries.nth(CHANNELS.length - 1).innerText();
       assert.ok(
         last.startsWith("Google Play"),
