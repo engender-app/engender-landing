@@ -129,6 +129,13 @@
   "installJournal": "Install the web app",
   "demo": { "link": "Try the demo", "note": "a sample journal with 270 entries" },
   "getAndroid": "Get it on Android",
+  "getIphone": "Get it on iPhone",
+  "iphone": {
+    "heading": "On iPhone and iPad",
+    "intro": "engender has no App Store app. Add the web app to your Home Screen and it opens like any other app, with its own icon and no browser bars.",
+    "steps": ["Open journal.engender.app in Safari.", "Tap Share (it may be under ⋯).", "Choose Add to Home Screen."],
+    "note": "Safari clears data from sites you haven't opened in a while. Once the journal is on your Home Screen, that stops."
+  },
   "acquisitionAndroid": "The Android app is the same journal as an app. These are the four places to get it, and each becomes a link as it goes live. Google Play is last for a reason.",
   "channelStatus": "Not available yet.",
   "channelReleased": "Released.",

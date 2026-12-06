@@ -365,6 +365,19 @@ reproducible F-Droid build carry the developer key (`093e1e29...`). Both values 
 from the Journal's pre-release-human ticket 14 and its release artifacts. If either key
 ever changes, these strings change in the same commit as the Journal's `SECURITY.md`.
 
+### The iPhone steps
+
+*Gate: shipped, in `messages/*.json` under `getIphone` and `iphone`, not quoted
+here for the reason above.*
+
+Added on 2026-12-06 at Alicja's request. iPhone has no store build, so the
+hero's fourth button, Get it on iPhone, jumps to three steps for putting the web
+app on the Home Screen, placed before the Android paragraph. The steps use the
+Journal's install sheet wording (`install_ios_share`, `install_ios_add`), and
+the closing line is its Safari storage notice (`storage_notice_safari_ios_body`),
+which is the reason an iPhone reader has to do it at all. Step one names the
+address without linking it, so the page keeps its fixed set of links.
+
 ### The demo link
 
 *Gate: shipped, in `messages/en.json` under `demo`, not quoted here for the reason above.*
