@@ -8,6 +8,11 @@
   RewriteRule ^ - [L]
   RewriteRule ^\.well-known/acme-challenge/ - [L]
 
+  # The app's Support row links here, never to the tip page itself, so a
+  # renamed tip page is an edit to this line and not an app release. 302
+  # rather than 301: a browser keeps a 301 and would skip a later change.
+  RewriteRule ^support/?$ https://buymeacoffee.com/barankiewicz [R=302,L]
+
   # Redirect a requested index file without catching Apache's internal
   # DirectoryIndex lookup. Do this before redirecting the scheme or host.
   RewriteCond %{THE_REQUEST} "\s/+[^?\s]*[^/?\s][?\s]"
