@@ -42,6 +42,8 @@ export const DEMO_URL = 'https://demo.engender.app/';
     invited to click something. */
 export const SOURCE_URL = 'https://github.com/engender-app/engender';
 export const RELEASES_URL = `${SOURCE_URL}/releases/latest`;
+/** engender's page on F-Droid, which builds the app from the public source. */
+export const FDROID_URL = 'https://f-droid.org/packages/dev.engender.app/';
 
 /** This site's IndexNow key. IndexNow is how Bing, Yandex and the engines
     built on them hear that a page changed without waiting for a crawl, and

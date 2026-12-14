@@ -8,7 +8,7 @@
   import { flagCycle } from '$lib/flagCycle.svelte';
   import { APP_ICONS, type AppIcon } from '$lib/appIcons';
   import CELL_SHOT_SIZES from '$lib/cellShots.json';
-  import { DEMO_URL, JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, messages, pathFor, type Locale } from '$lib/site';
+  import { DEMO_URL, FDROID_URL, JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, messages, pathFor, type Locale } from '$lib/site';
 
   let { locale }: { locale: Locale } = $props();
 
@@ -36,6 +36,7 @@
 
   /* A channel is live once it has a URL here; until then it is status text. */
   const CHANNEL_URLS: Record<string, string> = {
+    'F-Droid': FDROID_URL,
     Obtainium: RELEASES_URL
   };
 

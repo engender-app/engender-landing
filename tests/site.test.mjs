@@ -60,6 +60,10 @@ const SITE_NAME = { en: "engender", pl: "engender" };
     to carry it. */
 const CHANNELS = ["Aurora", "F-Droid", "Obtainium", "Google Play"];
 const RELEASES_URL = `${SOURCE_URL}/releases/latest`;
+/* The live channels and where each links. F-Droid's address carries the
+   application ID, so a link to some other package fails here. */
+const FDROID_URL = "https://f-droid.org/packages/dev.engender.app/";
+const LIVE_CHANNELS = { "F-Droid": FDROID_URL, Obtainium: RELEASES_URL };
 
 /** What a reader sees of the acquisition section, per language. */
 const ACQUISITION = {
@@ -510,7 +514,8 @@ for (const locale of ["en", "pl"]) {
           DEMO_URL, // the quieter second way in, under the three actions
           `${base}/${locale}/privacy/`,
           JOURNAL_URL,
-          RELEASES_URL, // its row in the channel list
+          FDROID_URL, // the two live rows in the channel list
+          RELEASES_URL,
         ],
         "main offered something besides the splash actions, the privacy page and Start journal",
       );
@@ -583,20 +588,18 @@ for (const locale of ["en", "pl"]) {
         "the channel list changed length",
       );
 
-      /* No channel is live: Journal ticket 18 is what produces the artifacts.
-         When one of them goes live, this loop grows its other branch, and that
-         branch asserts the rendered href resolves to the application ID
-         `dev.barankiewicz.genderdiary` rather than to some other package. */
+      /* F-Droid and Obtainium are live; Aurora and Google Play wait on the
+         Play listing. */
       for (const [index, name] of CHANNELS.entries()) {
         const entry = entries.nth(index);
-        if (name === "Obtainium") {
+        if (name in LIVE_CHANNELS) {
           assert.ok(
             (await entry.innerText()).includes(ACQUISITION[locale].released),
-            "Obtainium did not say it is released",
+            `${name} did not say it is released`,
           );
           assert.equal(
             await entry.getByRole("link").getAttribute("href"),
-            RELEASES_URL,
+            LIVE_CHANNELS[name],
           );
           continue;
         }
@@ -710,8 +713,8 @@ test("the site keeps to its own origin and its own storage", async () => {
        it carries rel="noopener" and no referrer - the document-wide referrer
        policy in app.html is what makes that true of every link here, so
        following it tells GitHub nothing about which page it came from. */
-    /* Six, and every one deliberate: Start journal twice, the install link
-       and the demo beside the first, the one live channel in the channel list, and the
+    /* Seven, and every one deliberate: Start journal twice, the install link
+       and the demo beside the first, the two live channels in the channel list, and the
        source in the footer. The channel and source links carry
        rel="noopener"; the Journal, install and demo links are plain links in
        this tab. The document-wide referrer policy in app.html means following
@@ -722,6 +725,7 @@ test("the site keeps to its own origin and its own storage", async () => {
       JOURNAL_INSTALL_URL,
       DEMO_URL,
       JOURNAL_URL,
+      FDROID_URL,
       RELEASES_URL,
       SOURCE_URL,
     ]);
