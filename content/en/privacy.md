@@ -6,7 +6,7 @@ Copied from the Journal canonical policy. Run `node scripts/sync-privacy-policy.
 
 > Privacy policy
 >
-> Last updated: 2026-12-04
+> Last updated: 2026-12-16
 >
 > engender is a journal for tracking a gender transition, made and published by Alicja Barankiewicz in Warsaw, Poland. This policy covers the Android app, the web app, the website and guide, and support messages.
 
@@ -54,7 +54,7 @@ Copied from the Journal canonical policy. Run `node scripts/sync-privacy-policy.
 >
 > CAMERA for photos and video notes.
 >
-> USE_BIOMETRIC and USE_FINGERPRINT for the system's unlock prompt. The app never sees your fingerprint or face.
+> USE_BIOMETRIC for the system's unlock prompt, and USE_FINGERPRINT for the same prompt on Android 8. The app never sees your fingerprint or face.
 >
 > WAKE_LOCK to finish a scheduled backup while the screen is off.
 >
@@ -78,7 +78,7 @@ Copied from the Journal canonical policy. Run `node scripts/sync-privacy-policy.
 
 *Gate: shipped.*
 
-> The website and the web app send one empty request each time they are opened online. The Android app sends none. The request carries no journal data, page name, referrer or cookie. The server that receives it sees your IP address and browser headers, as with any request, and drops them before adding one to a total for either "app" or "website" in a self-hosted GoatCounter.
+> The website sends one empty request each time it is opened online. The web app and the Android app send none. The request carries no page name, referrer or cookie. The server that receives it sees your IP address and browser headers, as with any request, and drops them before adding one to an hourly total in a self-hosted GoatCounter.
 >
 > Only those hourly totals are kept. They are kept indefinitely and only the developer can see them. There are no visitor identifiers, sessions, or breakdowns by location or device. A reload counts again, so the totals measure openings, not people.
 

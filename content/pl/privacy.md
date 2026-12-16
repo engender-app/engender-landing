@@ -6,7 +6,7 @@ Copied from the Journal canonical policy. Run `node scripts/sync-privacy-policy.
 
 > Polityka prywatności
 >
-> Ostatnia aktualizacja: 4 grudnia 2026
+> Ostatnia aktualizacja: 16 grudnia 2026
 >
 > engender to dziennik tranzycji. Tworzy go i publikuje Alicja Barankiewicz w Warszawie. Ta polityka dotyczy aplikacji na Androida, aplikacji w przeglądarce, strony internetowej z przewodnikiem i wiadomości z prośbą o pomoc.
 
@@ -54,7 +54,7 @@ Copied from the Journal canonical policy. Run `node scripts/sync-privacy-policy.
 >
 > CAMERA, do zdjęć i notatek wideo.
 >
-> USE_BIOMETRIC i USE_FINGERPRINT, do systemowego okna odblokowania. Aplikacja nie widzi odcisku palca ani twarzy.
+> USE_BIOMETRIC, do systemowego okna odblokowania, i USE_FINGERPRINT, do tego samego okna na Androidzie 8. Aplikacja nie widzi odcisku palca ani twarzy.
 >
 > WAKE_LOCK, żeby dokończyć zaplanowaną kopię zapasową przy wyłączonym ekranie.
 >
@@ -78,7 +78,7 @@ Copied from the Journal canonical policy. Run `node scripts/sync-privacy-policy.
 
 *Gate: shipped.*
 
-> Strona i aplikacja w przeglądarce wysyłają jedno puste żądanie przy każdym otwarciu z połączeniem z siecią. Aplikacja na Androida nie wysyła żadnego. Żądanie nie zawiera danych dziennika, nazwy strony, strony odsyłającej ani ciasteczek. Serwer, który je odbiera, widzi adres IP i nagłówki przeglądarki, jak przy każdym żądaniu, i usuwa je, zanim doda jedno otwarcie do sumy „aplikacja” albo „strona” we własnej instancji GoatCounter.
+> Strona wysyła jedno puste żądanie przy każdym otwarciu z połączeniem z siecią. Aplikacja w przeglądarce i aplikacja na Androida nie wysyłają żadnego. Żądanie nie zawiera nazwy strony, strony odsyłającej ani ciasteczek. Serwer, który je odbiera, widzi adres IP i nagłówki przeglądarki, jak przy każdym żądaniu, i usuwa je, zanim doda jedno otwarcie do sumy godzinowej we własnej instancji GoatCounter.
 >
 > Zostają tylko te sumy godzinowe. Są przechowywane bezterminowo i widzi je tylko autorka. Nie ma identyfikatorów odwiedzających, sesji ani podziału według lokalizacji czy urządzenia. Odświeżenie liczy się ponownie, więc są to liczby otwarć, nie osób.
 
