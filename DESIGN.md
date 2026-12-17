@@ -558,7 +558,16 @@ drawn round them.
 
 ### Inputs / Fields
 
-None. The site collects nothing.
+Only on the packs page, where a contributor writes a country pack; the site
+still collects nothing, since the pack leaves through GitHub or the
+contributor's own email. The fields are the app's `.input`: `surface` ground,
+a 1px `outline` edge that darkens on hover and turns `accent-2` on focus, 6px,
+44px tall, and a textarea's single line is exactly 44px so it shares a centre
+with what sits beside it. A field with a problem takes a `text`-coloured edge
+and a line under it in `text`, never a red: colour does not judge here either.
+Selects are native, with the app's chevron. The set's name is written in the
+display face on the page itself, over its stripe rule, the way the app heads
+a group of steps.
 
 ### The splash's field
 
