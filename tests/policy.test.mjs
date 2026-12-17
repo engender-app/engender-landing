@@ -184,6 +184,7 @@ test('the header file the host is asked to read is in the build', async () => {
      engender.app/packs, which has no language in it. */
   assert.match(htaccess, /RewriteCond %\{HTTP:Accept-Language\} \^pl \[NC\]\n\s*RewriteRule \^packs\/\?\$ https:\/\/engender\.app\/pl\/packs\/ \[R=302,L\]/);
   assert.match(htaccess, /RewriteRule \^packs\/\?\$ https:\/\/engender\.app\/en\/packs\/ \[R=302,L\]/);
+  assert.match(htaccess, /Header always merge Vary "Accept-Language" "expr=%\{REQUEST_URI\} =~ m#\^\/packs\/\?\$#"/, 'the /packs redirect does not vary on Accept-Language');
 });
 
 for (const { name, run } of tests) {

@@ -67,6 +67,10 @@
   # visitor who follows Start journal hands the Journal no referrer, and the
   # Journal learns nothing about where they came from.
   Header always set Referrer-Policy "no-referrer"
+
+  # /packs redirects by the browser's language (the rewrite rules above), so a
+  # cache that keeps the answer has to keep one per Accept-Language.
+  Header always merge Vary "Accept-Language" "expr=%{REQUEST_URI} =~ m#^/packs/?$#"
 </IfModule>
 
 # The deploy leaves its incremental-sync bookkeeping in this directory, which
