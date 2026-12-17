@@ -180,6 +180,10 @@ test('the header file the host is asked to read is in the build', async () => {
     /RewriteRule \^support\/\?\$ https:\/\/buymeacoffee\.com\/\S+ \[R=302,L\]/,
     'the .htaccess stopped redirecting /support to the tip page',
   );
+  /* The Journal's TRANSLATING.md and its issue form send contributors to
+     engender.app/packs, which has no language in it. */
+  assert.match(htaccess, /RewriteCond %\{HTTP:Accept-Language\} \^pl \[NC\]\n\s*RewriteRule \^packs\/\?\$ https:\/\/engender\.app\/pl\/packs\/ \[R=302,L\]/);
+  assert.match(htaccess, /RewriteRule \^packs\/\?\$ https:\/\/engender\.app\/en\/packs\/ \[R=302,L\]/);
 });
 
 for (const { name, run } of tests) {

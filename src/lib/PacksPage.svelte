@@ -269,30 +269,30 @@
   let emailed = $state<Record<string, boolean>>({});
   let sent = false;
 
-  /** Copies within the click itself, before the issue form takes focus away
-      from this tab: a selection copy first, since it answers at once, then
-      the clipboard API. */
-  async function copy(text: string): Promise<boolean> {
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.className = 'vh';
-    document.body.append(area);
-    area.select();
-    let done = false;
-    try {
-      done = document.execCommand('copy');
-    } catch {
-      done = false;
-    }
-    area.remove();
-    if (done) return true;
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      return false;
-    }
+  /** Copies the file while the click is still the page's: the clipboard API
+      is called before the issue form opens and takes focus. Where that API
+      is missing (a page not served over HTTPS), a selection copy stands in;
+      its textarea keeps white space as it is, or the file loses its
+      indentation on the way. */
+  function copy(text: string): Promise<boolean> {
+    const selected = () => {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      Object.assign(area.style, { position: 'fixed', top: '0', left: '0', opacity: '0', whiteSpace: 'pre' });
+      document.body.append(area);
+      area.select();
+      let done = false;
+      try {
+        done = document.execCommand('copy');
+      } catch {
+        done = false;
+      }
+      area.remove();
+      return done;
+    };
+    if (!navigator.clipboard?.writeText) return Promise.resolve(selected());
+    return navigator.clipboard.writeText(text).then(() => true, selected);
   }
 
   /** Checks the pack; when something is wrong, shows it and puts focus on
