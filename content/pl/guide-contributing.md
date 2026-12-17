@@ -30,7 +30,7 @@ jest rozdział.
 
 *Gate: shipped.*
 
-> Zestaw kroków prawnych opisuje procedurę tranzycji w jednym kraju. Na razie dostępny jest tylko zestaw polski. Pomóc można bez pisania kodu: prześlij poprawki ze źródłami albo szkic kroków, z datą sprawdzenia każdego źródła. Opisuj, na czym polega krok, bez radzenia komuś, co ma zrobić we własnej sprawie.
+> Zestaw kroków prawnych opisuje procedurę tranzycji w jednym kraju. Na razie dostępny jest tylko zestaw polski. W aplikacji dodaje się go w Krokach tranzycji, przez Dodaj zestaw kroków. Pomóc można bez pisania kodu: prześlij poprawki ze źródłami albo szkic kroków, z datą sprawdzenia każdego źródła. Opisuj, na czym polega krok, bez radzenia komuś, co ma zrobić we własnej sprawie.
 
 Pod nim link do edytora zestawów: „Otwórz edytor zestawów” (`packsLink`).
 

@@ -68,7 +68,7 @@ a jego pole nazywa się „Pack file”.
 
 > Wyślij
 >
-> Ktoś porównuje każdy krok ze źródłami, a zestaw trafia do aplikacji w jednej z kolejnych wersji.
+> Ktoś porównuje każdy krok ze źródłami. Zestaw trafia potem do aplikacji w jednej z kolejnych wersji i każdy może go dodać w Krokach tranzycji, przez Dodaj zestaw kroków.
 >
 > Przez GitHub
 >

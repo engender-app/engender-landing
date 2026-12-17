@@ -363,7 +363,7 @@
       "one": "1 edit",
       "other": "{n} edits"
     },
-    "sendIntro": "A reviewer reads every step against its sources, and the pack reaches the app in a later release.",
+    "sendIntro": "A reviewer reads every step against its sources. The pack then comes with a later release, and anyone can add it in Transition steps, under Add a set of steps.",
     "summary": {
       "one": "1 field needs work: {field}.",
       "other": "{n} fields need work, starting with {field}."
@@ -941,7 +941,7 @@
           {
             "heading": "Country packs",
             "paragraphs": [
-              "A pack describes one country's transition procedure as roadmap steps. Only the Polish pack ships today. You can help without code: send sourced corrections or draft steps, with the date you checked each source. Describe what a step involves, never what someone should do in their own case."
+              "A pack describes one country's transition procedure as legal steps. Only the Polish pack ships today. In the app, a pack is added in Transition steps, under Add a set of steps. You can help without code: send sourced corrections or draft steps, with the date you checked each source. Describe what a step involves, never what someone should do in their own case."
             ],
             "packsLink": "Open the packs page"
           },

@@ -71,7 +71,7 @@ it. The screen is "Transition steps" from 1.5.0.
 
 > Send
 >
-> A reviewer reads every step against its sources, and the pack reaches the app in a later release.
+> A reviewer reads every step against its sources. The pack then comes with a later release, and anyone can add it in Transition steps, under Add a set of steps.
 >
 > On GitHub
 >
