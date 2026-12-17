@@ -17,7 +17,7 @@
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "links": "npm run build && node scripts/check-links.mjs",
-    "test:unit": "node --test tests/packs-*.test.mjs",
+    "test:unit": "node --test tests/packs-sync.test.mjs tests/packs-editor.test.mjs",
     "test": "npm run test:unit && npm run build && node tests/site.test.mjs && node tests/packs-page.test.mjs && node tests/policy.test.mjs"
   },
   "devDependencies": {
