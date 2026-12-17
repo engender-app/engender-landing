@@ -77,13 +77,12 @@
 
   const languages = $derived.by(() => {
     if (!draft) return [];
-    if (base) return [base.pack.source];
     const codes = new Set([...LANGUAGES, draft.source]);
     return [...codes].sort((a, b) => languageName(locale, a).localeCompare(languageName(locale, b), locale));
   });
 
   const reviewed = $derived(
-    base ? new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(new Date(`${base.pack.reviewedOn}T12:00:00`)) : '',
+    base ? new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, { dateStyle: 'long' }).format(new Date(`${base.pack.reviewedOn}T12:00:00`)) : '',
   );
 
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -133,7 +132,7 @@
     const id = stepId();
     draft.steps.push({ id, key: null, title: '', notes: '' });
     await tick();
-    rowOf(id)?.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
+    rowOf(id)?.querySelector<HTMLTextAreaElement>('textarea')?.focus({ preventScroll: true });
   }
 
   async function removeStep(index: number) {
@@ -141,7 +140,7 @@
     const [removed] = draft.steps.splice(index, 1);
     await tick();
     const next = draft.steps[index] ?? draft.steps[index - 1];
-    if (next) rowOf(next.id)?.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
+    if (next) rowOf(next.id)?.querySelector<HTMLTextAreaElement>('textarea')?.focus({ preventScroll: true });
     else addButton?.focus({ preventScroll: true });
     void removed;
   }
@@ -199,6 +198,12 @@
         `overflow: clip; height: ${t * height}px; margin-top: ${t * mt}px; margin-bottom: ${t * mb}px; ` +
         `padding-top: ${t * pt}px; padding-bottom: ${t * pb}px; opacity: ${Math.min(1, t * t * 1.4)};`,
     };
+  }
+
+  /** A step's title is one line of text that wraps: Enter does nothing, and
+      a pasted line break becomes a space. */
+  function oneLine(event: KeyboardEvent) {
+    if (event.key === 'Enter') event.preventDefault();
   }
 
   function crossfade(_node: HTMLElement, { duration = 120 }: { duration?: number } = {}) {
@@ -376,23 +381,6 @@
           <Mark name="chevronDown" size="1.25rem" />
         </div>
       </div>
-      <div class="field">
-        <label class="label" for="pack-language">{p.language}</label>
-        <div class="select">
-          <select
-            id="pack-language"
-            value={draft?.source ?? ''}
-            disabled={!draft || !!base}
-            onchange={(event) => setLanguage(event.currentTarget.value)}
-          >
-            {#if !draft}<option value=""></option>{/if}
-            {#each languages as code (code)}
-              <option value={code}>{languageName(locale, code)}</option>
-            {/each}
-          </select>
-          <Mark name="chevronDown" size="1.25rem" />
-        </div>
-      </div>
     </div>
 
     {#if draft}
@@ -400,6 +388,19 @@
         <p class="status" role="status">
           {base ? fill(p.existing, { country: countryName(locale, draft.cc), date: reviewed }) : p.fresh}
         </p>
+        {#if !base}
+          <div class="field language">
+            <label class="label" for="pack-language">{p.language}</label>
+            <div class="select">
+              <select id="pack-language" value={draft.source} onchange={(event) => setLanguage(event.currentTarget.value)}>
+                {#each languages as code (code)}
+                  <option value={code}>{languageName(locale, code)}</option>
+                {/each}
+              </select>
+              <Mark name="chevronDown" size="1.25rem" />
+            </div>
+          </div>
+        {/if}
 
         <div class="set-head">
           <label class="label" for="pack-name">{p.name}</label>
@@ -456,16 +457,21 @@
                 </span>
                 <div class="row-fields">
                   <label class="vh" for={`${step.id}-title`}>{fill(p.step, { n: index + 1 })}</label>
-                  <input
-                    id={`${step.id}-title`}
-                    class="title"
-                    bind:value={step.title}
-                    placeholder={fill(p.step, { n: index + 1 })}
-                    autocomplete="off"
-                    lang={draft.source}
-                    aria-invalid={!!invalid(`${step.id}.title`)}
-                    aria-describedby={invalid(`${step.id}.title`) ? `${step.id}-title-problem` : undefined}
-                  />
+                  <div class="grow">
+                    <textarea
+                      id={`${step.id}-title`}
+                      class="title"
+                      rows="1"
+                      bind:value={step.title}
+                      placeholder={fill(p.step, { n: index + 1 })}
+                      lang={draft.source}
+                      use:autogrow
+                      onkeydown={oneLine}
+                      oninput={(event) => (step.title = event.currentTarget.value.replace(/\s*\n\s*/g, ' '))}
+                      aria-invalid={!!invalid(`${step.id}.title`)}
+                      aria-describedby={invalid(`${step.id}.title`) ? `${step.id}-title-problem` : undefined}
+                    ></textarea>
+                  </div>
                   {#if invalid(`${step.id}.title`)}
                     <p class="problem" id={`${step.id}-title-problem`} transition:disclose>{p.missingTitle}</p>
                   {/if}
@@ -669,7 +675,7 @@
 
   input:hover,
   textarea:hover,
-  select:hover:not(:disabled) {
+  select:hover {
     border-color: color-mix(in oklab, var(--text) 32%, transparent);
   }
 
@@ -687,6 +693,7 @@
 
   ::placeholder {
     color: var(--text-2);
+    font-weight: var(--weight-regular);
     opacity: 1;
   }
 
@@ -725,12 +732,6 @@
     cursor: pointer;
   }
 
-  select:disabled {
-    cursor: default;
-    color: var(--text-2);
-    background: var(--surface-2);
-  }
-
   .select :global(.mark) {
     position: absolute;
     right: 0.75rem;
@@ -740,9 +741,12 @@
   }
 
   .pick {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 1rem;
+    max-width: 24rem;
+  }
+
+  .field.language {
+    max-width: 24rem;
+    margin-top: 1.25rem;
   }
 
   .status {
@@ -1050,10 +1054,6 @@
   }
 
   @media (max-width: 30rem) {
-    .pick {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
     /* Three 44px controls beside a title leave the title under 160px on a
        phone, so the controls take a line of their own under the fields. */
     .row {
