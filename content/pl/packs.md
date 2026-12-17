@@ -1,7 +1,7 @@
-# Tekst strony pakietów, polski
+# Tekst strony z krokami prawnymi, polski
 
 Tekst źródłowy strony `/pl/packs/`, na której można napisać albo poprawić
-pakiet krajowy (zadanie 06 przejścia w repozytorium Dziennika). Cytaty to tekst
+zestaw kroków prawnych (zadanie 06 przejścia w repozytorium Dziennika). Cytaty to tekst
 publikowany, reszta opisuje źródła. Katalog trzyma te teksty w `packsPage`.
 
 **Źródła.** Jak w `content/en/packs.md`. Ekran w aplikacji nazywa się od
@@ -12,9 +12,9 @@ a jego pole nazywa się „Pack file”.
 
 *Gate: shipped.*
 
-> Pakiety krajowe
+> Kroki prawne w twoim kraju
 >
-> Pakiet to kroki prawne jednego kraju w Krokach tranzycji. Napisz nowy albo popraw istniejący, gdy zmieni się prawo, i wyślij go stąd.
+> Każdy kraj ma w Krokach tranzycji własny zestaw kroków prawnych. Napisz nowy albo popraw istniejący, gdy zmieni się prawo, i wyślij go stąd.
 
 ## Wybór kraju
 
@@ -22,15 +22,15 @@ a jego pole nazywa się „Pack file”.
 
 > Kraj
 >
-> Gotowe pakiety
+> Gotowe zestawy
 >
 > Język
 >
-> Poprawiasz pakiet: {country}, ostatnio sprawdzony {date}.
+> Poprawiasz zestaw: {country}, ostatnio sprawdzony {date}.
 >
-> Ten kraj nie ma jeszcze pakietu.
+> Ten kraj nie ma jeszcze zestawu.
 
-## Pakiet
+## Zestaw
 
 *Gate: shipped.*
 
@@ -68,11 +68,11 @@ a jego pole nazywa się „Pack file”.
 
 > Wyślij
 >
-> Ktoś porównuje każdy krok ze źródłami, a pakiet trafia do aplikacji w jednej z kolejnych wersji.
+> Ktoś porównuje każdy krok ze źródłami, a zestaw trafia do aplikacji w jednej z kolejnych wersji.
 >
 > Przez GitHub
 >
-> Otwiera publiczne zgłoszenie na GitHubie z gotowym pakietem. Potrzebne jest konto na GitHubie.
+> Otwiera publiczne zgłoszenie na GitHubie z gotowym zestawem. Potrzebne jest konto na GitHubie.
 >
 > Mailem
 >
@@ -125,11 +125,11 @@ po kliknięciu. `{n}` to numer kroku, `{field}` nazwa pola.
 >
 > Otwórz go ponownie
 >
-> Cały pakiet jest za długi na link, więc strona go skopiowała. Wklej go w polu Pack file formularza.
+> Cały zestaw jest za długi na link, więc strona go skopiowała. Wklej go w polu Pack file formularza.
 >
 > Otwórz formularz
 >
-> Pakiet jest za długi na link. Skopiuj go stąd i wklej w polu Pack file formularza.
+> Zestaw jest za długi na link. Skopiuj go stąd i wklej w polu Pack file formularza.
 >
 > Wyślij mailem
 >

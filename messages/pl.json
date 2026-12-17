@@ -15,7 +15,7 @@
       "description": "Jak engender szyfruje dziennik, czym go otworzysz i do czego służy klucz odzyskiwania. Co ujawniają eksporty i co widzi serwer WWW."
     },
     "packs": {
-      "description": "Napisz albo popraw pakiet krajowy do Kroków tranzycji w engender i wyślij go przez GitHub albo mailem."
+      "description": "Napisz albo popraw kroki prawne swojego kraju w Krokach tranzycji engender i wyślij je przez GitHub albo mailem."
     }
   },
   "hero": {
@@ -304,15 +304,15 @@
     ]
   },
   "packsPage": {
-    "title": "Pakiety krajowe",
-    "intro": "Pakiet to kroki prawne jednego kraju w Krokach tranzycji. Napisz nowy albo popraw istniejący, gdy zmieni się prawo, i wyślij go stąd.",
+    "title": "Kroki prawne w twoim kraju",
+    "intro": "Każdy kraj ma w Krokach tranzycji własny zestaw kroków prawnych. Napisz nowy albo popraw istniejący, gdy zmieni się prawo, i wyślij go stąd.",
     "country": "Kraj",
     "countryPlaceholder": "Wybierz kraj",
-    "packsSoFar": "Gotowe pakiety",
+    "packsSoFar": "Gotowe zestawy",
     "allCountries": "Wszystkie kraje",
     "language": "Język",
-    "existing": "Poprawiasz pakiet: {country}, ostatnio sprawdzony {date}.",
-    "fresh": "Ten kraj nie ma jeszcze pakietu.",
+    "existing": "Poprawiasz zestaw: {country}, ostatnio sprawdzony {date}.",
+    "fresh": "Ten kraj nie ma jeszcze zestawu.",
     "name": "Nazwa w aplikacji",
     "caveat": "Co może się zmienić",
     "caveatHint": "Na przykład sprawa, która wciąż czeka na wyrok.",
@@ -331,19 +331,19 @@
     "added": "Nowy",
     "send": "Wyślij",
     "githubName": "Przez GitHub",
-    "githubBody": "Otwiera publiczne zgłoszenie na GitHubie z gotowym pakietem. Potrzebne jest konto na GitHubie.",
+    "githubBody": "Otwiera publiczne zgłoszenie na GitHubie z gotowym zestawem. Potrzebne jest konto na GitHubie.",
     "githubAction": "Wyślij przez GitHub",
     "githubOpened": "Formularz zgłoszenia otworzył się w nowej karcie.",
     "githubAgain": "Otwórz go ponownie",
-    "githubCopied": "Cały pakiet jest za długi na link, więc strona go skopiowała. Wklej go w polu Pack file formularza.",
+    "githubCopied": "Cały zestaw jest za długi na link, więc strona go skopiowała. Wklej go w polu Pack file formularza.",
     "githubForm": "Otwórz formularz",
-    "githubCopyFailed": "Pakiet jest za długi na link. Skopiuj go stąd i wklej w polu Pack file formularza.",
+    "githubCopyFailed": "Zestaw jest za długi na link. Skopiuj go stąd i wklej w polu Pack file formularza.",
     "emailName": "Mailem",
     "emailBody": "Pobiera plik {file} i otwiera wiadomość do {address}. Konto nie jest potrzebne.",
     "emailAction": "Wyślij mailem",
     "emailDone": "Plik {file} jest w pobranych. Załącz go do wiadomości do {address}.",
-    "emailSubject": "Pakiet {cc}: {name}",
-    "emailMessage": "W załączniku plik pakietu {file}.",
+    "emailSubject": "Zestaw {cc}: {name}",
+    "emailMessage": "W załączniku plik zestawu {file}.",
     "missingTitle": "Nadaj krokowi tytuł.",
     "tooManyNotes": "Najwyżej dwie notatki: usuń jedną pustą linię.",
     "noSteps": "Dodaj przynajmniej jeden krok.",
@@ -365,7 +365,7 @@
       "many": "{n} zmian",
       "other": "{n} zmiany"
     },
-    "sendIntro": "Ktoś porównuje każdy krok ze źródłami, a pakiet trafia do aplikacji w jednej z kolejnych wersji.",
+    "sendIntro": "Ktoś porównuje każdy krok ze źródłami, a zestaw trafia do aplikacji w jednej z kolejnych wersji.",
     "summary": {
       "one": "1 pole do poprawy: {field}.",
       "few": "{n} pola do poprawy, pierwsze: {field}.",
@@ -928,7 +928,7 @@
       },
       "contributing": {
         "title": "Współtworzenie",
-        "description": "Zgłaszanie problemów, kod, pakiety krajowe i tłumaczenia.",
+        "description": "Zgłaszanie problemów, kod, kroki prawne i tłumaczenia.",
         "sections": [
           {
             "heading": "Zgłaszanie problemów",
@@ -943,10 +943,11 @@
             ]
           },
           {
-            "heading": "Pakiety krajowe",
+            "heading": "Kroki prawne w twoim kraju",
             "paragraphs": [
-              "Pakiet opisuje procedurę tranzycji w jednym kraju jako kroki na mapie tranzycji. Na razie dostępny jest tylko pakiet polski. Pomóc można bez pisania kodu: prześlij poprawki ze źródłami albo szkic kroków, z datą sprawdzenia każdego źródła. Opisuj, na czym polega krok, bez radzenia komuś, co ma zrobić we własnej sprawie."
-            ]
+              "Zestaw kroków prawnych opisuje procedurę tranzycji w jednym kraju. Na razie dostępny jest tylko zestaw polski. Pomóc można bez pisania kodu: prześlij poprawki ze źródłami albo szkic kroków, z datą sprawdzenia każdego źródła. Opisuj, na czym polega krok, bez radzenia komuś, co ma zrobić we własnej sprawie."
+            ],
+            "packsLink": "Otwórz edytor zestawów"
           },
           {
             "heading": "Tłumaczenia",

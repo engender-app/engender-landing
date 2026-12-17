@@ -33,6 +33,8 @@ what is current.
 
 > A pack describes one country's transition procedure as roadmap steps. Only the Polish pack ships today. You can help without code: send sourced corrections or draft steps, with the date you checked each source. Describe what a step involves, never what someone should do in their own case.
 
+Under it, a link to the packs page: "Open the packs page" (`packsLink`).
+
 ### Translations
 
 *Gate: shipped.*

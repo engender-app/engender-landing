@@ -2138,10 +2138,12 @@ for (const locale of ["en", "pl"]) {
       const article = page.locator("main article");
       assert.deepEqual(await article.locator("h2").allInnerTexts(), {
         en: ["Reporting a problem", "Code", "Country packs", "Translations"],
-        pl: ["Zgłaszanie problemów", "Kod", "Pakiety krajowe", "Tłumaczenia"],
+        pl: ["Zgłaszanie problemów", "Kod", "Kroki prawne w twoim kraju", "Tłumaczenia"],
       }[locale]);
       const text = (await article.innerText()).replace(/\s+/g, " ");
-      assert.ok(text.includes(locale === "en" ? "Only the Polish pack ships today." : "Na razie dostępny jest tylko pakiet polski."));
+      assert.ok(text.includes(locale === "en" ? "Only the Polish pack ships today." : "Na razie dostępny jest tylko zestaw polski."));
+      const packsLink = article.getByRole("link", { name: locale === "en" ? "Open the packs page" : "Otwórz edytor zestawów" });
+      assert.equal(await packsLink.getAttribute("href"), `/${locale}/packs/`);
       const shipped = copyBlocks(locale, "guide-contributing").filter((block) => block.publishes);
       assert.equal(shipped.length, 4);
       for (const block of shipped) {

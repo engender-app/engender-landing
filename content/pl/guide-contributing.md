@@ -26,11 +26,13 @@ jest rozdział.
 
 > engender to wolne oprogramowanie na licencji GPLv3. Sklonuj repozytorium i, mając Node.js 24, uruchom npm ci, a potem npm run dev. Listę testów znajdziesz w README. Jedno zgłoszenie zmian to jedna sprawa. CI musi przejść przed scaleniem.
 
-### Pakiety krajowe
+### Kroki prawne w twoim kraju
 
 *Gate: shipped.*
 
-> Pakiet opisuje procedurę tranzycji w jednym kraju jako kroki na mapie tranzycji. Na razie dostępny jest tylko pakiet polski. Pomóc można bez pisania kodu: prześlij poprawki ze źródłami albo szkic kroków, z datą sprawdzenia każdego źródła. Opisuj, na czym polega krok, bez radzenia komuś, co ma zrobić we własnej sprawie.
+> Zestaw kroków prawnych opisuje procedurę tranzycji w jednym kraju. Na razie dostępny jest tylko zestaw polski. Pomóc można bez pisania kodu: prześlij poprawki ze źródłami albo szkic kroków, z datą sprawdzenia każdego źródła. Opisuj, na czym polega krok, bez radzenia komuś, co ma zrobić we własnej sprawie.
+
+Pod nim link do edytora zestawów: „Otwórz edytor zestawów” (`packsLink`).
 
 ### Tłumaczenia
 
