@@ -1,8 +1,8 @@
 // Run from the landing root after editing the Journal's canonical policies.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { journalPath } from './journal-path.mjs';
 
-const journal = resolve(process.argv[2] ?? '../gender-diary');
+const journal = journalPath(process.argv[2]);
 for (const locale of ['en', 'pl']) {
   const source = readFileSync(`${journal}/${locale === 'en' ? 'PRIVACY.md' : 'PRIVACY.pl.md'}`, 'utf8');
   if (source.includes('[OPEN:')) throw new Error('Resolve policy placeholders before publishing');

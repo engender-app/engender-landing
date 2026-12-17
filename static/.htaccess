@@ -13,6 +13,13 @@
   # rather than 301: a browser keeps a 301 and would skip a later change.
   RewriteRule ^support/?$ https://buymeacoffee.com/barankiewicz [R=302,L]
 
+  # The Journal's contributor docs and pack issue form name engender.app/packs,
+  # which carries no language. A browser that asks for Polish first gets the
+  # Polish page, everyone else the English one; 302 for the reason above.
+  RewriteCond %{HTTP:Accept-Language} ^pl [NC]
+  RewriteRule ^packs/?$ https://engender.app/pl/packs/ [R=302,L]
+  RewriteRule ^packs/?$ https://engender.app/en/packs/ [R=302,L]
+
   # Redirect a requested index file without catching Apache's internal
   # DirectoryIndex lookup. Do this before redirecting the scheme or host.
   RewriteCond %{THE_REQUEST} "\s/+[^?\s]*[^/?\s][?\s]"
@@ -60,6 +67,10 @@
   # visitor who follows Start journal hands the Journal no referrer, and the
   # Journal learns nothing about where they came from.
   Header always set Referrer-Policy "no-referrer"
+
+  # /packs redirects by the browser's language (the rewrite rules above), so a
+  # cache that keeps the answer has to keep one per Accept-Language.
+  Header always merge Vary "Accept-Language" "expr=%{REQUEST_URI} =~ m#^/packs/?$#"
 </IfModule>
 
 # The deploy leaves its incremental-sync bookkeeping in this directory, which

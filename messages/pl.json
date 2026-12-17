@@ -13,6 +13,9 @@
     },
     "privacy": {
       "description": "Jak engender szyfruje dziennik, czym go otworzysz i do czego służy klucz odzyskiwania. Co ujawniają eksporty i co widzi serwer WWW."
+    },
+    "packs": {
+      "description": "Napisz albo popraw kroki prawne swojego kraju w Krokach tranzycji engender i wyślij je przez GitHub albo mailem."
     }
   },
   "hero": {
@@ -300,6 +303,87 @@
       }
     ]
   },
+  "packsPage": {
+    "title": "Kroki prawne w twoim kraju",
+    "intro": "Każdy kraj ma w Krokach tranzycji własny zestaw kroków prawnych. Napisz nowy albo popraw istniejący, gdy zmieni się prawo, i wyślij go stąd.",
+    "country": "Kraj",
+    "countryPlaceholder": "Wybierz kraj",
+    "packsSoFar": "Gotowe zestawy",
+    "allCountries": "Wszystkie kraje",
+    "language": "Język",
+    "existing": "Poprawiasz zestaw: {country}, ostatnio sprawdzony {date}.",
+    "fresh": "Ten kraj nie ma jeszcze zestawu.",
+    "name": "Nazwa w aplikacji",
+    "caveat": "Co może się zmienić",
+    "caveatHint": "Na przykład sprawa, która wciąż czeka na wyrok.",
+    "markerNote": "Płeć w dokumentach",
+    "markerNoteHint": "Jakie oznaczenia przewidują dokumenty.",
+    "sources": "Źródła",
+    "sourcesHint": "Skąd są kroki i kiedy je sprawdzono.",
+    "steps": "Kroki",
+    "stepsHint": "W kolejności, w jakiej się je przechodzi. Opisz, na czym polega krok, a nie co ktoś powinien zrobić w swojej sprawie. Pusta linia w notatce zaczyna drugą notatkę.",
+    "note": "Notatka (nieobowiązkowa)",
+    "moveUp": "Przesuń krok {n} wyżej",
+    "moveDown": "Przesuń krok {n} niżej",
+    "remove": "Usuń krok {n}",
+    "addStep": "Dodaj krok",
+    "changed": "Zmieniony",
+    "added": "Nowy",
+    "send": "Wyślij",
+    "githubName": "Przez GitHub",
+    "githubBody": "Otwiera publiczne zgłoszenie na GitHubie z gotowym zestawem. Potrzebne jest konto na GitHubie.",
+    "githubAction": "Wyślij przez GitHub",
+    "githubOpened": "Formularz zgłoszenia otworzył się w nowej karcie.",
+    "githubAgain": "Otwórz go ponownie",
+    "githubCopied": "Cały zestaw jest za długi na link, więc strona go skopiowała. Wklej go w polu Pack file formularza.",
+    "githubForm": "Otwórz formularz",
+    "githubCopyFailed": "Zestaw jest za długi na link. Skopiuj go stąd i wklej w polu Pack file formularza.",
+    "emailName": "Mailem",
+    "emailBody": "Pobiera plik {file} i otwiera wiadomość do {address}. Konto nie jest potrzebne.",
+    "emailAction": "Wyślij mailem",
+    "emailDone": "Plik {file} jest w pobranych. Załącz go do wiadomości do {address}.",
+    "emailSubject": "Zestaw {cc}: {name}",
+    "emailMessage": "W załączniku plik zestawu {file}.",
+    "missingTitle": "Nadaj krokowi tytuł.",
+    "tooManyNotes": "Najwyżej dwie notatki: usuń jedną pustą linię.",
+    "noSteps": "Dodaj przynajmniej jeden krok.",
+    "schema": "W pakiecie coś jeszcze wymaga poprawy:",
+    "nameMissing": "Wpisz nazwę.",
+    "caveatMissing": "Napisz, co może się zmienić. Jeśli nic, też to napisz.",
+    "markerNoteMissing": "Napisz, jakie oznaczenia przewidują dokumenty.",
+    "sourcesMissing": "Podaj przynajmniej jedno źródło.",
+    "titleLabel": "Tytuł",
+    "restore": "Przywróć",
+    "restoreLabel": "Przywróć pierwotny tekst kroku {n}",
+    "moved": "Przeniesiono na miejsce {n}.",
+    "removed": "Usunięto krok {n}.",
+    "undo": "Cofnij",
+    "edits": {
+      "zero": "Bez zmian",
+      "one": "1 zmiana",
+      "few": "{n} zmiany",
+      "many": "{n} zmian",
+      "other": "{n} zmiany"
+    },
+    "sendIntro": "Ktoś porównuje każdy krok ze źródłami. Zestaw trafia potem do aplikacji w jednej z kolejnych wersji i każdy może go dodać w Krokach tranzycji, przez Dodaj zestaw kroków.",
+    "summary": {
+      "one": "1 pole do poprawy: {field}.",
+      "few": "{n} pola do poprawy, pierwsze: {field}.",
+      "many": "{n} pól do poprawy, pierwsze: {field}.",
+      "other": "{n} pola do poprawy, pierwsze: {field}."
+    },
+    "fields": {
+      "name": "nazwa",
+      "caveat": "co może się zmienić",
+      "markerNote": "płeć w dokumentach",
+      "sources": "źródła",
+      "title": "tytuł kroku {n}",
+      "notes": "notatka kroku {n}",
+      "steps": "kroki"
+    },
+    "emailAgain": "Otwórz wiadomość jeszcze raz"
+  },
+
   "guide": {
     "sidebarLabel": "Rozdziały",
     "hubLabels": {
@@ -844,7 +928,7 @@
       },
       "contributing": {
         "title": "Współtworzenie",
-        "description": "Zgłaszanie problemów, kod, pakiety krajowe i tłumaczenia.",
+        "description": "Zgłaszanie problemów, kod, kroki prawne i tłumaczenia.",
         "sections": [
           {
             "heading": "Zgłaszanie problemów",
@@ -859,10 +943,11 @@
             ]
           },
           {
-            "heading": "Pakiety krajowe",
+            "heading": "Kroki prawne w twoim kraju",
             "paragraphs": [
-              "Pakiet opisuje procedurę tranzycji w jednym kraju jako kroki na mapie tranzycji. Na razie dostępny jest tylko pakiet polski. Pomóc można bez pisania kodu: prześlij poprawki ze źródłami albo szkic kroków, z datą sprawdzenia każdego źródła. Opisuj, na czym polega krok, bez radzenia komuś, co ma zrobić we własnej sprawie."
-            ]
+              "Zestaw kroków prawnych opisuje procedurę tranzycji w jednym kraju. Na razie dostępny jest tylko zestaw polski. W aplikacji dodaje się go w Krokach tranzycji, przez Dodaj zestaw kroków. Pomóc można bez pisania kodu: prześlij poprawki ze źródłami albo szkic kroków, z datą sprawdzenia każdego źródła. Opisuj, na czym polega krok, bez radzenia komuś, co ma zrobić we własnej sprawie."
+            ],
+            "packsLink": "Otwórz edytor zestawów"
           },
           {
             "heading": "Tłumaczenia",

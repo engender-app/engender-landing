@@ -7,7 +7,7 @@
   import StripeRule from '$lib/StripeRule.svelte';
   import TourFrames, { TOUR_FRAMES } from '$lib/TourFrames.svelte';
   import { flagCycle } from '$lib/flagCycle.svelte';
-  import { guidePage, messages, type GuideChapter, type Locale } from '$lib/site';
+  import { guidePage, messages, pathFor, type GuideChapter, type Locale } from '$lib/site';
 
   let { locale, chapter }: { locale: Locale; chapter: GuideChapter } = $props();
 
@@ -63,6 +63,11 @@
             <StripeRule />
           </div>
           <Prose paragraphs={section.paragraphs} />
+          {#if 'packsLink' in section}
+            <!-- Country packs points at the packs page, where the help the
+                 section asks for is done (Alicja, 2026-12-17). -->
+            <p class="section-link"><a href={pathFor(locale, 'packs')}>{section.packsLink}</a></p>
+          {/if}
           {#if 'tour' in section}
             <!-- The landing page's tour of the app, moved here so the landing
                  page shows each part once (Alicja, 2026-12-02). -->
@@ -166,6 +171,11 @@
   article :global(p) {
     max-width: 62ch;
     color: var(--text-2);
+  }
+
+  .section-link a {
+    display: inline-block;
+    padding-block: 0.7rem;
   }
 
   article :global(p strong) {
