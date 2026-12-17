@@ -702,6 +702,9 @@
     resize: none;
     overflow: hidden;
     line-height: 1.5;
+    /* One line comes to exactly the 44px target, so a title's single line
+       shares its centre with the tick box and the buttons beside it. */
+    padding-block: calc((var(--target) - 1.5em - 2px) / 2);
     transition:
       border-color var(--dur-fast) var(--ease-out),
       height var(--dur-fast) var(--ease-out);
