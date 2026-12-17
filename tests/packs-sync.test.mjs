@@ -4,10 +4,11 @@
    when the Journal repository is beside this one, nothing behind it. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { copiedFiles, driftFromSource, hashOf, readRecord } from '../scripts/sync-packs.mjs';
+import { APP_REF, copiedFiles, driftFromSource, hashOf, readRecord } from '../scripts/sync-packs.mjs';
 
 test('every copied pack file is the one the sync script wrote', () => {
   const record = readRecord();
+  assert.equal(record.ref, APP_REF, `the copy is from ${record.ref} but APP_REF is ${APP_REF}; run npm run sync:packs`);
   const files = copiedFiles();
   assert.deepEqual(files, Object.keys(record.files).sort(), 'a file was added to or removed from src/lib/packs/ by hand');
   for (const file of files) {

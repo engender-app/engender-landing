@@ -12,13 +12,14 @@
    fails on a copy edited by hand or one behind the ref.
 
    Run from anywhere: `npm run sync:packs`, or `node scripts/sync-packs.mjs
-   <path to the Journal repository>`. Without a path it looks beside this
-   repository's main checkout. */
+   <path to the Journal repository>`; scripts/journal-path.mjs says where it
+   looks without one. */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { journalPath } from './journal-path.mjs';
 
 /** The Journal ref the packs come from. The issue form and the packs exist on
     v150 only until the 1.5.0 release; after it, this is `main`. */
@@ -30,14 +31,6 @@ const PACKS = 'src/lib/data/packs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const target = join(root, 'src/lib/packs');
 const recordPath = join(target, 'synced.json');
-
-/** Where the Journal repository is: the given path, or `gender-diary` beside
-    this repository's main checkout (a worktree's own parent is not that). */
-function journalPath(given) {
-  if (given) return resolve(given);
-  const common = execFileSync('git', ['-C', root, 'rev-parse', '--path-format=absolute', '--git-common-dir'], { encoding: 'utf8' }).trim();
-  return resolve(dirname(common), '../gender-diary');
-}
 
 /** Each file to copy, as its path in the Journal and its path under src/lib/packs/. */
 function sourceFiles(git) {
