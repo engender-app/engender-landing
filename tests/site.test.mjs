@@ -1957,14 +1957,14 @@ for (const locale of ["en", "pl"]) {
 const GROUP_TOUR = {
   en: {
     health: [
-      "Meds", "Regimen", "Dose log", "Lab results", "lab draw", "Medication stock", "run-out day",
+      "Meds", "Regimen", "Dose log", "Lab results", "Medication stock",
       "Cycle", "Cycle tracking", "Surgery journey", "Dilation", "Appointments", "What to raise",
       "In the room", "Behind you", "Waiting lists", "Who you see", "clinician visit summary",
       "Progress photos", "Changes you've noticed", "Side effects",
       "Hair removal", "Wear log", "Voice", "benchmark",
     ],
     steps: [
-      "transition roadmap", "Social and presentation", "Polish legal steps",
+      "Transition steps", "Social and presentation", "Polish legal steps",
       "Name and document changes", "not my path", "milestone", "Eras", "tryout",
     ],
     support: [
@@ -1975,14 +1975,14 @@ const GROUP_TOUR = {
   },
   pl: {
     health: [
-      "Leki", "Kuracja", "Dawki", "Wyniki badań", "pobranie krwi", "Zapas leków",
+      "Leki", "Kuracja", "Dawki", "Wyniki badań", "Zapas leków",
       "Cykl", "Śledzenia cyklu", "Operacje", "Rozszerzanie", "Wizyty", "Co poruszyć",
       "Na wizycie", "Za tobą", "Kolejkach", "Do kogo chodzisz", "Zestawienie dla lekarza",
       "Zdjęcia postępów", "Zauważone zmiany", "skutki uboczne",
       "Depilacja", "Czas noszenia", "Głos", "Próbka",
     ],
     steps: [
-      "Mapa tranzycji", "Społeczne i prezentacyjne", "Kroki prawne w Polsce",
+      "Kroki tranzycji", "Społeczne i prezentacyjne", "Kroki prawne w Polsce",
       "Zmiana danych w instytucjach", "nie moja droga", "Kamień milowy", "Ery", "Próba",
     ],
     support: [

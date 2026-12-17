@@ -22,15 +22,15 @@ jest rozdział.
 
 ## Rozdział
 
-### Mapa tranzycji
+### Kroki tranzycji
 
 *Gate: shipped.*
 
-> Kroki to trzecia grupa. Mapa tranzycji ma na start dwa zestawy kroków, każdy z własnym przełącznikiem: Społeczne i prezentacyjne oraz Kroki prawne w Polsce, czyli sądową procedurę zmiany oznaczenia płci. Możesz dodać własne kategorie i kroki.
+> Tranzycja to trzecia grupa. Kroki tranzycji zaczynają się od zestawu Społeczne i prezentacyjne. Przyciskiem + dodasz Kroki prawne w Polsce, czyli sądową procedurę zmiany oznaczenia płci, albo własne kategorie i kroki. Zestaw usuniesz z jego menu.
 >
 > Odhacz krok, gdy jest zrobiony, oznacz go jako „nie moja droga” albo ukryj. Kolejność jest dowolna. Po wyroku Zmiana danych w instytucjach pilnuje każdego miejsca, w którym trzeba zmienić dane: złożone, czeka, załatwione.
 >
-> Mapa opisuje procedurę i nigdy nie mówi, co zrobić w twojej sprawie. Podaje, kiedy jej treść ostatnio sprawdzono ze źródłami.
+> Kroki prawne opisują procedurę i nigdy nie mówią, co zrobić w twojej sprawie. Podają, kiedy ostatnio sprawdzono je ze źródłami.
 
 ### Kamienie milowe i ery
 

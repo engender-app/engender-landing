@@ -46,13 +46,13 @@ what is current.
 
 *Gate: shipped.*
 
-> The fourth tab has five groups: Health, Body, Steps, Support and Media. Search at the top finds a row by name. This chapter covers Health and Body. Nothing in them says whether a number is good or bad, or suggests a dose.
+> The fourth tab has five groups: Health, Body, Transition, Support and Media. Search at the top finds a row by name. This chapter covers Health and Body. Nothing in them says whether a number is good or bad, or suggests a dose.
 
 ### Meds
 
 *Gate: shipped.*
 
-> Each drug in a running regimen gets a lane with its dose, your last and next dose, what you have left with the projected run-out day, and the total for the last 90 days. The timeline marks your latest lab draw.
+> Each drug in a running regimen gets a row of the fifteen days around today: logged doses, slots that passed with nothing logged, and the next dose. Below are your last and next dose, what is left, and the 90-day total.
 >
 > **Regimen.** What you take, how and how often. You can pause or end it, and it stays in your history. A schedule can record expected doses as taken, and you can correct one or mark it skipped.
 >

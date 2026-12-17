@@ -24,7 +24,7 @@ jest rozdział.
 
 *Gate: shipped.*
 
-> engender to wolne oprogramowanie na licencji GPLv3. Sklonuj repozytorium i, mając Node.js 24, uruchom npm ci, a potem npm run dev. Listę testów znajdziesz w README. Jedno zgłoszenie zmian to jedna sprawa. CI musi przejść przed scaleniem.
+> engender to wolne oprogramowanie na licencji GPLv3. Sklonuj repozytorium i postępuj zgodnie z README: są tam kroki instalacji i lista testów. Jedno zgłoszenie zmian to jedna sprawa. CI musi przejść przed scaleniem.
 
 ### Kroki prawne w twoim kraju
 
@@ -38,4 +38,4 @@ Pod nim link do edytora zestawów: „Otwórz edytor zestawów” (`packsLink`).
 
 *Gate: shipped.*
 
-> Teksty ekranów są w plikach messages/en.json i messages/pl.json, a npm run strings otwiera edytor obu. Aplikacja obsługuje angielski i polski. Kolejny język potrzebuje własnego katalogu i sprawdzenia każdego ekranu z prawdziwymi napisami.
+> Teksty ekranów tłumaczy się na Hosted Weblate, w projekcie engender. Aplikacja obsługuje angielski i polski. Kolejny język trafia do aplikacji, gdy każdy ekran przeczyta ktoś, dla kogo to język ojczysty.

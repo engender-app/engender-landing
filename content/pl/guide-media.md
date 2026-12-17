@@ -34,4 +34,4 @@ jest rozdział.
 
 *Gate: shipped.*
 
-> Papiery, które przechowujesz, na przykład opinie, skierowania i postanowienia sądu: pliki PDF albo obrazy, każdy z datą i tytułem. Dokument można powiązać z krokiem z mapy tranzycji, kamieniem milowym, operacją albo kuracją, a lista jest pogrupowana według tych powiązań. Aplikacja nie czyta dokumentów, więc szukasz ich po tytule.
+> Papiery, które przechowujesz, na przykład opinie, skierowania i postanowienia sądu: pliki PDF albo obrazy, każdy z datą i tytułem. Dokument można powiązać z krokiem tranzycji, kamieniem milowym, operacją albo kuracją, a lista jest pogrupowana według tych powiązań. Aplikacja nie czyta dokumentów, więc szukasz ich po tytule.

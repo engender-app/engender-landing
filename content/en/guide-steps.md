@@ -38,15 +38,15 @@ what is current.
 
 ## The chapter
 
-### The roadmap
+### Transition steps
 
 *Gate: shipped.*
 
-> Steps is the third group. The transition roadmap comes with two sets of steps, each with its own switch: Social and presentation, and Polish legal steps, the court procedure for changing the sex marker. You can add categories and steps of your own.
+> Transition is the third group. Transition steps starts with the Social and presentation set. Its + adds the Polish legal steps, the court procedure for changing the sex marker, or categories and steps of your own. A set's menu removes it.
 >
 > Tick a step when it is done, mark it not my path, or hide it. Steps can be done in any order. After the ruling, Name and document changes tracks each institution you need to update: submitted, waiting, done.
 >
-> The roadmap describes the procedure and never says what to do in your own case. It shows when its content was last checked against its sources.
+> The legal steps describe the procedure and never say what to do in your own case. They show when they were last checked against their sources.
 
 ### Milestones and eras
 

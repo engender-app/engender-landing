@@ -567,7 +567,7 @@
           {
             "heading": "Choosing a stretch",
             "paragraphs": [
-              "Look back is the third tab. Everything on it reads one stretch of time, chosen on the timeline at the top: drag its ends, pick from the list, or tap an era, milestone, regimen, tryout or surgery shown on it.",
+              "Look back is the third tab. Everything on it reads one stretch of time, chosen on the timeline at the top: drag its ends, pick from the list, or tap an era or regimen shown on it.",
               "Under the timeline are the basic figures: entries, the average on a scale, the scale that moved furthest, and days at each mood."
             ],
             "images": [
@@ -633,13 +633,13 @@
           {
             "heading": "The Transition tab",
             "paragraphs": [
-              "The fourth tab has five groups: Health, Body, Steps, Support and Media. Search at the top finds a row by name. This chapter covers Health and Body. Nothing in them says whether a number is good or bad, or suggests a dose."
+              "The fourth tab has five groups: Health, Body, Transition, Support and Media. Search at the top finds a row by name. This chapter covers Health and Body. Nothing in them says whether a number is good or bad, or suggests a dose."
             ]
           },
           {
             "heading": "Meds",
             "paragraphs": [
-              "Each drug in a running regimen gets a lane with its dose, your last and next dose, what you have left with the projected run-out day, and the total for the last 90 days. The timeline marks your latest lab draw.",
+              "Each drug in a running regimen gets a row of the fifteen days around today: logged doses, slots that passed with nothing logged, and the next dose. Below are your last and next dose, what is left, and the 90-day total.",
               {
                 "lead": "Regimen.",
                 "rest": " What you take, how and how often. You can pause or end it, and it stays in your history. A schedule can record expected doses as taken, and you can correct one or mark it skipped."
@@ -660,7 +660,7 @@
             "images": [
               {
                 "src": "/guide/en-health.webp",
-                "alt": "Meds shows medication lanes with lab draw, last dose, next dose and stock dates."
+                "alt": "Meds: three drugs' dose days, then one drug's last dose, next dose and stock."
               }
             ]
           },
@@ -718,14 +718,14 @@
       },
       "steps": {
         "title": "Steps",
-        "description": "The transition roadmap, milestones and eras, and tryouts.",
+        "description": "Transition steps, milestones and eras, and tryouts.",
         "sections": [
           {
-            "heading": "The roadmap",
+            "heading": "Transition steps",
             "paragraphs": [
-              "Steps is the third group. The transition roadmap comes with two sets of steps, each with its own switch: Social and presentation, and Polish legal steps, the court procedure for changing the sex marker. You can add categories and steps of your own.",
+              "Transition is the third group. Transition steps starts with the Social and presentation set. Its + adds the Polish legal steps, the court procedure for changing the sex marker, or categories and steps of your own. A set's menu removes it.",
               "Tick a step when it is done, mark it not my path, or hide it. Steps can be done in any order. After the ruling, Name and document changes tracks each institution you need to update: submitted, waiting, done.",
-              "The roadmap describes the procedure and never says what to do in your own case. It shows when its content was last checked against its sources."
+              "The legal steps describe the procedure and never say what to do in your own case. They show when they were last checked against their sources."
             ],
             "images": [
               {
@@ -805,7 +805,7 @@
           {
             "heading": "Documents",
             "paragraphs": [
-              "Documents holds the papers you keep, such as opinions, referrals and court rulings: PDFs or images, each with a date and a title. You can link one to a roadmap step, a milestone, a surgery or a regimen, and the list is grouped by those links. The app never reads a document, so you find it by its title."
+              "Documents holds the papers you keep, such as opinions, referrals and court rulings: PDFs or images, each with a date and a title. You can link one to a transition step, a milestone, a surgery or a regimen, and the list is grouped by those links. The app never reads a document, so you find it by its title."
             ]
           }
         ]
@@ -935,7 +935,7 @@
           {
             "heading": "Code",
             "paragraphs": [
-              "engender is free software under GPLv3. Clone the repository and, with Node.js 24, run npm ci, then npm run dev. The README lists the checks. Keep a pull request to one change. CI has to pass before a merge."
+              "engender is free software under GPLv3. Clone the repository and follow the README, which lists the setup steps and the checks. Keep a pull request to one change. CI has to pass before a merge."
             ]
           },
           {
@@ -948,7 +948,7 @@
           {
             "heading": "Translations",
             "paragraphs": [
-              "Screen text is in messages/en.json and messages/pl.json, and npm run strings opens an editor for both. The app supports English and Polish. Another language needs its own catalogue and a check of every screen with the real text."
+              "Screen text is translated on Hosted Weblate, in the project engender. The app supports English and Polish. Another language ships once a native speaker has read every screen."
             ]
           }
         ]
@@ -973,7 +973,7 @@
     {
       "heading": "HRT",
       "body": "Your medication schedule with the next dose and how much is left, doses logged as you take them, reminders you can answer with Taken or Skip, and lab results drawn as a chart. The app never suggests a dose or shows a reference range.",
-      "alt": "The dose timeline for estradiol and progesterone, with each one's last dose, next dose and the day the supply runs out."
+      "alt": "Dose days for estradiol, progesterone and sertraline, then estradiol's last dose, next dose and the day the supply runs out."
     },
     {
       "heading": "Surgeries",
