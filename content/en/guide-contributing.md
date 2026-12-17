@@ -25,7 +25,7 @@ what is current.
 
 *Gate: shipped.*
 
-> engender is free software under GPLv3. Clone the repository and, with Node.js 24, run npm ci, then npm run dev. The README lists the checks. Keep a pull request to one change. CI has to pass before a merge.
+> engender is free software under GPLv3. Clone the repository and follow the README, which lists the setup steps and the checks. Keep a pull request to one change. CI has to pass before a merge.
 
 ### Country packs
 
@@ -39,4 +39,4 @@ Under it, a link to the packs page: "Open the packs page" (`packsLink`).
 
 *Gate: shipped.*
 
-> Screen text is in messages/en.json and messages/pl.json, and npm run strings opens an editor for both. The app supports English and Polish. Another language needs its own catalogue and a check of every screen with the real text.
+> Screen text is translated on Hosted Weblate, in the project engender. The app supports English and Polish. Another language ships once a native speaker has read every screen.

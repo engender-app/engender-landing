@@ -26,13 +26,13 @@ jest rozdział.
 
 *Gate: shipped.*
 
-> Czwarta karta ma pięć grup: Zdrowie, Ciało, Kroki, Wsparcie i Media. Wyszukiwarka u góry znajduje wiersze po nazwie. Ten rozdział opisuje Zdrowie i Ciało. Nic w nich nie ocenia, czy wynik jest dobry, czy zły, i nie podpowiada dawki.
+> Czwarta karta ma pięć grup: Zdrowie, Ciało, Tranzycja, Wsparcie i Media. Wyszukiwarka u góry znajduje wiersze po nazwie. Ten rozdział opisuje Zdrowie i Ciało. Nic w nich nie ocenia, czy wynik jest dobry, czy zły, i nie podpowiada dawki.
 
 ### Leki
 
 *Gate: shipped.*
 
-> Każdy lek w trwającej kuracji ma swój pas z dawką, ostatnią i następną dawką, pozostałym zapasem i przewidywanym dniem jego końca oraz sumą z ostatnich 90 dni. Oś czasu zaznacza ostatnie pobranie krwi.
+> Każdy lek w trwającej kuracji ma rząd piętnastu dni wokół dzisiejszego dnia: zapisane dawki, dawki bez wpisu i następna dawka. Niżej są ostatnia i następna dawka, zapas i suma z 90 dni.
 >
 > **Kuracja.** Co bierzesz, jak i jak często. Można ją wstrzymać albo zakończyć, a zostaje w historii. Harmonogram może zapisywać planowane dawki jako przyjęte. Każdą możesz poprawić albo oznaczyć jako pominiętą.
 >
@@ -73,5 +73,3 @@ jest rozdział.
 > **Depilacja.** Sesje elektrolizy i lasera: obszar, metoda, czas, ból, koszt, gabinet i zdjęcia.
 >
 > **Czas noszenia.** Binder, tucking i ucisk, ze stoperem albo wpisane później. Przy binderze po ośmiu godzinach pojawia się sygnał. Na tym samym ekranie są zasady bezpiecznego noszenia bindera.
->
-> **Głos.** Próbka to za każdym razem ten sam tekst i te same trzy samogłoski, więc nagrania sprzed miesięcy da się porównać. Pokazuje na przykład wysokość głosu i niczego nie ocenia.

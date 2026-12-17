@@ -38,15 +38,15 @@ what is current.
 
 ## The chapter
 
-### The roadmap
+### Transition steps
 
 *Gate: shipped.*
 
-> Steps is the third group. The transition roadmap comes with two sets of steps, each with its own switch: Social and presentation, and Polish legal steps, the court procedure for changing the sex marker. You can add categories and steps of your own.
+> Transition is the third group. Transition steps starts with the Social and presentation set. Its + adds the Polish legal steps, the court procedure for changing the sex marker, or categories and steps of your own. A set's menu removes it.
 >
 > Tick a step when it is done, mark it not my path, or hide it. Steps can be done in any order. After the ruling, Name and document changes tracks each institution you need to update: submitted, waiting, done.
 >
-> The roadmap describes the procedure and never says what to do in your own case. It shows when its content was last checked against its sources.
+> The legal steps describe the procedure and never say what to do in your own case. They show when they were last checked against their sources.
 
 ### Milestones and eras
 
@@ -61,3 +61,9 @@ what is current.
 *Gate: shipped.*
 
 > A tryout is something you are trying: a name, pronouns, a style or makeup. Note how it feels as often as you like. Several can run at once, and you can adopt one that sticks.
+
+### Voice
+
+*Gate: shipped.*
+
+> A benchmark is the same passage and the same three vowels every time, so takes months apart can be compared. It shows figures such as pitch and gives no verdict on your voice.

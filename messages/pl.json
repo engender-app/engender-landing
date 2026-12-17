@@ -571,7 +571,7 @@
           {
             "heading": "Wybór okresu",
             "paragraphs": [
-              "Statystyki to trzecia karta. Wszystko na niej dotyczy jednego okresu, który wybierasz na osi czasu u góry: przeciągnij jej końce, wybierz okres z listy albo dotknij ery, kamienia milowego, kuracji, próby lub operacji.",
+              "Statystyki to trzecia karta. Wszystko na niej dotyczy jednego okresu, który wybierasz na osi czasu u góry: przeciągnij jej końce, wybierz okres z listy albo dotknij ery lub kuracji.",
               "Pod osią są podstawowe liczby: wpisy, średnia na skali, skala, która ruszyła się najbardziej, i dni przy każdym nastroju."
             ],
             "images": [
@@ -632,18 +632,18 @@
       },
       "health": {
         "title": "Zdrowie i ciało",
-        "description": "Leki, cykl, operacje i wizyty, a potem grupa Ciało: zdjęcia postępów, zauważone zmiany, depilacja, czas noszenia i głos.",
+        "description": "Leki, cykl, operacje i wizyty, a potem grupa Ciało: zdjęcia postępów, zauważone zmiany, depilacja i czas noszenia.",
         "sections": [
           {
             "heading": "Karta Tranzycja",
             "paragraphs": [
-              "Czwarta karta ma pięć grup: Zdrowie, Ciało, Kroki, Wsparcie i Media. Wyszukiwarka u góry znajduje wiersze po nazwie. Ten rozdział opisuje Zdrowie i Ciało. Nic w nich nie ocenia, czy wynik jest dobry, czy zły, i nie podpowiada dawki."
+              "Czwarta karta ma pięć grup: Zdrowie, Ciało, Tranzycja, Wsparcie i Media. Wyszukiwarka u góry znajduje wiersze po nazwie. Ten rozdział opisuje Zdrowie i Ciało. Nic w nich nie ocenia, czy wynik jest dobry, czy zły, i nie podpowiada dawki."
             ]
           },
           {
             "heading": "Leki",
             "paragraphs": [
-              "Każdy lek w trwającej kuracji ma swój pas z dawką, ostatnią i następną dawką, pozostałym zapasem i przewidywanym dniem jego końca oraz sumą z ostatnich 90 dni. Oś czasu zaznacza ostatnie pobranie krwi.",
+              "Każdy lek w trwającej kuracji ma rząd piętnastu dni wokół dzisiejszego dnia: zapisane dawki, dawki bez wpisu i następna dawka. Niżej są ostatnia i następna dawka, zapas i suma z 90 dni.",
               {
                 "lead": "Kuracja.",
                 "rest": " Co bierzesz, jak i jak często. Można ją wstrzymać albo zakończyć, a zostaje w historii. Harmonogram może zapisywać planowane dawki jako przyjęte. Każdą możesz poprawić albo oznaczyć jako pominiętą."
@@ -664,7 +664,7 @@
             "images": [
               {
                 "src": "/guide/pl-health.webp",
-                "alt": "Ekran Leki pokazuje leki na osi czasu, datę badania, ostatnie i następne dawki oraz stan zapasów."
+                "alt": "Ekran Leki pokazuje dni dawek trzech leków, ostatnią i następną dawkę oraz zapas."
               }
             ]
           },
@@ -705,10 +705,6 @@
               {
                 "lead": "Czas noszenia.",
                 "rest": " Binder, tucking i ucisk, ze stoperem albo wpisane później. Przy binderze po ośmiu godzinach pojawia się sygnał. Na tym samym ekranie są zasady bezpiecznego noszenia bindera."
-              },
-              {
-                "lead": "Głos.",
-                "rest": " Próbka to za każdym razem ten sam tekst i te same trzy samogłoski, więc nagrania sprzed miesięcy da się porównać. Pokazuje na przykład wysokość głosu i niczego nie ocenia."
               }
             ],
             "images": [
@@ -722,14 +718,14 @@
       },
       "steps": {
         "title": "Kroki",
-        "description": "Mapa tranzycji, kamienie milowe i ery oraz próby.",
+        "description": "Kroki tranzycji, kamienie milowe i ery, próby oraz głos.",
         "sections": [
           {
-            "heading": "Mapa tranzycji",
+            "heading": "Kroki tranzycji",
             "paragraphs": [
-              "Kroki to trzecia grupa. Mapa tranzycji ma na start dwa zestawy kroków, każdy z własnym przełącznikiem: Społeczne i prezentacyjne oraz Kroki prawne w Polsce, czyli sądową procedurę zmiany oznaczenia płci. Możesz dodać własne kategorie i kroki.",
+              "Tranzycja to trzecia grupa. Kroki tranzycji zaczynają się od zestawu Społeczne i prezentacyjne. Przyciskiem + dodasz Kroki prawne w Polsce, czyli sądową procedurę zmiany oznaczenia płci, albo własne kategorie i kroki. Zestaw usuniesz z jego menu.",
               "Odhacz krok, gdy jest zrobiony, oznacz go jako „nie moja droga” albo ukryj. Kolejność jest dowolna. Po wyroku Zmiana danych w instytucjach pilnuje każdego miejsca, w którym trzeba zmienić dane: złożone, czeka, załatwione.",
-              "Mapa opisuje procedurę i nigdy nie mówi, co zrobić w twojej sprawie. Podaje, kiedy jej treść ostatnio sprawdzono ze źródłami."
+              "Kroki prawne opisują procedurę i nigdy nie mówią, co zrobić w twojej sprawie. Podają, kiedy ostatnio sprawdzono je ze źródłami."
             ],
             "images": [
               {
@@ -749,6 +745,12 @@
             "heading": "Próby",
             "paragraphs": [
               "Próba to coś, czego próbujesz: imię, zaimki, styl albo makijaż. Zapisuj, jak się z nią czujesz, tak często, jak chcesz. Kilka prób może trwać naraz, a tę, która zostaje z tobą, możesz zachować na stałe."
+            ]
+          },
+          {
+            "heading": "Głos",
+            "paragraphs": [
+              "Próbka to za każdym razem ten sam tekst i te same trzy samogłoski, więc nagrania sprzed miesięcy da się porównać. Pokazuje na przykład wysokość głosu i niczego nie ocenia."
             ]
           }
         ]
@@ -809,7 +811,7 @@
           {
             "heading": "Dokumenty",
             "paragraphs": [
-              "Papiery, które przechowujesz, na przykład opinie, skierowania i postanowienia sądu: pliki PDF albo obrazy, każdy z datą i tytułem. Dokument można powiązać z krokiem z mapy tranzycji, kamieniem milowym, operacją albo kuracją, a lista jest pogrupowana według tych powiązań. Aplikacja nie czyta dokumentów, więc szukasz ich po tytule."
+              "Papiery, które przechowujesz, na przykład opinie, skierowania i postanowienia sądu: pliki PDF albo obrazy, każdy z datą i tytułem. Dokument można powiązać z krokiem tranzycji, kamieniem milowym, operacją albo kuracją, a lista jest pogrupowana według tych powiązań. Aplikacja nie czyta dokumentów, więc szukasz ich po tytule."
             ]
           }
         ]
@@ -939,7 +941,7 @@
           {
             "heading": "Kod",
             "paragraphs": [
-              "engender to wolne oprogramowanie na licencji GPLv3. Sklonuj repozytorium i, mając Node.js 24, uruchom npm ci, a potem npm run dev. Listę testów znajdziesz w README. Jedno zgłoszenie zmian to jedna sprawa. CI musi przejść przed scaleniem."
+              "engender to wolne oprogramowanie na licencji GPLv3. Sklonuj repozytorium i postępuj zgodnie z README: są tam kroki instalacji i lista testów. Jedno zgłoszenie zmian to jedna sprawa. CI musi przejść przed scaleniem."
             ]
           },
           {
@@ -952,7 +954,7 @@
           {
             "heading": "Tłumaczenia",
             "paragraphs": [
-              "Teksty ekranów są w plikach messages/en.json i messages/pl.json, a npm run strings otwiera edytor obu. Aplikacja obsługuje angielski i polski. Kolejny język potrzebuje własnego katalogu i sprawdzenia każdego ekranu z prawdziwymi napisami."
+              "Teksty ekranów tłumaczy się w Hosted Weblate, w projekcie engender. Aplikacja obsługuje angielski i polski. Kolejny język trafia do aplikacji, gdy każdy ekran przeczyta ktoś, dla kogo to język ojczysty."
             ]
           }
         ]
@@ -977,7 +979,7 @@
     {
       "heading": "HRT",
       "body": "Harmonogram przyjmowanych leków z przypomnieniem o następnej dawce i kończącym się zapasie, oraz wynikami badań na wykresie. Aplikacja nie podpowiada dawek i nie pokazuje norm laboratoryjnych.",
-      "alt": "Oś dawek walerianianu estradiolu i progesteronu: ostatnia dawka, następna i dzień, w którym skończy się zapas."
+      "alt": "Dni dawek walerianianu estradiolu, progesteronu i sertraliny, potem ostatnia dawka, następna i dzień końca zapasu."
     },
     {
       "heading": "Operacje",

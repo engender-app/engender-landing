@@ -29,7 +29,7 @@ jest rozdział.
 
 *Gate: shipped.*
 
-> Statystyki to trzecia karta. Wszystko na niej dotyczy jednego okresu, który wybierasz na osi czasu u góry: przeciągnij jej końce, wybierz okres z listy albo dotknij ery, kamienia milowego, kuracji, próby lub operacji.
+> Statystyki to trzecia karta. Wszystko na niej dotyczy jednego okresu, który wybierasz na osi czasu u góry: przeciągnij jej końce, wybierz okres z listy albo dotknij ery lub kuracji.
 >
 > Pod osią są podstawowe liczby: wpisy, średnia na skali, skala, która ruszyła się najbardziej, i dni przy każdym nastroju.
 

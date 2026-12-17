@@ -35,7 +35,7 @@ what is current.
 
 *Gate: shipped.*
 
-> Look back is the third tab. Everything on it reads one stretch of time, chosen on the timeline at the top: drag its ends, pick from the list, or tap an era, milestone, regimen, tryout or surgery shown on it.
+> Look back is the third tab. Everything on it reads one stretch of time, chosen on the timeline at the top: drag its ends, pick from the list, or tap an era or regimen shown on it.
 >
 > Under the timeline are the basic figures: entries, the average on a scale, the scale that moved furthest, and days at each mood.
 

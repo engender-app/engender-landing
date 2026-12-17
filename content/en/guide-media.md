@@ -47,4 +47,4 @@ what is current.
 
 *Gate: shipped.*
 
-> Documents holds the papers you keep, such as opinions, referrals and court rulings: PDFs or images, each with a date and a title. You can link one to a roadmap step, a milestone, a surgery or a regimen, and the list is grouped by those links. The app never reads a document, so you find it by its title.
+> Documents holds the papers you keep, such as opinions, referrals and court rulings: PDFs or images, each with a date and a title. You can link one to a transition step, a milestone, a surgery or a regimen, and the list is grouped by those links. The app never reads a document, so you find it by its title.
