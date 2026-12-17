@@ -884,6 +884,8 @@
 
   select {
     appearance: none;
+    height: var(--target);
+    padding-block: 0;
     padding-right: 2.5rem;
     cursor: pointer;
   }
@@ -1219,7 +1221,8 @@
   }
 
   .to-send {
-    min-height: var(--target);
+    height: var(--target);
+    padding-block: 0;
   }
 
   .to-send :global(.mark) {
