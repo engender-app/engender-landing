@@ -1,7 +1,8 @@
 /* Copies what the packs page needs from the Journal repository: its pack
    schema (src/lib/data/packSchema.ts, a module with no imports, so the page
-   checks a pack with exactly the rules the issue Action and pack:import run)
-   and every pack folder under src/lib/data/packs/. Nothing here imports the
+   checks a pack with exactly the rules the issue Action and pack:import run),
+   every pack folder under src/lib/data/packs/, and the roadmap-pack issue
+   form, whose field ids the GitHub link fills in. Nothing here imports the
    Journal at run time; the copies are committed, so the deploy needs no
    second checkout.
 
@@ -24,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 export const APP_REF = 'v150';
 
 const SCHEMA = 'src/lib/data/packSchema.ts';
+const ISSUE_FORM = '.github/ISSUE_TEMPLATE/roadmap-pack.yml';
 const PACKS = 'src/lib/data/packs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const target = join(root, 'src/lib/packs');
@@ -44,6 +46,7 @@ function sourceFiles(git) {
     .filter((file) => /\/[a-z]{2}\/[^/]+\.json$/.test(file));
   return [
     { from: SCHEMA, to: 'packSchema.ts' },
+    { from: ISSUE_FORM, to: 'roadmap-pack.yml' },
     ...packs.map((file) => ({ from: file, to: `data/${file.slice(PACKS.length + 1)}` })),
   ];
 }
@@ -57,7 +60,7 @@ export const hashOf = (file) => createHash('sha256').update(readFileSync(join(ta
 export function copiedFiles() {
   const data = existsSync(join(target, 'data')) ? readdirSync(join(target, 'data'), { recursive: true, encoding: 'utf8' }) : [];
   const files = data.filter((entry) => entry.endsWith('.json')).map((entry) => `data/${entry}`);
-  if (existsSync(join(target, 'packSchema.ts'))) files.push('packSchema.ts');
+  for (const file of ['packSchema.ts', 'roadmap-pack.yml']) if (existsSync(join(target, file))) files.push(file);
   return files.sort();
 }
 
