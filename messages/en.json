@@ -628,7 +628,7 @@
       },
       "health": {
         "title": "Health and body",
-        "description": "Your medication, cycle, surgery and appointments, then the Body group: progress photos, changes you've noticed, hair removal, wear log and voice.",
+        "description": "Your medication, cycle, surgery and appointments, then the Body group: progress photos, changes you've noticed, hair removal and wear log.",
         "sections": [
           {
             "heading": "The Transition tab",
@@ -701,10 +701,6 @@
               {
                 "lead": "Wear log.",
                 "rest": " Binder, tucking and compression wear, by timer or filled in afterwards. With a binder, a cue appears at eight hours. Binder safety guidance is on the same screen."
-              },
-              {
-                "lead": "Voice.",
-                "rest": " A benchmark is the same passage and the same three vowels every time, so takes months apart can be compared. It shows figures such as pitch and gives no verdict on your voice."
               }
             ],
             "images": [
@@ -718,7 +714,7 @@
       },
       "steps": {
         "title": "Steps",
-        "description": "Transition steps, milestones and eras, and tryouts.",
+        "description": "Transition steps, milestones and eras, tryouts and voice.",
         "sections": [
           {
             "heading": "Transition steps",
@@ -745,6 +741,12 @@
             "heading": "Tryouts",
             "paragraphs": [
               "A tryout is something you are trying: a name, pronouns, a style or makeup. Note how it feels as often as you like. Several can run at once, and you can adopt one that sticks."
+            ]
+          },
+          {
+            "heading": "Voice",
+            "paragraphs": [
+              "A benchmark is the same passage and the same three vowels every time, so takes months apart can be compared. It shows figures such as pitch and gives no verdict on your voice."
             ]
           }
         ]

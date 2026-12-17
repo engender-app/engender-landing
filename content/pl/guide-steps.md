@@ -45,3 +45,9 @@ jest rozdział.
 *Gate: shipped.*
 
 > Próba to coś, czego próbujesz: imię, zaimki, styl albo makijaż. Zapisuj, jak się z nią czujesz, tak często, jak chcesz. Kilka prób może trwać naraz, a tę, która zostaje z tobą, możesz zachować na stałe.
+
+### Głos
+
+*Gate: shipped.*
+
+> Próbka to za każdym razem ten sam tekst i te same trzy samogłoski, więc nagrania sprzed miesięcy da się porównać. Pokazuje na przykład wysokość głosu i niczego nie ocenia.

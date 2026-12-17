@@ -73,5 +73,3 @@ jest rozdział.
 > **Depilacja.** Sesje elektrolizy i lasera: obszar, metoda, czas, ból, koszt, gabinet i zdjęcia.
 >
 > **Czas noszenia.** Binder, tucking i ucisk, ze stoperem albo wpisane później. Przy binderze po ośmiu godzinach pojawia się sygnał. Na tym samym ekranie są zasady bezpiecznego noszenia bindera.
->
-> **Głos.** Próbka to za każdym razem ten sam tekst i te same trzy samogłoski, więc nagrania sprzed miesięcy da się porównać. Pokazuje na przykład wysokość głosu i niczego nie ocenia.

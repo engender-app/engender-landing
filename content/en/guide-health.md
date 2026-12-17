@@ -93,5 +93,3 @@ what is current.
 > **Hair removal.** Electrolysis and laser sessions: area, method, length, pain, cost, provider and photos.
 >
 > **Wear log.** Binder, tucking and compression wear, by timer or filled in afterwards. With a binder, a cue appears at eight hours. Binder safety guidance is on the same screen.
->
-> **Voice.** A benchmark is the same passage and the same three vowels every time, so takes months apart can be compared. It shows figures such as pitch and gives no verdict on your voice.

@@ -632,7 +632,7 @@
       },
       "health": {
         "title": "Zdrowie i ciało",
-        "description": "Leki, cykl, operacje i wizyty, a potem grupa Ciało: zdjęcia postępów, zauważone zmiany, depilacja, czas noszenia i głos.",
+        "description": "Leki, cykl, operacje i wizyty, a potem grupa Ciało: zdjęcia postępów, zauważone zmiany, depilacja i czas noszenia.",
         "sections": [
           {
             "heading": "Karta Tranzycja",
@@ -705,10 +705,6 @@
               {
                 "lead": "Czas noszenia.",
                 "rest": " Binder, tucking i ucisk, ze stoperem albo wpisane później. Przy binderze po ośmiu godzinach pojawia się sygnał. Na tym samym ekranie są zasady bezpiecznego noszenia bindera."
-              },
-              {
-                "lead": "Głos.",
-                "rest": " Próbka to za każdym razem ten sam tekst i te same trzy samogłoski, więc nagrania sprzed miesięcy da się porównać. Pokazuje na przykład wysokość głosu i niczego nie ocenia."
               }
             ],
             "images": [
@@ -722,7 +718,7 @@
       },
       "steps": {
         "title": "Kroki",
-        "description": "Kroki tranzycji, kamienie milowe i ery oraz próby.",
+        "description": "Kroki tranzycji, kamienie milowe i ery, próby oraz głos.",
         "sections": [
           {
             "heading": "Kroki tranzycji",
@@ -749,6 +745,12 @@
             "heading": "Próby",
             "paragraphs": [
               "Próba to coś, czego próbujesz: imię, zaimki, styl albo makijaż. Zapisuj, jak się z nią czujesz, tak często, jak chcesz. Kilka prób może trwać naraz, a tę, która zostaje z tobą, możesz zachować na stałe."
+            ]
+          },
+          {
+            "heading": "Głos",
+            "paragraphs": [
+              "Próbka to za każdym razem ten sam tekst i te same trzy samogłoski, więc nagrania sprzed miesięcy da się porównać. Pokazuje na przykład wysokość głosu i niczego nie ocenia."
             ]
           }
         ]

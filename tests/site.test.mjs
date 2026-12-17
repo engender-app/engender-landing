@@ -1961,11 +1961,11 @@ const GROUP_TOUR = {
       "Cycle", "Cycle tracking", "Surgery journey", "Dilation", "Appointments", "What to raise",
       "In the room", "Behind you", "Waiting lists", "Who you see", "clinician visit summary",
       "Progress photos", "Changes you've noticed", "Side effects",
-      "Hair removal", "Wear log", "Voice", "benchmark",
+      "Hair removal", "Wear log",
     ],
     steps: [
       "Transition steps", "Social and presentation", "Polish legal steps",
-      "Name and document changes", "not my path", "milestone", "Eras", "tryout",
+      "Name and document changes", "not my path", "milestone", "Eras", "tryout", "Voice", "benchmark",
     ],
     support: [
       "Time-capsule letters", "Safe space", "box breathing", "Good moments", "Things that help",
@@ -1979,11 +1979,11 @@ const GROUP_TOUR = {
       "Cykl", "Śledzenia cyklu", "Operacje", "Rozszerzanie", "Wizyty", "Co poruszyć",
       "Na wizycie", "Za tobą", "Kolejkach", "Do kogo chodzisz", "Zestawienie dla lekarza",
       "Zdjęcia postępów", "Zauważone zmiany", "skutki uboczne",
-      "Depilacja", "Czas noszenia", "Głos", "Próbka",
+      "Depilacja", "Czas noszenia",
     ],
     steps: [
       "Kroki tranzycji", "Społeczne i prezentacyjne", "Kroki prawne w Polsce",
-      "Zmiana danych w instytucjach", "nie moja droga", "Kamień milowy", "Ery", "Próba",
+      "Zmiana danych w instytucjach", "nie moja droga", "Kamień milowy", "Ery", "Próba", "Głos", "Próbka",
     ],
     support: [
       "Listy w kapsule czasu", "Bezpieczna przestrzeń", "oddechu pudełkowego", "Dobre chwile",

@@ -61,3 +61,9 @@ what is current.
 *Gate: shipped.*
 
 > A tryout is something you are trying: a name, pronouns, a style or makeup. Note how it feels as often as you like. Several can run at once, and you can adopt one that sticks.
+
+### Voice
+
+*Gate: shipped.*
+
+> A benchmark is the same passage and the same three vowels every time, so takes months apart can be compared. It shows figures such as pitch and gives no verdict on your voice.
