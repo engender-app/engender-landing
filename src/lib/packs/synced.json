@@ -1,0 +1,10 @@
+{
+  "ref": "v150",
+  "commit": "8d6d9ba1e2a9798299b94f8676868170bebf04b7",
+  "files": {
+    "data/pl/en.json": "a03f106ee5c0563816b7b1abc5094aebee00ed4824891c01ba85dc94868cd8dd",
+    "data/pl/pack.json": "0fadec06554edbada7db29c9e0cf2d94dd31c7a081e1f02ee02a7e522f7ec0e1",
+    "data/pl/pl.json": "dc41ac822d5e41eea66a0e2fd821173301bfd741a72959efd4c402bcdc7b95d4",
+    "packSchema.ts": "547dcd236a2d872faf9cd98ac9910ba3dd6fdba66add73247b137410e4759f2c"
+  }
+}

@@ -10,13 +10,15 @@
   "scripts": {
     "prepare": "svelte-kit sync",
     "screens": "node scripts/app-screens.mjs",
+    "sync:packs": "node scripts/sync-packs.mjs",
     "dev": "vite dev",
     "build": "vite build && node scripts/crawl-policy.mjs && node scripts/markdown-copies.mjs",
     "build:production": "SITE_ENV=production npm run build",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "links": "npm run build && node scripts/check-links.mjs",
-    "test": "npm run build && node tests/site.test.mjs && node tests/policy.test.mjs"
+    "test:unit": "node --test tests/packs-*.test.mjs",
+    "test": "npm run test:unit && npm run build && node tests/site.test.mjs && node tests/policy.test.mjs"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.0",
