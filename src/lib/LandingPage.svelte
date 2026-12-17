@@ -141,15 +141,16 @@
         <p class="tagline enter" style:--enter={3}>{m.hero.tagline}</p>
       </div>
 
-      <!-- The app's real home screen, in the column the motif used to have to
+      <!-- The app's real entry screen, mood and gender scales set, in the
+           column the motif used to have to
            itself, standing up out of the field's bottom edge. The splash's
            clip cuts it there, so it reads as a phone rising rather than a
            picture placed. Hidden from assistive tech: it is an illustration
            of the words beside it, and its own text is a screenshot's. -->
       <div class="screen enter" style:--enter={2} aria-hidden="true">
         <!-- Lazy so the theme that is not showing is never fetched. -->
-        <img class="light" src="/splash/{locale}-home.webp" alt="" width="390" height="844" loading="lazy" />
-        <img class="dark" src="/splash/{locale}-home-dark.webp" alt="" width="390" height="844" loading="lazy" />
+        <img class="light" src="/splash/{locale}-entry.webp" alt="" width="390" height="844" loading="lazy" />
+        <img class="dark" src="/splash/{locale}-entry-dark.webp" alt="" width="390" height="844" loading="lazy" />
       </div>
     </div>
   </div>
@@ -1456,15 +1457,19 @@
   }
 
   /* The bottom margin pulls the phone past the splash's own bottom padding and
-     another 9rem beyond it, which is the part the clip cuts away. The frame is
-     the screenshot's own bezel: the splash copies in static/splash/ have the
-     corners outside it cut to transparent and the scrollbar gutter closed,
-     so nothing is drawn around it here. */
+     on by the part the clip cuts away: the bottom 129 of the shot's 844 rows,
+     as a share of the phone's width so the cut lands on the same row at every
+     size. That row sits in the empty band between the last scale and the save
+     button (658 to 773 in every shot), so neither is ever cut in half. The
+     frame is the screenshot's own bezel: the splash copies in static/splash/
+     have the corners outside it cut to transparent and the scrollbar gutter
+     closed, so nothing is drawn around it here. */
   .screen {
+    --phone: min(62vw, 240px);
     margin-top: 2.5rem;
-    margin-bottom: calc(-1 * clamp(2.5rem, 6vh, 4.5rem) - 9rem);
+    margin-bottom: calc(-1 * clamp(2.5rem, 6vh, 4.5rem) - var(--phone) * 129 / 390);
     justify-self: center;
-    width: min(62vw, 240px);
+    width: var(--phone);
   }
 
   .screen img {
@@ -1506,7 +1511,7 @@
       grid-row: 1 / span 2;
       align-self: end;
       justify-self: end;
-      width: clamp(240px, 22vw, 300px);
+      --phone: clamp(240px, 22vw, 300px);
       margin-top: 0;
       position: relative;
       z-index: 1;
