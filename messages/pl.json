@@ -13,6 +13,9 @@
     },
     "privacy": {
       "description": "Jak engender szyfruje dziennik, czym go otworzysz i do czego służy klucz odzyskiwania. Co ujawniają eksporty i co widzi serwer WWW."
+    },
+    "packs": {
+      "description": "Napisz albo popraw pakiet krajowy do Kroków tranzycji w engender i wyślij go przez GitHub albo mailem."
     }
   },
   "hero": {
@@ -299,6 +302,55 @@
         ]
       }
     ]
+  },
+  "packsPage": {
+    "title": "Pakiety krajowe",
+    "intro": "Pakiet to kroki prawne jednego kraju w Krokach tranzycji. Napisz nowy albo popraw istniejący, gdy zmieni się prawo, i wyślij go stąd. Zanim pakiet trafi do aplikacji, ktoś porównuje każdy krok ze źródłami.",
+    "country": "Kraj",
+    "countryPlaceholder": "Wybierz kraj",
+    "packsSoFar": "Gotowe pakiety",
+    "allCountries": "Wszystkie kraje",
+    "language": "Język",
+    "existing": "Poprawiasz pakiet: {country}, ostatnio sprawdzony {date}.",
+    "fresh": "Ten kraj nie ma jeszcze pakietu.",
+    "name": "Nazwa w aplikacji",
+    "caveat": "Zastrzeżenie",
+    "caveatHint": "Co może sprawić, że kroki przestaną się zgadzać, na przykład sprawa wciąż w toku.",
+    "markerNote": "Oznaczenie płci",
+    "markerNoteHint": "Jakie wartości może przyjąć.",
+    "sources": "Źródła",
+    "sourcesHint": "Skąd są kroki i kiedy je sprawdzono.",
+    "steps": "Kroki",
+    "stepsHint": "W kolejności, w jakiej się je przechodzi. Opisz, na czym polega krok, a nie co ktoś powinien zrobić w swojej sprawie. Pusta linia w notatce zaczyna drugą notatkę.",
+    "step": "Krok {n}",
+    "note": "Notatka",
+    "moveUp": "Przesuń krok {n} wyżej",
+    "moveDown": "Przesuń krok {n} niżej",
+    "remove": "Usuń krok {n}",
+    "addStep": "Dodaj krok",
+    "changed": "Zmieniony",
+    "added": "Nowy",
+    "send": "Wyślij",
+    "githubName": "Przez GitHub",
+    "githubBody": "Otwiera na GitHubie zgłoszenie z gotowym pakietem, a bot sprawdza je, zanim otworzy pull request. Potrzebne jest konto na GitHubie.",
+    "githubAction": "Wyślij przez GitHub",
+    "githubOpened": "Formularz zgłoszenia otworzył się w nowej karcie.",
+    "githubAgain": "Otwórz go ponownie",
+    "githubCopied": "Pakiet jest za długi na link, więc strona go skopiowała. Wklej go w polu Pack file formularza.",
+    "githubForm": "Otwórz formularz",
+    "githubCopyFailed": "Pakiet jest za długi na link. Skopiuj go stąd i wklej w polu Pack file formularza.",
+    "emailName": "Mailem",
+    "emailBody": "Pobiera plik {file} i otwiera wiadomość do {address}. Konto nie jest potrzebne.",
+    "emailAction": "Wyślij mailem",
+    "emailDone": "Plik {file} jest w pobranych. Załącz go do wiadomości do {address}.",
+    "emailSubject": "Pakiet {cc}: {name}",
+    "emailMessage": "W załączniku plik pakietu {file}.",
+    "missing": "Uzupełnij to przed wysłaniem.",
+    "missingTitle": "Nadaj krokowi tytuł.",
+    "tooManyNotes": "Najwyżej dwie notatki: usuń jedną pustą linię.",
+    "noSteps": "Dodaj przynajmniej jeden krok.",
+    "summary": "Najpierw popraw zaznaczone pola.",
+    "schema": "Sprawdzanie pakietu wciąż znajduje problem:"
   },
   "guide": {
     "sidebarLabel": "Rozdziały",

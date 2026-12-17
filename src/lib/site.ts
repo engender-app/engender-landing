@@ -101,7 +101,7 @@ export type GuideChapter = (typeof GUIDE_CHAPTERS)[number];
     directory. Guide chapters are a template literal on `GuideChapter` rather
     than eleven names spelled out here, so the chapter list stays the one
     place that enumerates them. */
-export type Page = 'landing' | 'privacy' | `guide-${GuideChapter}`;
+export type Page = 'landing' | 'privacy' | 'packs' | `guide-${GuideChapter}`;
 
 /** A guide chapter's own `Page`, for the sidebar and the route components -
     both build a chapter's URL and neither should spell out the `guide-`
@@ -166,7 +166,7 @@ export function defaultPathFor(page: Page): string {
     descriptions copied a second time. */
 export function metaDescriptionFor(locale: Locale, page: Page): string {
   const m = messages[locale];
-  if (page === 'landing' || page === 'privacy') return m.meta[page].description;
+  if (page === 'landing' || page === 'privacy' || page === 'packs') return m.meta[page].description;
   return m.guide.chapters[page.slice('guide-'.length) as GuideChapter].description;
 }
 

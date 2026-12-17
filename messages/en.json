@@ -13,6 +13,9 @@
     },
     "privacy": {
       "description": "How engender encrypts your journal, how access and recovery keys work, what exports reveal, and what the web host sees."
+    },
+    "packs": {
+      "description": "Write or update a country pack for engender's Transition steps, then send it on GitHub or by email."
     }
   },
   "hero": {
@@ -299,6 +302,55 @@
         ]
       }
     ]
+  },
+  "packsPage": {
+    "title": "Country packs",
+    "intro": "Each country's legal steps come to Transition steps as a pack. Write a new pack, or fix one when the law changes, and send it from here. A reviewer checks every step against its sources before it reaches the app.",
+    "country": "Country",
+    "countryPlaceholder": "Choose a country",
+    "packsSoFar": "Packs so far",
+    "allCountries": "Every country",
+    "language": "Written in",
+    "existing": "Updating the {country} pack, last checked on {date}.",
+    "fresh": "No pack for this country yet.",
+    "name": "Name in the app",
+    "caveat": "Caveat",
+    "caveatHint": "What could make these steps wrong, such as a ruling still pending.",
+    "markerNote": "Gender marker",
+    "markerNoteHint": "Which values the marker can take.",
+    "sources": "Sources",
+    "sourcesHint": "Where the steps come from, and when you checked them.",
+    "steps": "Steps",
+    "stepsHint": "In the order a person takes them. Say what a step involves, never what someone should do in their own case. A blank line in a note starts a second note.",
+    "step": "Step {n}",
+    "note": "Note",
+    "moveUp": "Move step {n} up",
+    "moveDown": "Move step {n} down",
+    "remove": "Remove step {n}",
+    "addStep": "Add a step",
+    "changed": "Changed",
+    "added": "New",
+    "send": "Send",
+    "githubName": "On GitHub",
+    "githubBody": "Opens the pack as a filled-in GitHub issue, which a bot checks before it opens a pull request. You need a GitHub account.",
+    "githubAction": "Submit on GitHub",
+    "githubOpened": "The issue form opened in a new tab.",
+    "githubAgain": "Open it again",
+    "githubCopied": "The pack is too long for a link, so the page copied it instead. Paste it into the form's Pack file field.",
+    "githubForm": "Open the form",
+    "githubCopyFailed": "The pack is too long for a link. Copy it from here and paste it into the form's Pack file field.",
+    "emailName": "By email",
+    "emailBody": "Downloads {file} and opens an email to {address}. You don't need an account.",
+    "emailAction": "Send by email",
+    "emailDone": "{file} is in your downloads. Attach it to the email to {address}.",
+    "emailSubject": "Pack {cc}: {name}",
+    "emailMessage": "The pack file {file} is attached.",
+    "missing": "Write this before sending.",
+    "missingTitle": "Give the step a title.",
+    "tooManyNotes": "Two notes at most: remove a blank line.",
+    "noSteps": "Add at least one step.",
+    "summary": "Fix the marked fields first.",
+    "schema": "The pack checker still finds a problem:"
   },
   "guide": {
     "sidebarLabel": "Chapters",
