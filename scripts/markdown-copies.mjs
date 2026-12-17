@@ -28,7 +28,7 @@ import {
 const buildDirectory = fileURLToPath(new URL('../build', import.meta.url));
 
 /** Elements whose whole subtree is chrome rather than copy. */
-const SKIP = new Set(['svg', 'script', 'style', 'button', 'nav', 'footer', 'noscript', 'template']);
+const SKIP = new Set(['svg', 'script', 'style', 'button', 'select', 'nav', 'footer', 'noscript', 'template']);
 const VOID = new Set(['img', 'br', 'hr', 'input', 'meta', 'link', 'source', 'wbr']);
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
@@ -176,6 +176,7 @@ const pageList = (locale) => {
     ['landing', m.pageTitle],
     ...GUIDE_CHAPTERS.map((chapter) => [guidePage(chapter), m.guide.chapters[chapter].title]),
     ['privacy', m.privacyPage.title],
+    ['packs', m.packsPage.title],
   ];
   return entries.map(
     ([page, title]) =>
