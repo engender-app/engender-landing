@@ -12,9 +12,11 @@ import {
   MAX_ISSUE_URL,
   draftFromPack,
   draftProblems,
+  editCount,
   issueUrl,
   mailtoUrl,
   newDraft,
+  originalOf,
   packFileName,
   stepState,
   submissionFrom,
@@ -97,16 +99,28 @@ test('two steps with one title get two keys', () => {
   assert.deepEqual(result.pack.pack.steps.map((step) => step.key), ['de-legal-anmeldung-beim-standesamt', 'de-legal-anmeldung-beim-standesamt-2']);
 });
 
-test('a title with no Latin letters still gets a key, and Polish letters fold', () => {
+test('Cyrillic titles are transliterated, and Polish letters fold', () => {
   const draft = newDraft('ua', 'uk', 'Україна');
   Object.assign(draft, { caveat: 'Застереження.', markerNote: 'Позначка.', sources: 'Джерела.' });
   draft.steps[0].title = 'Довідка з лікарні';
   const result = accepted(draft);
   assert.ok('pack' in result, JSON.stringify(result));
-  assert.equal(result.pack.pack.steps[0].key, 'ua-legal-1');
+  assert.equal(result.pack.pack.steps[0].key, 'ua-legal-dovidka-z-likarni');
   const polish = filledDraft();
   polish.steps[0].title = 'Złożenie wniosku w sądzie łódzkim';
   assert.equal(submissionFrom(polish).pack.steps[0].key, 'de-legal-zlozenie-wniosku-w-sadzie');
+});
+
+test('a title with no letters to spell a key from keeps one key wherever its row moves', () => {
+  const draft = newDraft('ge', 'ka', 'საქართველო');
+  Object.assign(draft, { caveat: 'ა.', markerNote: 'ბ.', sources: 'გ.' });
+  draft.steps[0].title = 'საბუთი';
+  draft.steps.unshift({ id: 'first', key: null, title: 'განცხადება', notes: '' });
+  const before = submissionFrom(draft).pack.steps.map((step) => step.key);
+  draft.steps.reverse();
+  const after = submissionFrom(draft).pack.steps.map((step) => step.key);
+  assert.deepEqual(after, [...before].reverse());
+  assert.ok(accepted(draft) && 'pack' in accepted(draft));
 });
 
 test('an existing pack sent back unchanged comes out byte for byte the same', () => {
@@ -199,4 +213,31 @@ test('a whole draft has no problems, and the schema is the last word', () => {
   const draft = filledDraft();
   draft.caveat = 'x'.repeat(4001);
   assert.deepEqual(draftProblems(draft, undefined, today).schema, ['de.json: caveat is longer than 4000 characters']);
+});
+
+test('a changed step can go back to the words it came with', () => {
+  const draft = draftFromPack(pl);
+  const step = draft.steps[3];
+  const original = originalOf(step, pl);
+  step.title = 'Inne słowa';
+  step.notes = '';
+  assert.equal(stepState(step, pl), 'changed');
+  Object.assign(step, originalOf(step, pl));
+  assert.equal(stepState(step, pl), 'kept');
+  assert.deepEqual(original, { title: pl.texts.pl[`${step.key}.title`], notes: pl.texts.pl[`${step.key}.note`] });
+  assert.equal(originalOf({ id: 'x', key: null, title: '', notes: '' }, pl), null);
+});
+
+test('the edit count counts each changed text, step, removal and one reorder', () => {
+  const start = draftFromPack(pl);
+  const draft = draftFromPack(pl);
+  draft.steps.forEach((step, i) => Object.assign(step, { id: start.steps[i].id }));
+  assert.equal(editCount(draft, start), 0);
+  draft.caveat += ' Zmiana.';
+  draft.steps[0].title = 'Inny tytuł';
+  draft.steps.splice(5, 1);
+  draft.steps.push({ id: 'added', key: null, title: 'Nowy', notes: '' });
+  assert.equal(editCount(draft, start), 4);
+  [draft.steps[1], draft.steps[2]] = [draft.steps[2], draft.steps[1]];
+  assert.equal(editCount(draft, start), 5);
 });
