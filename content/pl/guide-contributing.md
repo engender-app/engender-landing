@@ -38,4 +38,4 @@ Pod nim link do edytora zestawów: „Otwórz edytor zestawów” (`packsLink`).
 
 *Gate: shipped.*
 
-> Teksty ekranów tłumaczy się na Hosted Weblate, w projekcie engender. Aplikacja obsługuje angielski i polski. Kolejny język trafia do aplikacji, gdy każdy ekran przeczyta ktoś, dla kogo to język ojczysty.
+> Teksty ekranów tłumaczy się w Hosted Weblate, w projekcie engender. Aplikacja obsługuje angielski i polski. Kolejny język trafia do aplikacji, gdy każdy ekran przeczyta ktoś, dla kogo to język ojczysty.
