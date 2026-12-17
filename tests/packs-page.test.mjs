@@ -25,7 +25,7 @@ async function visitor(path = '/en/packs/') {
     window.open = (url) => (window.opened.push(String(url)), null);
     const click = HTMLAnchorElement.prototype.click;
     HTMLAnchorElement.prototype.click = function () {
-      window.clicked.push(this.href);
+      window.clicked.push({ href: this.href, attached: this.isConnected, download: this.download });
       if (!this.href.startsWith('mailto:')) click.call(this);
     };
   });
@@ -58,10 +58,13 @@ test('Send by email downloads pack-<cc>.json the schema accepts, and opens a mai
     assert.equal(download.suggestedFilename(), 'pack-de.json');
     const text = await readFile(await download.path(), 'utf8');
     assert.deepEqual(accepts(text).pack.steps, [{ key: 'de-legal-anmeldung-beim-standesamt' }]);
-    const mail = new URL(await page.evaluate(() => window.clicked.find((href) => href.startsWith('mailto:'))));
+    await page.waitForFunction(() => window.clicked.some(({ href }) => href.startsWith('mailto:')));
+    const clicks = await page.evaluate(() => window.clicked);
+    assert.deepEqual(clicks.map(({ download, attached }) => [download || 'mail', attached]), [['pack-de.json', true], ['mail', true]]);
+    const mail = new URL(clicks[1].href);
     assert.equal(mail.pathname, 'help@engender.app');
     assert.match(mail.searchParams.get('body'), /pack-de\.json/);
-    await page.getByText('pack-de.json is in your downloads').waitFor();
+    await page.locator('.result').getByText('pack-de.json is in your downloads').waitFor();
   } finally {
     await context.close();
   }
@@ -87,7 +90,7 @@ test('past the link limit, the clipboard holds the file word for word and the fo
   try {
     await page.selectOption('#pack-country', 'pl');
     await page.click('button:has-text("Submit on GitHub")');
-    await page.getByText('so the page copied it instead').waitFor();
+    await page.getByText('so the page copied it.').waitFor();
     const url = new URL(await page.evaluate(() => window.opened[0]));
     assert.equal(url.searchParams.has('pack'), false);
     const copied = await page.evaluate(() => navigator.clipboard.readText());
@@ -104,15 +107,118 @@ test('an empty new pack shows each problem under its field and sends nothing', a
   try {
     await page.selectOption('#pack-country', 'de');
     await page.click('button:has-text("Wyślij mailem")');
-    await page.getByText('Najpierw popraw zaznaczone pola.').waitFor();
+    await page.getByText('4 pola do poprawy, pierwsze: co może się zmienić.').waitFor();
     assert.deepEqual(
       await page.locator('[aria-invalid="true"]').evaluateAll((fields) => fields.map((field) => field.id.replace(/step-\d+/, 'step'))),
       ['pack-caveat', 'pack-markerNote', 'pack-sources', 'step-title'],
     );
     assert.equal(await page.evaluate(() => document.activeElement?.id), 'pack-caveat');
     assert.equal(await page.evaluate(() => window.clicked.length), 0);
+    assert.equal(await page.locator('#pack-caveat-problem').innerText(), 'Napisz, co może się zmienić. Jeśli nic, też to napisz.');
     await page.fill('#pack-caveat', 'Zastrzeżenie.');
     await page.locator('#pack-caveat-problem').waitFor({ state: 'detached' });
+  } finally {
+    await context.close();
+  }
+});
+
+test('a pack with no steps puts focus on Add a step, which names the problem', async () => {
+  const { context, page } = await visitor();
+  try {
+    await fillGermany(page);
+    await page.click('[data-step] .icon[aria-label^="Remove"]');
+    await page.click('button:has-text("Send by email")');
+    await page.getByText('1 field needs work: the steps.').waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement?.className.includes('add')), true);
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-describedby')), 'steps-problem');
+    assert.equal(await page.locator('#steps-problem').innerText(), 'Add at least one step.');
+  } finally {
+    await context.close();
+  }
+});
+
+test('two quick picks leave the second pack on screen, fully visible', async () => {
+  for (const gap of [60, 200, 300]) {
+    const { context, page } = await visitor();
+    try {
+      await page.selectOption('#pack-country', 'pl');
+      await page.waitForTimeout(600);
+      await page.evaluate(() => {
+        window.opacities = [];
+        const sample = () => {
+          window.opacities.push(Number(getComputedStyle(document.querySelector('.pack')).opacity));
+          if (window.opacities.length < 120) requestAnimationFrame(sample);
+        };
+        requestAnimationFrame(sample);
+      });
+      await page.selectOption('#pack-country', 'de');
+      await page.waitForTimeout(gap);
+      await page.selectOption('#pack-country', 'ua');
+      await page.waitForTimeout(1200);
+      assert.equal(await page.inputValue('#pack-name'), 'Україна');
+      assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.pack')).opacity), '1', `gap ${gap}ms`);
+      assert.equal(await page.evaluate(() => document.querySelector('.pack').getAnimations().length), 0);
+      const jump = await page.evaluate(() => Math.max(...window.opacities.slice(1).map((o, i) => Math.abs(o - window.opacities[i]))));
+      assert.ok(jump <= 0.5, `gap ${gap}ms: the pack's opacity jumped ${jump.toFixed(2)} in one frame`);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
+test('moves and removals are read out from a region that was already there, and a removal can be undone', async () => {
+  const { context, page } = await visitor();
+  try {
+    await page.selectOption('#pack-country', 'pl');
+    const region = page.locator('.packs > [role="status"][aria-live="polite"]');
+    assert.equal(await region.count(), 1);
+    await page.locator('[data-step] .move').nth(1).click();
+    await page.waitForFunction(() => document.querySelector('.packs > [role="status"]').textContent === 'Moved to step 2.');
+    const second = await page.locator('[data-step] textarea.title').nth(1).inputValue();
+    await page.locator('[data-step] .icon[aria-label^="Remove"]').nth(1).click();
+    await page.waitForFunction(() => document.querySelector('.packs > [role="status"]').textContent === 'Step 2 removed.');
+    await page.waitForFunction(() => document.querySelectorAll('[data-step]').length === 16);
+    await page.click('.send-bar .undo');
+    await page.waitForFunction(() => document.querySelectorAll('[data-step]').length === 17);
+    assert.equal(await page.locator('[data-step] textarea.title').nth(1).inputValue(), second);
+    assert.equal(await page.evaluate(() => document.activeElement?.value), second);
+  } finally {
+    await context.close();
+  }
+});
+
+test('a changed step can be restored, and the bar counts the edits', async () => {
+  const { context, page } = await visitor();
+  try {
+    await page.selectOption('#pack-country', 'pl');
+    await page.locator('.send-bar').getByText('No edits yet').waitFor();
+    const title = page.locator('[data-step] textarea.title').nth(2);
+    const original = await title.inputValue();
+    await title.fill('Opłata 200 zł na konto sądu');
+    await page.locator('.send-bar').getByText('1 edit').waitFor();
+    await page.click('[data-step] .restore');
+    assert.equal(await title.inputValue(), original);
+    await page.locator('.send-bar').getByText('No edits yet').waitFor();
+  } finally {
+    await context.close();
+  }
+});
+
+test('leaving asks first while edits are unsent, including edits made after a send', async () => {
+  const { context, page } = await visitor();
+  const leaving = () => page.evaluate(() => {
+    const event = new Event('beforeunload', { cancelable: true });
+    dispatchEvent(event);
+    return event.defaultPrevented;
+  });
+  try {
+    await fillGermany(page);
+    assert.equal(await leaving(), true);
+    await page.click('button:has-text("Submit on GitHub")');
+    await page.getByText('The issue form opened in a new tab.').waitFor();
+    assert.equal(await leaving(), false);
+    await page.locator('[data-step] textarea.title').first().fill('Anmeldung beim Standesamt, schriftlich');
+    assert.equal(await leaving(), true);
   } finally {
     await context.close();
   }

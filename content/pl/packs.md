@@ -14,13 +14,15 @@ a jego pole nazywa się „Pack file”.
 
 > Pakiety krajowe
 >
-> Pakiet to kroki prawne jednego kraju w Krokach tranzycji. Napisz nowy albo popraw istniejący, gdy zmieni się prawo, i wyślij go stąd. Zanim pakiet trafi do aplikacji, ktoś porównuje każdy krok ze źródłami.
+> Pakiet to kroki prawne jednego kraju w Krokach tranzycji. Napisz nowy albo popraw istniejący, gdy zmieni się prawo, i wyślij go stąd.
 
 ## Wybór kraju
 
 *Gate: shipped.*
 
 > Kraj
+>
+> Gotowe pakiety
 >
 > Język
 >
@@ -34,13 +36,13 @@ a jego pole nazywa się „Pack file”.
 
 > Nazwa w aplikacji
 >
-> Zastrzeżenie
+> Co może się zmienić
 >
-> Co może sprawić, że kroki przestaną się zgadzać, na przykład sprawa wciąż w toku.
+> Na przykład sprawa, która wciąż czeka na wyrok.
 >
-> Oznaczenie płci
+> Płeć w dokumentach
 >
-> Jakie wartości może przyjąć.
+> Jakie oznaczenia przewidują dokumenty.
 >
 > Źródła
 >
@@ -54,6 +56,10 @@ a jego pole nazywa się „Pack file”.
 >
 > W kolejności, w jakiej się je przechodzi. Opisz, na czym polega krok, a nie co ktoś powinien zrobić w swojej sprawie. Pusta linia w notatce zaczyna drugą notatkę.
 >
+> Tytuł
+>
+> Notatka (nieobowiązkowa)
+>
 > Dodaj krok
 
 ## Wysyłka
@@ -62,9 +68,11 @@ a jego pole nazywa się „Pack file”.
 
 > Wyślij
 >
+> Ktoś porównuje każdy krok ze źródłami, a pakiet trafia do aplikacji w jednej z kolejnych wersji.
+>
 > Przez GitHub
 >
-> Otwiera na GitHubie zgłoszenie z gotowym pakietem, a bot sprawdza je, zanim otworzy pull request. Potrzebne jest konto na GitHubie.
+> Otwiera publiczne zgłoszenie na GitHubie z gotowym pakietem. Potrzebne jest konto na GitHubie.
 >
 > Mailem
 >
@@ -73,19 +81,13 @@ a jego pole nazywa się „Pack file”.
 ## Przyciski i komunikaty
 
 Etykiety przycisków kroku dla czytników ekranu i linijki, które pojawiają się
-po kliknięciu. `{n}` to numer kroku.
+po kliknięciu. `{n}` to numer kroku, `{field}` nazwa pola.
 
 *Gate: shipped.*
 
 > Wybierz kraj
 >
-> Gotowe pakiety
->
 > Wszystkie kraje
->
-> Krok {n}
->
-> Notatka
 >
 > Przesuń krok {n} wyżej
 >
@@ -97,13 +99,33 @@ po kliknięciu. `{n}` to numer kroku.
 >
 > Nowy
 >
+> Przywróć
+>
+> Przywróć pierwotny tekst kroku {n}
+>
+> Przeniesiono na miejsce {n}.
+>
+> Usunięto krok {n}.
+>
+> Cofnij
+>
+> Bez zmian
+>
+> 1 zmiana
+>
+> {n} zmiany
+>
+> {n} zmian
+>
+> {n} zmiany
+>
 > Wyślij przez GitHub
 >
 > Formularz zgłoszenia otworzył się w nowej karcie.
 >
 > Otwórz go ponownie
 >
-> Pakiet jest za długi na link, więc strona go skopiowała. Wklej go w polu Pack file formularza.
+> Cały pakiet jest za długi na link, więc strona go skopiowała. Wklej go w polu Pack file formularza.
 >
 > Otwórz formularz
 >
@@ -113,7 +135,15 @@ po kliknięciu. `{n}` to numer kroku.
 >
 > Plik {file} jest w pobranych. Załącz go do wiadomości do {address}.
 >
-> Uzupełnij to przed wysłaniem.
+> Otwórz wiadomość jeszcze raz
+>
+> Wpisz nazwę.
+>
+> Napisz, co może się zmienić. Jeśli nic, też to napisz.
+>
+> Napisz, jakie oznaczenia przewidują dokumenty.
+>
+> Podaj przynajmniej jedno źródło.
 >
 > Nadaj krokowi tytuł.
 >
@@ -121,6 +151,26 @@ po kliknięciu. `{n}` to numer kroku.
 >
 > Dodaj przynajmniej jeden krok.
 >
-> Najpierw popraw zaznaczone pola.
+> 1 pole do poprawy: {field}.
 >
-> Sprawdzanie pakietu wciąż znajduje problem:
+> {n} pola do poprawy, pierwsze: {field}.
+>
+> {n} pól do poprawy, pierwsze: {field}.
+>
+> {n} pola do poprawy, pierwsze: {field}.
+>
+> nazwa
+>
+> co może się zmienić
+>
+> płeć w dokumentach
+>
+> źródła
+>
+> tytuł kroku {n}
+>
+> notatka kroku {n}
+>
+> kroki
+>
+> W pakiecie coś jeszcze wymaga poprawy:

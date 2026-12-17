@@ -17,13 +17,15 @@ it. The screen is "Transition steps" from 1.5.0.
 
 > Country packs
 >
-> Each country's legal steps come to Transition steps as a pack. Write a new pack, or fix one when the law changes, and send it from here. A reviewer checks every step against its sources before it reaches the app.
+> Each country's legal steps come to Transition steps as a pack. Write a new pack, or fix one when the law changes, and send it from here.
 
 ## Picking a country
 
 *Gate: shipped.*
 
 > Country
+>
+> Packs so far
 >
 > Written in
 >
@@ -37,13 +39,13 @@ it. The screen is "Transition steps" from 1.5.0.
 
 > Name in the app
 >
-> Caveat
+> What could change
 >
-> What could make these steps wrong, such as a ruling still pending.
+> For example, a ruling that is still pending.
 >
-> Gender marker
+> Gender on documents
 >
-> Which values the marker can take.
+> Which options the documents offer.
 >
 > Sources
 >
@@ -57,6 +59,10 @@ it. The screen is "Transition steps" from 1.5.0.
 >
 > In the order a person takes them. Say what a step involves, never what someone should do in their own case. A blank line in a note starts a second note.
 >
+> Title
+>
+> Note (optional)
+>
 > Add a step
 
 ## Sending
@@ -65,9 +71,11 @@ it. The screen is "Transition steps" from 1.5.0.
 
 > Send
 >
+> A reviewer reads every step against its sources, and the pack reaches the app in a later release.
+>
 > On GitHub
 >
-> Opens the pack as a filled-in GitHub issue, which a bot checks before it opens a pull request. You need a GitHub account.
+> Opens a public GitHub issue with the pack filled in. You need a GitHub account.
 >
 > By email
 >
@@ -76,19 +84,13 @@ it. The screen is "Transition steps" from 1.5.0.
 ## Controls and messages
 
 The labels screen readers hear on each step's controls, and the lines that
-appear after a click. `{n}` is the step's number.
+appear after a click. `{n}` is a step's number, `{field}` a field's name.
 
 *Gate: shipped.*
 
 > Choose a country
 >
-> Packs so far
->
 > Every country
->
-> Step {n}
->
-> Note
 >
 > Move step {n} up
 >
@@ -100,13 +102,29 @@ appear after a click. `{n}` is the step's number.
 >
 > New
 >
+> Restore
+>
+> Restore step {n}'s original words
+>
+> Moved to step {n}.
+>
+> Step {n} removed.
+>
+> Undo
+>
+> No edits yet
+>
+> 1 edit
+>
+> {n} edits
+>
 > Submit on GitHub
 >
 > The issue form opened in a new tab.
 >
 > Open it again
 >
-> The pack is too long for a link, so the page copied it instead. Paste it into the form's Pack file field.
+> The whole pack is too long for a link, so the page copied it. Paste it into the form's Pack file field.
 >
 > Open the form
 >
@@ -116,7 +134,15 @@ appear after a click. `{n}` is the step's number.
 >
 > {file} is in your downloads. Attach it to the email to {address}.
 >
-> Write this before sending.
+> Open the email again
+>
+> Write a name.
+>
+> Write what could change. If nothing could, say so.
+>
+> Write which options the documents offer.
+>
+> Name at least one source.
 >
 > Give the step a title.
 >
@@ -124,6 +150,22 @@ appear after a click. `{n}` is the step's number.
 >
 > Add at least one step.
 >
-> Fix the marked fields first.
+> 1 field needs work: {field}.
 >
-> The pack checker still finds a problem:
+> {n} fields need work, starting with {field}.
+>
+> the name
+>
+> what could change
+>
+> gender on documents
+>
+> the sources
+>
+> the title of step {n}
+>
+> the note of step {n}
+>
+> the steps
+>
+> Something in the pack still needs fixing:
