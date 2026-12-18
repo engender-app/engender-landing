@@ -23,7 +23,7 @@ import { journalPath } from './journal-path.mjs';
 
 /** The Journal ref the packs come from. The issue form and the packs exist on
     v150 only until the 1.5.0 release; after it, this is `main`. */
-export const APP_REF = 'v150';
+export const APP_REF = 'main';
 
 const SCHEMA = 'src/lib/data/packSchema.ts';
 const ISSUE_FORM = '.github/ISSUE_TEMPLATE/roadmap-pack.yml';
