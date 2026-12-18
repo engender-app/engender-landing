@@ -107,7 +107,7 @@ test('an empty new pack shows each problem under its field and sends nothing', a
   try {
     await page.selectOption('#pack-country', 'de');
     await page.click('button:has-text("Wyślij mailem")');
-    await page.getByText('4 pola do poprawy, pierwsze: co może się zmienić.').waitFor();
+    await page.locator('.summary').getByText('4 pola do poprawy, pierwsze: co może się zmienić.').waitFor();
     assert.deepEqual(
       await page.locator('[aria-invalid="true"]').evaluateAll((fields) => fields.map((field) => field.id.replace(/step-\d+/, 'step'))),
       ['pack-caveat', 'pack-markerNote', 'pack-sources', 'step-title'],
@@ -128,7 +128,7 @@ test('a pack with no steps puts focus on Add a step, which names the problem', a
     await fillGermany(page);
     await page.click('[data-step] .icon[aria-label^="Remove"]');
     await page.click('button:has-text("Send by email")');
-    await page.getByText('1 field needs work: the steps.').waitFor();
+    await page.locator('.summary').getByText('1 field needs work: the steps.').waitFor();
     assert.equal(await page.evaluate(() => document.activeElement?.className.includes('add')), true);
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-describedby')), 'steps-problem');
     assert.equal(await page.locator('#steps-problem').innerText(), 'Add at least one step.');
