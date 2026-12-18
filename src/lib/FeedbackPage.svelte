@@ -383,7 +383,7 @@
 
   .masthead-inner {
     position: relative;
-    max-width: 48rem;
+    max-width: 56rem;
     margin: 0 auto;
     padding: clamp(2.5rem, 8vh, 5rem) clamp(1rem, 4vw, 2.5rem) clamp(2.5rem, 7vh, 4rem);
   }
