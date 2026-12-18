@@ -389,7 +389,7 @@
 
   "feedbackPage": {
     "title": "Jak ci się testuje?",
-    "intro": "Dzięki, że testujesz engender. Odpowiedzi zajmą parę minut i trafią e-mailem do Alicji. Możesz pisać więcej niż raz, na przykład po pierwszym dniu i po dwóch tygodniach.",
+    "intro": "Dzięki, że testujesz engender. Odpowiedzi zajmą parę minut i trafią e-mailem do mnie. Możesz pisać więcej niż raz, na przykład po pierwszym dniu i po dwóch tygodniach.",
     "usage": "Jak korzystasz",
     "howLong": "Jak długo korzystasz z aplikacji?",
     "howLongOptions": [
@@ -410,11 +410,20 @@
       "Ustawienia, blokada, kopie zapasowe",
       "Coś innego"
     ],
+    "crashed": "Czy aplikacja się zawiesiła albo zamknęła sama?",
+    "crashedOptions": ["Nie", "Raz", "Kilka razy"],
     "remarks": "Twoje uwagi",
+    "start": "Czy coś na początku było trudne do znalezienia albo zrozumienia?",
     "good": "Co działa dobrze?",
     "bad": "Co nie działa, przeszkadza albo jest niejasne?",
     "badHint": "Jeśli coś się zepsuło, opisz, co działo się tuż przed tym.",
     "missing": "Czego ci brakuje?",
+    "rating": "Jak oceniasz engender?",
+    "ratingHint": "1 to słabo, 5 to świetnie.",
+    "ratingOptions": ["1", "2", "3", "4", "5"],
+    "recommend": "Czy polecisz engender innym osobom?",
+    "recommendOptions": ["Tak", "Może", "Nie"],
+    "other": "Coś jeszcze?",
     "phone": "Telefon i wersja Androida",
     "phoneHint": "Na przykład Pixel 7, Android 15.",
     "send": "Wyślij",

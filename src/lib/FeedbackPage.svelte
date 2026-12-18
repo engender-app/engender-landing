@@ -27,11 +27,16 @@
       app has no line to break, so the message gets plain spaces. */
   const plain = (text: string) => text.replace(/\u00a0/g, ' ');
 
-  let howLong = $state('');
+  /** The one-answer questions, by key; a second press on the chosen chip
+      clears it, since every question is optional. */
+  type Single = 'howLong' | 'crashed' | 'rating' | 'recommend';
+  let picked = $state<Record<Single, string>>({ howLong: '', crashed: '', rating: '', recommend: '' });
   let mostly = $state<string[]>([]);
+  let start = $state('');
   let good = $state('');
   let bad = $state('');
   let missing = $state('');
+  let other = $state('');
   let phone = $state('');
 
   function toggle(option: string) {
@@ -43,11 +48,16 @@
       chips were pressed in. */
   const message = $derived(
     [
-      [f.howLong, howLong],
+      [f.howLong, picked.howLong],
       [f.mostly, f.mostlyOptions.filter((option) => mostly.includes(option)).join(', ')],
+      [f.crashed, picked.crashed],
+      [f.start, start.trim()],
       [f.good, good.trim()],
       [f.bad, bad.trim()],
       [f.missing, missing.trim()],
+      [f.rating, picked.rating],
+      [f.recommend, picked.recommend],
+      [f.other, other.trim()],
       [f.phone, phone.trim()],
     ]
       .filter(([, answer]) => answer)
@@ -197,6 +207,32 @@
   const [fallbackBefore, fallbackAfter] = fill(f.sentFallback, { address: SUPPORT_ADDRESS }).split('{copy}');
 </script>
 
+{#snippet single(key: Single, label: string, options: readonly string[], hint?: string)}
+  <div class="field">
+    <span class="label" id="{key}-label">{label}</span>
+    {#if hint}<p class="hint" id="{key}-hint">{hint}</p>{/if}
+    <div class="chips" role="group" aria-labelledby="{key}-label" aria-describedby={hint ? `${key}-hint` : undefined}>
+      {#each options as option (option)}
+        <button
+          type="button"
+          class="chip"
+          aria-pressed={picked[key] === option}
+          onclick={() => (picked[key] = picked[key] === option ? '' : option)}>{option}</button
+        >
+      {/each}
+    </div>
+  </div>
+{/snippet}
+
+{#snippet open(id: string, label: string, get: () => string, set: (value: string) => void)}
+  <div class="field">
+    <label class="label" for={id}>{label}</label>
+    <div class="grow">
+      <textarea {id} rows="4" bind:value={get, set} use:autogrow></textarea>
+    </div>
+  </div>
+{/snippet}
+
 <PageShell locale="pl" page="feedback" title={f.title}>
   <div class="masthead">
     <div class="sun-well" aria-hidden="true">
@@ -217,19 +253,7 @@
         <StripeRule />
       </div>
 
-      <div class="field">
-        <span class="label" id="how-long">{f.howLong}</span>
-        <div class="chips" role="group" aria-labelledby="how-long">
-          {#each f.howLongOptions as option (option)}
-            <button
-              type="button"
-              class="chip"
-              aria-pressed={howLong === option}
-              onclick={() => (howLong = howLong === option ? '' : option)}>{option}</button
-            >
-          {/each}
-        </div>
-      </div>
+      {@render single('howLong', f.howLong, f.howLongOptions)}
 
       <div class="field">
         <span class="label" id="mostly">{f.mostly}</span>
@@ -240,6 +264,7 @@
           {/each}
         </div>
       </div>
+      {@render single('crashed', f.crashed, f.crashedOptions)}
     </section>
 
     <section aria-labelledby="remarks-heading">
@@ -248,10 +273,12 @@
         <StripeRule />
       </div>
 
+      {@render open('feedback-start', f.start, () => start, (v) => (start = v))}
+
       <div class="field">
         <label class="label" for="feedback-good">{f.good}</label>
         <div class="grow">
-          <textarea id="feedback-good" rows="2" bind:value={good} use:autogrow></textarea>
+          <textarea id="feedback-good" rows="4" bind:value={good} use:autogrow></textarea>
         </div>
       </div>
 
@@ -259,16 +286,20 @@
         <label class="label" for="feedback-bad">{f.bad}</label>
         <p class="hint" id="feedback-bad-hint">{f.badHint}</p>
         <div class="grow">
-          <textarea id="feedback-bad" rows="2" bind:value={bad} use:autogrow aria-describedby="feedback-bad-hint"></textarea>
+          <textarea id="feedback-bad" rows="4" bind:value={bad} use:autogrow aria-describedby="feedback-bad-hint"></textarea>
         </div>
       </div>
 
       <div class="field">
         <label class="label" for="feedback-missing">{f.missing}</label>
         <div class="grow">
-          <textarea id="feedback-missing" rows="2" bind:value={missing} use:autogrow></textarea>
+          <textarea id="feedback-missing" rows="4" bind:value={missing} use:autogrow></textarea>
         </div>
       </div>
+
+      {@render single('rating', f.rating, f.ratingOptions, f.ratingHint)}
+      {@render single('recommend', f.recommend, f.recommendOptions)}
+      {@render open('feedback-other', f.other, () => other, (v) => (other = v))}
 
       <div class="field phone">
         <label class="label" for="feedback-phone">{f.phone}</label>
@@ -374,7 +405,7 @@
   }
 
   .feedback {
-    max-width: 48rem;
+    max-width: 56rem;
     margin: 0 auto;
     padding: clamp(2rem, 6vh, 3.5rem) clamp(1rem, 4vw, 2.5rem) clamp(4rem, 12vh, 8rem);
   }
@@ -452,7 +483,8 @@
     resize: none;
     overflow: hidden;
     line-height: 1.5;
-    padding-block: calc((var(--target) - 1.5em - 2px) / 2);
+    min-height: calc(4 * 1.5em + 2 * 0.75rem + 2px);
+    padding-block: 0.75rem;
     transition:
       border-color var(--dur-fast) var(--ease-out),
       height var(--dur-fast) var(--ease-out);

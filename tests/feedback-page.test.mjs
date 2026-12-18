@@ -42,6 +42,12 @@ const EXPECTED_BODY = [
   'Co nie działa, przeszkadza albo jest niejasne?',
   'Po odblokowaniu ekran był pusty.\nDruga linia.',
   '',
+  'Jak oceniasz engender?',
+  '4',
+  '',
+  'Coś jeszcze?',
+  'Dzięki!',
+  '',
   'Telefon i wersja Androida',
   'Pixel 7, Android 15',
 ].join('\n');
@@ -53,6 +59,8 @@ async function fillSome(page) {
   await page.click('button.chip:has-text("Dodaję wpisy")');
   await page.fill('#feedback-bad', 'Po odblokowaniu ekran był pusty.\nDruga linia.');
   await page.fill('#feedback-good', '   ');
+  await page.click('button.chip:text-is("4")');
+  await page.fill('#feedback-other', 'Dzięki!');
   await page.fill('#feedback-phone', 'Pixel 7, Android 15');
 }
 
