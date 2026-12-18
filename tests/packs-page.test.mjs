@@ -75,7 +75,7 @@ test('Submit on GitHub puts a short pack in the issue form field', async () => {
   try {
     await fillGermany(page);
     await page.click('button:has-text("Submit on GitHub")');
-    await page.getByText('The issue form opened in a new tab.').waitFor();
+    await page.locator('.result').getByText('The issue form opened in a new tab.').waitFor();
     const url = new URL(await page.evaluate(() => window.opened[0]));
     assert.equal(url.origin + url.pathname, 'https://github.com/engender-app/engender/issues/new');
     assert.equal(url.searchParams.get('template'), 'roadmap-pack.yml');
@@ -90,7 +90,7 @@ test('past the link limit, the clipboard holds the file word for word and the fo
   try {
     await page.selectOption('#pack-country', 'pl');
     await page.click('button:has-text("Submit on GitHub")');
-    await page.getByText('so the page copied it.').waitFor();
+    await page.locator('.result').getByText('so the page copied it.').waitFor();
     const url = new URL(await page.evaluate(() => window.opened[0]));
     assert.equal(url.searchParams.has('pack'), false);
     const copied = await page.evaluate(() => navigator.clipboard.readText());
@@ -215,7 +215,7 @@ test('leaving asks first while edits are unsent, including edits made after a se
     await fillGermany(page);
     assert.equal(await leaving(), true);
     await page.click('button:has-text("Submit on GitHub")');
-    await page.getByText('The issue form opened in a new tab.').waitFor();
+    await page.locator('.result').getByText('The issue form opened in a new tab.').waitFor();
     assert.equal(await leaving(), false);
     await page.locator('[data-step] textarea.title').first().fill('Anmeldung beim Standesamt, schriftlich');
     assert.equal(await leaving(), true);
