@@ -1082,9 +1082,9 @@ async function builtPagePaths() {
 }
 
 /* The pages for the people given their link rather than for search: the
-   tester feedback page, Polish only. Written out for the reason SITE_ORIGIN
+   tester feedback page, in both languages. Written out for the reason SITE_ORIGIN
    is; UNLISTED_PAGES in src/lib/site.ts is the other side. */
-const UNLISTED = ["/pl/feedback/"];
+const UNLISTED = ["/pl/feedback/", "/en/feedback/"];
 
 /** Rewrites build/ into one flavour or the other, with the same script
     `npm run build` ends on. The script is deterministic, so flipping back
