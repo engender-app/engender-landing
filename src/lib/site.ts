@@ -104,12 +104,11 @@ export type GuideChapter = (typeof GUIDE_CHAPTERS)[number];
     place that enumerates them. */
 export type Page = 'landing' | 'privacy' | 'packs' | 'feedback' | `guide-${GuideChapter}`;
 
-/** The languages a page exists in. The feedback page is Polish only: it is
-    for the people in the Google Play closed test, who are recruited in
-    Polish, so it has no English twin, no alternates and no language control
-    that could lead to one. */
-export function localesOf(page: Page): readonly Locale[] {
-  return page === 'feedback' ? ['pl'] : LOCALES;
+/** The languages a page exists in: both, for every page. The feedback page
+    is for the people in the Google Play closed test and is unlisted, but it
+    has an English twin so testers who read English can answer in it. */
+export function localesOf(_page: Page): readonly Locale[] {
+  return LOCALES;
 }
 
 /** Pages that are for the people given their link rather than for search:
@@ -184,10 +183,8 @@ export function defaultPathFor(page: Page): string {
     page - eleven near-identical `meta` entries would just be those chapter
     descriptions copied a second time. */
 export function metaDescriptionFor(locale: Locale, page: Page): string {
-  /* Polish only, so its strings are only in the Polish catalogue. */
-  if (page === 'feedback') return messages.pl.meta.feedback.description;
   const m = messages[locale];
-  if (page === 'landing' || page === 'privacy' || page === 'packs') return m.meta[page].description;
+  if (page === 'landing' || page === 'privacy' || page === 'packs' || page === 'feedback') return m.meta[page].description;
   return m.guide.chapters[page.slice('guide-'.length) as GuideChapter].description;
 }
 

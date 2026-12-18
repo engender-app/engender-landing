@@ -1,7 +1,7 @@
 <script lang="ts">
   /* The feedback page: a short survey for the people in the app's Google
      Play closed test, sent as an e-mail from their own mail app. Polish
-     only, unlisted (`localesOf` and `UNLISTED_PAGES` in site.ts).
+     and English, unlisted (`UNLISTED_PAGES` in site.ts).
 
      The packs page's look, reused rather than reinvented: its masthead with
      the flag sun, section heads on the stripe rule, its fields, chips and
@@ -17,10 +17,11 @@
   import FlagSun from '$lib/FlagSun.svelte';
   import StripeRule from '$lib/StripeRule.svelte';
   import Mark from '$lib/Mark.svelte';
-  import { messages } from '$lib/site';
+  import { messages, type Locale } from '$lib/site';
   import { SUPPORT_ADDRESS, mailtoUrl } from '$lib/packs/editor';
 
-  const f = messages.pl.feedbackPage;
+  let { locale }: { locale: Locale } = $props();
+  const f = $derived(messages[locale].feedbackPage);
   const fill = (text: string, values: Record<string, string>) =>
     text.replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
   /** Copy binds short words to the next one with a no-break space; a mail
@@ -205,7 +206,7 @@
   }
 
   /** The fallback sentence around its inline copy button. */
-  const [fallbackBefore, fallbackAfter] = fill(f.sentFallback, { address: SUPPORT_ADDRESS }).split('{copy}');
+  const fallbackParts = $derived(fill(f.sentFallback, { address: SUPPORT_ADDRESS }).split('{copy}'));
 </script>
 
 {#snippet single(key: Single, label: string, options: readonly string[], hint?: string)}
@@ -234,7 +235,7 @@
   </div>
 {/snippet}
 
-<PageShell locale="pl" page="feedback" title={f.title}>
+<PageShell {locale} page="feedback" title={f.title}>
   <div class="masthead">
     <div class="sun-well" aria-hidden="true">
       <FlagSun placement="corner" size="clamp(150px, 26vw, 340px)" />
@@ -337,7 +338,7 @@
                nothing left to offer. Its own block toggles, so it is local. -->
           {#if !copied?.ok}
             <p transition:disclose>
-              {fallbackBefore}<button type="button" class="inline" onclick={copy}>{f.sentFallbackCopy}</button>{fallbackAfter}
+              {fallbackParts[0]}<button type="button" class="inline" onclick={copy}>{f.sentFallbackCopy}</button>{fallbackParts[1]}
             </p>
           {/if}
         </div>

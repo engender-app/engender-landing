@@ -1,7 +1,7 @@
 /* The tester feedback page, driven in the built site: answers go into a mail
    to the support address in the page's order with unanswered questions left
    out, an empty form is refused under the buttons, the copy fallback carries
-   the same text, and the page is Polish only and kept out of search. Run
+   the same text, and the page exists in both languages, linked to its twin and kept out of search. Run
    after a build (npm test does). */
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +14,7 @@ const tests = [];
 const test = (name, run) => tests.push({ name, run });
 
 /** A visitor whose mail links are recorded instead of followed. */
-async function visitor() {
+async function visitor(path = '/pl/feedback/') {
   const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
   await context.addInitScript(() => {
     window.clicked = [];
@@ -28,7 +28,7 @@ async function visitor() {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
-  await page.goto(base + '/pl/feedback/');
+  await page.goto(base + path);
   return { context, page, errors };
 }
 
@@ -112,24 +112,90 @@ test('An empty form is refused with a line under the buttons, which goes with th
   }
 });
 
-test('The page is Polish only: no English alternate, no language switch, noindex, not in llms.txt', async () => {
-  const { context, page } = await visitor();
+const EXPECTED_BODY_EN = [
+  "How long have you been using the app?",
+  'A few days',
+  '',
+  'How often do you open the app?',
+  'Every day',
+  '',
+  'What do you do most in the app?',
+  'Add entries, Look back',
+  '',
+  "What doesn't work, gets in the way or is unclear?",
+  'The screen was blank after unlocking.\nSecond line.',
+  '',
+  'How would you rate engender?',
+  '4',
+  '',
+  'Phone and Android version',
+  'Pixel 7, Android 15',
+].join('\n');
+
+test('English: the mail carries the English subject and questions in page order', async () => {
+  const { context, page, errors } = await visitor('/en/feedback/');
   try {
-    assert.equal(await page.locator('html').getAttribute('lang'), 'pl');
-    // Production keeps it too; tests/site.test.mjs checks that flavour.
-    assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex');
-    assert.equal(await page.locator('link[hreflang]').count(), 0);
-    assert.equal(await page.locator('meta[property="og:locale:alternate"]').count(), 0);
-    assert.equal(await page.locator('.language-control').count(), 0);
-    assert.equal(await page.locator('a[href*="/en/"]').count(), 0, 'a link leads to the English site');
-    const english = await fetch(`${base}/en/feedback/`);
-    assert.equal(english.status, 404);
-    const llms = await (await fetch(`${base}/llms.txt`)).text();
-    assert.ok(!llms.includes('/feedback/'), 'llms.txt lists the feedback page');
-    assert.equal((await fetch(`${base}/pl/feedback/index.md`)).status, 404);
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+    await page.click('button.chip:has-text("A few days")');
+    await page.click('button.chip:text-is("Look back")');
+    await page.click('button.chip:has-text("Add entries")');
+    await page.fill('#feedback-bad', 'The screen was blank after unlocking.\nSecond line.');
+    await page.fill('#feedback-good', '   ');
+    await page.click('button.chip:text-is("4")');
+    await page.click('button.chip:text-is("Every day")');
+    await page.fill('#feedback-phone', 'Pixel 7, Android 15');
+    await page.click('button:has-text("Send by email")');
+    await page.waitForFunction(() => window.clicked.some(({ href }) => href.startsWith('mailto:')));
+    const [click] = await page.evaluate(() => window.clicked);
+    const mail = new URL(click.href);
+    assert.equal(mail.pathname, 'help@engender.app');
+    assert.equal(mail.searchParams.get('subject'), 'engender test feedback');
+    assert.equal(mail.searchParams.get('body'), EXPECTED_BODY_EN);
+    assert.deepEqual(errors, []);
   } finally {
     await context.close();
   }
+});
+
+test('English: an empty form is refused in English', async () => {
+  const { context, page } = await visitor('/en/feedback/');
+  try {
+    await page.click('button:has-text("Send by email")');
+    await page.locator('.problem').getByText('The form is empty. Answer at least one question.').waitFor();
+    assert.deepEqual(await page.evaluate(() => window.clicked), []);
+  } finally {
+    await context.close();
+  }
+});
+
+test('Both languages: hreflang and the language switch point at each other, noindex, not in llms.txt', async () => {
+  for (const [here, there, lang, other] of [
+    ['/pl/feedback/', '/en/feedback/', 'pl', 'en'],
+    ['/en/feedback/', '/pl/feedback/', 'en', 'pl'],
+  ]) {
+    const { context, page } = await visitor(here);
+    try {
+      assert.equal(await page.locator('html').getAttribute('lang'), lang);
+      assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex');
+      const alternates = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((nodes) =>
+        Object.fromEntries(nodes.map((n) => [n.getAttribute('hreflang'), new URL(n.href).pathname])),
+      );
+      assert.equal(alternates[lang], here);
+      assert.equal(alternates[other], there);
+      assert.ok(
+        (await page.locator(`.language-control a[href$="${there}"]`).count()) > 0,
+        `${here} has no language switch to ${there}`,
+      );
+      assert.equal((await fetch(base + there)).status, 200);
+      assert.equal((await fetch(`${base}${here}index.md`)).status, 404);
+    } finally {
+      await context.close();
+    }
+  }
+  const llms = await (await fetch(`${base}/llms.txt`)).text();
+  assert.ok(!llms.includes('/feedback/'), 'llms.txt lists the feedback page');
+  const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+  assert.ok(!sitemap.includes('/feedback/'), 'the sitemap lists the feedback page');
 });
 
 for (const { name, run } of tests) {

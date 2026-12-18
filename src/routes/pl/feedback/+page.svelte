@@ -2,4 +2,4 @@
   import FeedbackPage from '$lib/FeedbackPage.svelte';
 </script>
 
-<FeedbackPage />
+<FeedbackPage locale="pl" />

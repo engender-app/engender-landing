@@ -16,6 +16,9 @@
     },
     "packs": {
       "description": "Write or update a country pack for engender's Transition steps, then send it on GitHub or by email."
+    },
+    "feedback": {
+      "description": "A few questions for the people in the engender closed test on Google Play. Your answers go by email to Alicja."
     }
   },
   "hero": {
@@ -380,6 +383,91 @@
     "emailAgain": "Open the email again"
   },
 
+  "feedbackPage": {
+    "title": "How's the testing going?",
+    "intro": "Thanks for testing engender. These questions take a couple of minutes, and your answers come to me by email. You can send more than once, for example after the first day and after two weeks.",
+    "usage": "How you use it",
+    "howLong": "How long have you been using the app?",
+    "howLongOptions": [
+      "First day",
+      "A few days",
+      "A week or more",
+      "I've stopped using it"
+    ],
+    "often": "How often do you open the app?",
+    "oftenOptions": [
+      "Every day",
+      "A few times a week",
+      "Less often"
+    ],
+    "mostly": "What do you do most in the app?",
+    "mostlyHint": "You can pick several.",
+    "mostlyOptions": [
+      "Add entries",
+      "Browse the Journal",
+      "Look back",
+      "Transition",
+      "Voice",
+      "Photos",
+      "Settings, lock, backups",
+      "Something else"
+    ],
+    "crashed": "Has the app frozen or closed by itself?",
+    "crashedOptions": [
+      "No",
+      "Once",
+      "Several times"
+    ],
+    "remarks": "Your thoughts",
+    "start": "Was anything hard to find or understand at first?",
+    "good": "What works well?",
+    "bad": "What doesn't work, gets in the way or is unclear?",
+    "badHint": "If something broke, describe what happened just before.",
+    "missing": "What's missing for you?",
+    "easy": "Is it easy to find your way around?",
+    "easyOptions": [
+      "Yes",
+      "Mostly",
+      "Not really",
+      "No"
+    ],
+    "speed": "Does it run smoothly?",
+    "speedOptions": [
+      "Yes",
+      "Sometimes it stutters",
+      "It's slow"
+    ],
+    "rating": "How would you rate engender?",
+    "ratingHint": "1 is poor, 5 is great.",
+    "ratingOptions": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "recommend": "Would you recommend engender to others?",
+    "recommendOptions": [
+      "Yes",
+      "Maybe",
+      "No"
+    ],
+    "phone": "Phone and Android version",
+    "phoneHint": "For example Pixel 7, Android 15.",
+    "send": "Send",
+    "sendIntro": "Your mail app will open with the message ready to send to {address}.",
+    "sendAction": "Send by email",
+    "copyAction": "Copy the text",
+    "empty": "The form is empty. Answer at least one question.",
+    "sent": "The message should be open in your mail app now.",
+    "sentAgain": "Open it again",
+    "sentFallback": "If it didn't open or the text is cut off, {copy} and paste it into a message to {address}.",
+    "sentFallbackCopy": "copy the text",
+    "copied": "The text is on your clipboard. Paste it into a message to {address}.",
+    "copyFailed": "Copying didn't work. Select the text below and copy it.",
+    "copyLabel": "Message text",
+    "emailSubject": "engender test feedback"
+  },
   "guide": {
     "sidebarLabel": "Chapters",
     "hubLabels": {
