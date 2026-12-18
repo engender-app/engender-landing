@@ -16,6 +16,9 @@
     },
     "packs": {
       "description": "Napisz albo popraw kroki prawne swojego kraju w Krokach tranzycji engender i wyślij je przez GitHub albo mailem."
+    },
+    "feedback": {
+      "description": "Kilka pytań dla osób z zamkniętego testu engender w Google Play. Odpowiedzi trafiają e-mailem do Alicji."
     }
   },
   "hero": {
@@ -382,6 +385,51 @@
       "steps": "kroki"
     },
     "emailAgain": "Otwórz wiadomość jeszcze raz"
+  },
+
+  "feedbackPage": {
+    "title": "Jak ci się testuje?",
+    "intro": "Dzięki, że testujesz engender. Odpowiedzi zajmą parę minut i trafią e-mailem do Alicji. Możesz pisać więcej niż raz, na przykład po pierwszym dniu i po dwóch tygodniach.",
+    "usage": "Jak korzystasz",
+    "howLong": "Jak długo korzystasz z aplikacji?",
+    "howLongOptions": [
+      "Pierwszy dzień",
+      "Kilka dni",
+      "Tydzień lub dłużej",
+      "Już nie korzystam"
+    ],
+    "mostly": "Co najczęściej robisz w aplikacji?",
+    "mostlyHint": "Możesz wybrać kilka.",
+    "mostlyOptions": [
+      "Dodaję wpisy",
+      "Przeglądam dziennik",
+      "Statystyki",
+      "Tranzycja",
+      "Głos",
+      "Zdjęcia",
+      "Ustawienia, blokada, kopie zapasowe",
+      "Coś innego"
+    ],
+    "remarks": "Twoje uwagi",
+    "good": "Co działa dobrze?",
+    "bad": "Co nie działa, przeszkadza albo jest niejasne?",
+    "badHint": "Jeśli coś się zepsuło, opisz, co działo się tuż przed tym.",
+    "missing": "Czego ci brakuje?",
+    "phone": "Telefon i wersja Androida",
+    "phoneHint": "Na przykład Pixel 7, Android 15.",
+    "send": "Wyślij",
+    "sendIntro": "Otworzy się aplikacja pocztowa z gotową wiadomością do {address}.",
+    "sendAction": "Wyślij e-mailem",
+    "copyAction": "Skopiuj treść",
+    "empty": "Formularz jest pusty. Odpowiedz choć na jedno pytanie.",
+    "sent": "Wiadomość powinna być już otwarta w aplikacji pocztowej.",
+    "sentAgain": "Otwórz ją jeszcze raz",
+    "sentFallback": "Jeśli się nie otworzyła albo tekst jest ucięty, {copy} i wklej ją w wiadomości do {address}.",
+    "sentFallbackCopy": "skopiuj treść",
+    "copied": "Treść jest w schowku. Wklej ją w wiadomości do {address}.",
+    "copyFailed": "Nie udało się skopiować. Zaznacz treść poniżej i skopiuj ją.",
+    "copyLabel": "Treść wiadomości",
+    "emailSubject": "Opinia z testów engender"
   },
 
   "guide": {

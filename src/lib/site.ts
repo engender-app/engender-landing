@@ -91,17 +91,36 @@ export const GUIDE_CHAPTERS = [
 ] as const;
 export type GuideChapter = (typeof GUIDE_CHAPTERS)[number];
 
-/** The pages that exist in both languages. Each one is a location a person can
-    be sent to and a search engine can index, which is why the language control
-    switches page-for-page rather than dropping a reader who is halfway through
-    the privacy page back onto the landing page in their other language.
+/** The site's pages. All but one exist in both languages, and each of those
+    is a location a person can be sent to and a search engine can index, which
+    is why the language control switches page-for-page rather than dropping a
+    reader who is halfway through the privacy page back onto the landing page
+    in their other language. `localesOf` names the exception.
 
     A union rather than a `LOCALES`-style array, because nothing iterates the
     pages: routes are files on disk and the sitemap is generated from the built
     directory. Guide chapters are a template literal on `GuideChapter` rather
     than eleven names spelled out here, so the chapter list stays the one
     place that enumerates them. */
-export type Page = 'landing' | 'privacy' | 'packs' | `guide-${GuideChapter}`;
+export type Page = 'landing' | 'privacy' | 'packs' | 'feedback' | `guide-${GuideChapter}`;
+
+/** The languages a page exists in. The feedback page is Polish only: it is
+    for the people in the Google Play closed test, who are recruited in
+    Polish, so it has no English twin, no alternates and no language control
+    that could lead to one. */
+export function localesOf(page: Page): readonly Locale[] {
+  return page === 'feedback' ? ['pl'] : LOCALES;
+}
+
+/** Pages that are for the people given their link rather than for search:
+    every build keeps a noindex in them, the sitemap and llms.txt leave them
+    out, and they get no markdown copy. The feedback page is the only one, a
+    form for testers that answers no question a search could ask. */
+export const UNLISTED_PAGES: readonly Page[] = ['feedback'];
+
+/** The unlisted pages as the origin-relative paths the build scripts see. */
+export const unlistedPaths = (): string[] =>
+  UNLISTED_PAGES.flatMap((page) => localesOf(page).map((locale) => pathFor(locale, page)));
 
 /** A guide chapter's own `Page`, for the sidebar and the route components -
     both build a chapter's URL and neither should spell out the `guide-`
@@ -165,6 +184,8 @@ export function defaultPathFor(page: Page): string {
     page - eleven near-identical `meta` entries would just be those chapter
     descriptions copied a second time. */
 export function metaDescriptionFor(locale: Locale, page: Page): string {
+  /* Polish only, so its strings are only in the Polish catalogue. */
+  if (page === 'feedback') return messages.pl.meta.feedback.description;
   const m = messages[locale];
   if (page === 'landing' || page === 'privacy' || page === 'packs') return m.meta[page].description;
   return m.guide.chapters[page.slice('guide-'.length) as GuideChapter].description;
@@ -205,8 +226,10 @@ export function socialTags(preview: {
   url: string;
   title: string;
   description: string;
+  /** False for a page with no twin in the other language. */
+  translated?: boolean;
 }): Record<string, string> {
-  return {
+  const tags: Record<string, string> = {
     'og:type': 'website',
     'og:site_name': messages[preview.locale].pageTitle,
     'og:title': preview.title,
@@ -219,6 +242,8 @@ export function socialTags(preview: {
     'og:image:height': String(SOCIAL_CARD.height),
     'og:image:alt': messages[preview.locale].meta.cardAlt,
   };
+  if (preview.translated === false) delete tags['og:locale:alternate'];
+  return tags;
 }
 
 /** What the site says about itself and the app, as the one JSON-LD block a
