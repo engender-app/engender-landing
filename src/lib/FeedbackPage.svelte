@@ -29,14 +29,13 @@
 
   /** The one-answer questions, by key; a second press on the chosen chip
       clears it, since every question is optional. */
-  type Single = 'howLong' | 'crashed' | 'rating' | 'recommend';
-  let picked = $state<Record<Single, string>>({ howLong: '', crashed: '', rating: '', recommend: '' });
+  type Single = 'howLong' | 'often' | 'crashed' | 'easy' | 'speed' | 'rating' | 'recommend';
+  let picked = $state<Record<Single, string>>({ howLong: '', often: '', crashed: '', easy: '', speed: '', rating: '', recommend: '' });
   let mostly = $state<string[]>([]);
   let start = $state('');
   let good = $state('');
   let bad = $state('');
   let missing = $state('');
-  let other = $state('');
   let phone = $state('');
 
   function toggle(option: string) {
@@ -49,15 +48,17 @@
   const message = $derived(
     [
       [f.howLong, picked.howLong],
+      [f.often, picked.often],
       [f.mostly, f.mostlyOptions.filter((option) => mostly.includes(option)).join(', ')],
       [f.crashed, picked.crashed],
       [f.start, start.trim()],
       [f.good, good.trim()],
       [f.bad, bad.trim()],
       [f.missing, missing.trim()],
+      [f.easy, picked.easy],
+      [f.speed, picked.speed],
       [f.rating, picked.rating],
       [f.recommend, picked.recommend],
-      [f.other, other.trim()],
       [f.phone, phone.trim()],
     ]
       .filter(([, answer]) => answer)
@@ -254,6 +255,7 @@
       </div>
 
       {@render single('howLong', f.howLong, f.howLongOptions)}
+      {@render single('often', f.often, f.oftenOptions)}
 
       <div class="field">
         <span class="label" id="mostly">{f.mostly}</span>
@@ -297,9 +299,10 @@
         </div>
       </div>
 
+      {@render single('easy', f.easy, f.easyOptions)}
+      {@render single('speed', f.speed, f.speedOptions)}
       {@render single('rating', f.rating, f.ratingOptions, f.ratingHint)}
       {@render single('recommend', f.recommend, f.recommendOptions)}
-      {@render open('feedback-other', f.other, () => other, (v) => (other = v))}
 
       <div class="field phone">
         <label class="label" for="feedback-phone">{f.phone}</label>

@@ -36,6 +36,9 @@ const EXPECTED_BODY = [
   'Jak długo korzystasz z aplikacji?',
   'Kilka dni',
   '',
+  'Jak często zaglądasz do aplikacji?',
+  'Codziennie',
+  '',
   'Co najczęściej robisz w aplikacji?',
   'Dodaję wpisy, Statystyki',
   '',
@@ -44,9 +47,6 @@ const EXPECTED_BODY = [
   '',
   'Jak oceniasz engender?',
   '4',
-  '',
-  'Coś jeszcze?',
-  'Dzięki!',
   '',
   'Telefon i wersja Androida',
   'Pixel 7, Android 15',
@@ -60,7 +60,7 @@ async function fillSome(page) {
   await page.fill('#feedback-bad', 'Po odblokowaniu ekran był pusty.\nDruga linia.');
   await page.fill('#feedback-good', '   ');
   await page.click('button.chip:text-is("4")');
-  await page.fill('#feedback-other', 'Dzięki!');
+  await page.click('button.chip:text-is("Codziennie")');
   await page.fill('#feedback-phone', 'Pixel 7, Android 15');
 }
 
