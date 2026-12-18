@@ -5,7 +5,7 @@ zestaw kroków prawnych (zadanie 06 przejścia w repozytorium Dziennika). Cytaty
 publikowany, reszta opisuje źródła. Katalog trzyma te teksty w `packsPage`.
 
 **Źródła.** Jak w `content/en/packs.md`. Ekran w aplikacji nazywa się od
-1.5.0 „Kroki tranzycji”. Formularz zgłoszenia na GitHubie jest po angielsku,
+1.5.1 „Kroki tranzycji”. Formularz zgłoszenia na GitHubie jest po angielsku,
 a jego pole nazywa się „Pack file”.
 
 ## Nagłówek

@@ -9,7 +9,7 @@ carries these strings under `packsPage`.
 "Contributing a pack"), its `TRANSLATING.md` ("Country packs") and the
 `roadmap-pack` issue form, whose one field is labelled "Pack file". The
 support address is `help@engender.app`, as the Journal's problem report names
-it. The screen is "Transition steps" from 1.5.0.
+it. The screen is "Transition steps" from 1.5.1.
 
 ## Masthead
 
