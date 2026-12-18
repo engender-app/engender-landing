@@ -152,7 +152,9 @@ jobs:
             echo "robots.txt names no sitemap, so this is a preview build. Use npm run build:production."
             exit 1
           }
-          ! grep -rq 'name="robots" content="noindex"' build || {
+          # pl/feedback is UNLISTED_PAGES in src/lib/site.ts: its noindex is
+          # meant to ship. Any other page carrying one means a preview build.
+          ! grep -rq --exclude-dir=feedback 'name="robots" content="noindex"' build || {
             echo "a built page carries a robots noindex, so this is a preview build."
             exit 1
           }
