@@ -14,12 +14,16 @@
    both flavours; the sitemap generated from the built pages, and the pages
    themselves, are what differ.
 
+   An unlisted page (`UNLISTED_PAGES` in src/lib/site.ts) keeps its noindex
+   in production as well and stays out of the sitemap: it is for the people
+   given its link.
+
    Everything is derived from the build directory and SITE_ORIGIN, so running
    the script again in the other flavour rewrites cleanly. The tests flip a
    single build both ways and rely on that. */
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { INDEXNOW_KEY, SITE_ORIGIN } from '../src/lib/site.ts';
+import { INDEXNOW_KEY, SITE_ORIGIN, unlistedPaths } from '../src/lib/site.ts';
 
 const production = process.env.SITE_ENV === 'production';
 const buildDirectory = fileURLToPath(new URL('../build', import.meta.url));
@@ -34,11 +38,13 @@ const pages = (await readdir(buildDirectory, { recursive: true }))
   .filter((entry) => !entry.split('/').includes('_app'))
   .map((entry) => '/' + entry.slice(0, -'index.html'.length))
   .sort();
+const unlisted = new Set(unlistedPaths());
+const listed = pages.filter((path) => !unlisted.has(path));
 
 for (const path of pages) {
   const file = `${buildDirectory}${path}index.html`;
   const html = await readFile(file, 'utf8');
-  const flavoured = production
+  const flavoured = production && !unlisted.has(path)
     ? html.replace(`<head>${NOINDEX}`, '<head>')
     : html.includes(NOINDEX)
       ? html
@@ -90,7 +96,7 @@ if (production) {
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...pages.map((path) => `  <url><loc>${SITE_ORIGIN}${path}</loc></url>`),
+    ...listed.map((path) => `  <url><loc>${SITE_ORIGIN}${path}</loc></url>`),
     '</urlset>',
     '',
   ].join('\n');
@@ -103,6 +109,6 @@ if (production) {
 
 console.log(
   production
-    ? `crawl policy: production, ${pages.length} pages in the sitemap`
+    ? `crawl policy: production, ${listed.length} pages in the sitemap, noindex on ${unlisted.size} unlisted`
     : `crawl policy: preview, noindex on ${pages.length} pages, no sitemap`,
 );

@@ -23,6 +23,7 @@ import {
   metaDescriptionFor,
   pathFor,
   guidePage,
+  unlistedPaths,
 } from '../src/lib/site.ts';
 
 const buildDirectory = fileURLToPath(new URL('../build', import.meta.url));
@@ -158,8 +159,9 @@ const pages = (await readdir(buildDirectory, { recursive: true }))
   .filter((entry) => entry.split('/').pop() === 'index.html')
   .filter((entry) => !entry.split('/').includes('_app'))
   .map((entry) => '/' + entry.slice(0, -'index.html'.length))
-  /* The gateway is a name and two language links, which is not a page. */
-  .filter((path) => path !== '/')
+  /* The gateway is a name and two language links, which is not a page, and
+     an unlisted page is not for assistants to read out. */
+  .filter((path) => path !== '/' && !unlistedPaths().includes(path))
   .sort();
 
 for (const path of pages) {

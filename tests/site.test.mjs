@@ -1081,6 +1081,11 @@ async function builtPagePaths() {
     .sort();
 }
 
+/* The pages for the people given their link rather than for search: the
+   tester feedback page, Polish only. Written out for the reason SITE_ORIGIN
+   is; UNLISTED_PAGES in src/lib/site.ts is the other side. */
+const UNLISTED = ["/pl/feedback/"];
+
 /** Rewrites build/ into one flavour or the other, with the same script
     `npm run build` ends on. The script is deterministic, so flipping back
     restores exactly what the build produced. */
@@ -1140,8 +1145,13 @@ test("a production build is indexable, sitemap and robots in agreement", async (
     crawlPolicy("production");
 
     // The worse direction of the two: production carrying the exclusion.
+    // Only an unlisted page keeps it, and that one must.
     for (const path of await builtPagePaths()) {
       const { body } = await fetchText(path);
+      if (UNLISTED.includes(path)) {
+        assert.ok(body.includes(NOINDEX), `${path} is unlisted but lost its noindex in production`);
+        continue;
+      }
       assert.ok(
         !/noindex/.test(body),
         `${path} carried a noindex into production`,
@@ -1184,11 +1194,13 @@ test("a production build is indexable, sitemap and robots in agreement", async (
       .map(([, url]) => url)
       .sort();
 
-    // Exactly the pages the built site has, on the production origin,
-    // and never with a language missing.
+    // Exactly the pages the built site has but the unlisted ones, on the
+    // production origin, and never with a language missing.
     assert.deepEqual(
       listed,
-      (await builtPagePaths()).map((path) => SITE_ORIGIN + path),
+      (await builtPagePaths())
+        .filter((path) => !UNLISTED.includes(path))
+        .map((path) => SITE_ORIGIN + path),
     );
     for (const locale of ["en", "pl"]) {
       assert.ok(
@@ -2435,7 +2447,11 @@ test("every page has a markdown copy that says what the page says, and llms.txt 
     assert.equal(llms.status, 200, "no llms.txt");
     assert.ok(llms.body.startsWith(`# ${SITE_NAME.en}\n`), "llms.txt does not open with the name");
 
-    const pages = (await builtPagePaths()).filter((path) => path !== "/");
+    for (const path of UNLISTED) {
+      assert.equal((await fetchText(`${path}index.md`)).status, 404, `${path} is unlisted but has a markdown copy`);
+      assert.ok(!llms.body.includes(path), `llms.txt lists the unlisted ${path}`);
+    }
+    const pages = (await builtPagePaths()).filter((path) => path !== "/" && !UNLISTED.includes(path));
     for (const path of pages) {
       await page.goto(base + path);
       const heading = (await page.locator("h1").first().textContent()).trim();

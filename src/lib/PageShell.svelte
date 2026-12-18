@@ -11,7 +11,9 @@
     LOCALES,
     SITE_ORIGIN,
     SOURCE_URL,
+    UNLISTED_PAGES,
     defaultPathFor,
+    localesOf,
     messages,
     metaDescriptionFor,
     pathFor,
@@ -31,6 +33,10 @@
   const m = $derived(messages[locale]);
   const canonical = $derived(SITE_ORIGIN + pathFor(locale, page));
   const description = $derived(metaDescriptionFor(locale, page));
+  /* A page in one language has no alternates and no language control: the
+     other language's link would be a 404. */
+  const translated = $derived(localesOf(page).length > 1);
+  const listed = $derived(!UNLISTED_PAGES.includes(page));
 
   /* The scroll reveals for browsers that cannot scrub them in CSS. It decides
      for itself whether there is anything to do, and returns the teardown.
@@ -99,20 +105,24 @@
   <!-- The same page as markdown, for assistants that fetch a page to answer
        a question: about a fifth of the bytes and none of the motif.
        scripts/markdown-copies.mjs writes it from this page's built HTML. -->
-  <link rel="alternate" type="text/markdown" href={`${canonical}index.md`} />
-  {#each LOCALES as alternate (alternate)}
-    <link rel="alternate" hreflang={alternate} href={SITE_ORIGIN + pathFor(alternate, page)} />
-  {/each}
-  <!-- `defaultPathFor` explains why this is the English page rather than a
-       language gateway for every page: `/` asks a browser what it reads and
-       sends it on, and what it detects is a language, not a page. Ticket 07
-       revisited that and kept it. A per-page gateway would be a second
-       redirect for every page the site grows, and pointing a reader who
-       asked for the privacy page at `/` would answer them with the landing
-       page in a language they never picked. -->
-  <link rel="alternate" hreflang="x-default" href={SITE_ORIGIN + defaultPathFor(page)} />
+  {#if listed}
+    <link rel="alternate" type="text/markdown" href={`${canonical}index.md`} />
+  {/if}
+  {#if translated}
+    {#each LOCALES as alternate (alternate)}
+      <link rel="alternate" hreflang={alternate} href={SITE_ORIGIN + pathFor(alternate, page)} />
+    {/each}
+    <!-- `defaultPathFor` explains why this is the English page rather than a
+         language gateway for every page: `/` asks a browser what it reads and
+         sends it on, and what it detects is a language, not a page. Ticket 07
+         revisited that and kept it. A per-page gateway would be a second
+         redirect for every page the site grows, and pointing a reader who
+         asked for the privacy page at `/` would answer them with the landing
+         page in a language they never picked. -->
+    <link rel="alternate" hreflang="x-default" href={SITE_ORIGIN + defaultPathFor(page)} />
+  {/if}
 
-  {#each Object.entries(socialTags({ locale, url: canonical, title, description })) as [property, content] (property)}
+  {#each Object.entries(socialTags({ locale, url: canonical, title, description, translated })) as [property, content] (property)}
     <meta {property} {content} />
   {/each}
   <!-- The one tag outside the Open Graph vocabulary, and it asks for a
@@ -192,33 +202,35 @@
 
   <span class="bar-spacer" aria-hidden="true"></span>
 
-  <nav class="control language-control" aria-label={m.languageLabel} data-locale={locale}>
-    <span class="control-label">{m.languageLabel}</span>
-    <div class="switch" role="group" aria-label={m.languageLabel}>
-      {#each LOCALES as option (option)}
-        <!-- The other language of this page, not of the site: somebody halfway
-             down the privacy page who switches language wants the privacy page.
+  {#if translated}
+    <nav class="control language-control" aria-label={m.languageLabel} data-locale={locale}>
+      <span class="control-label">{m.languageLabel}</span>
+      <div class="switch" role="group" aria-label={m.languageLabel}>
+        {#each LOCALES as option (option)}
+          <!-- The other language of this page, not of the site: somebody halfway
+               down the privacy page who switches language wants the privacy page.
 
-             data-sveltekit-reload because each language is its own document:
-             the language of a page is in its `<html lang>`, written when the
-             file was generated, and a client-side navigation would swap the
-             text while leaving that attribute - and so a screen reader's
-             pronunciation - on the language the person just left. -->
-        <a
-          class="switch-option"
-          href={pathFor(option, page)}
-          hreflang={option}
-          lang={option}
-          data-sveltekit-reload
-          aria-current={option === locale ? 'page' : undefined}
-          onclick={() => remember(option)}
-        >
-          {messages[option].languageName}
-        </a>
-      {/each}
-      <span class="switch-thumb" aria-hidden="true"></span>
-    </div>
-  </nav>
+               data-sveltekit-reload because each language is its own document:
+               the language of a page is in its `<html lang>`, written when the
+               file was generated, and a client-side navigation would swap the
+               text while leaving that attribute - and so a screen reader's
+               pronunciation - on the language the person just left. -->
+          <a
+            class="switch-option"
+            href={pathFor(option, page)}
+            hreflang={option}
+            lang={option}
+            data-sveltekit-reload
+            aria-current={option === locale ? 'page' : undefined}
+            onclick={() => remember(option)}
+          >
+            {messages[option].languageName}
+          </a>
+        {/each}
+        <span class="switch-thumb" aria-hidden="true"></span>
+      </div>
+    </nav>
+  {/if}
 
   <ThemeControl {locale} />
 </footer>
