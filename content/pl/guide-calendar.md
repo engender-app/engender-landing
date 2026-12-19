@@ -13,7 +13,7 @@ nad cytatem mówi, czy wolno go opublikować (docs/adr/0001).
 zapisów; tekst mówi „karta Dziennik”, gdzie chodzi o kartę.
 
 **Źródła i decyzje** są te same co w `content/en/guide-calendar.md`, łącznie
-z mapą ciała jako jednym suwakiem (ADR-0081).
+z mapą ciała jako jednym suwakiem.
 
 **Sprawdzone 2026-11-11.** Rozdział poniżej sprawdzono z gałęzią
 `functional-audit` aplikacji, czyli kandydatem na 1.0.0: z katalogami, ekranami

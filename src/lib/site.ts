@@ -10,7 +10,7 @@ import pl from '../../messages/pl.json' with { type: 'json' };
 export const SITE_ORIGIN = 'https://engender.app';
 
 /** The production Journal, which has an origin of its own and shares nothing
-    with this one (ADR-0019 in the Journal repository). A journal belongs to
+    with this one (ADR-002 in the Journal repository). A journal belongs to
     its origin, so this host does not change once people keep journals there.
 
     The trailing slash is deliberate and the whole URL is the point: Start
@@ -22,7 +22,7 @@ export const SITE_ORIGIN = 'https://engender.app';
 
 /** The Journal reads `?install` and offers to install itself: a browser only
     installs an app from its own origin, and this site is a different one
-    (ADR-0019 in the Journal repository). */
+    (ADR-002 in the Journal repository). */
 export const JOURNAL_INSTALL_URL = `${JOURNAL_URL}?install`;
 
 /** The public demo: the same app opened on an invented journal, on an origin

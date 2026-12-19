@@ -9,7 +9,7 @@ says whether it may be published (docs/adr/0001). The catalogue carries the
 rendered strings under `guide.chapters.privacy.sections`.
 
 **Sources.** The Journal's `docs/privacy-policy.en.md`, `SECURITY.md`, and the
-encryption decisions in ADR-0018, ADR-0020 and ADR-0007. The policy describes
+encryption decisions in ADR-004, ADR-004 and ADR-027. The policy describes
 the hosted web app, Android delivery, and files you choose to share. The
 chapter keeps those boundaries separate.
 

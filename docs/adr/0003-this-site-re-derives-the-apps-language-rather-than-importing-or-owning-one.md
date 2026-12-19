@@ -16,7 +16,7 @@ and those translations are written down in `DESIGN.md` as the site's own.
 ## Why
 
 **Why not import.** A shared package would be the obvious answer and it is ruled out
-by ADR-0019 in the Journal repository, which is why these two repositories exist
+by ADR-002 in the Journal repository, which is why these two repositories exist
 separately at all. The landing site is a static marketing page on managed hosting; the
 app is an offline-first journal that must never share an origin, a service worker or
 storage with it. A package the two both depend on is a build-time coupling between a

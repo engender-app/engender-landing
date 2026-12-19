@@ -20,7 +20,7 @@ the `/onboarding` entry), `CONTEXT.md` ("Setup", "Access mode") and
 (welcome, name, flag, gender preset, access mode, daily check-in, finish).
 `SCREENS.md` now lists nine: welcome, name, flag, scales, areas, lock,
 permissions, disguise, done. The daily check-in left setup when permissions took
-its place, and disguise became setup's last question (ADR-0079). This chapter
+its place, and disguise became setup's last question (ADR-013). This chapter
 follows `SCREENS.md`.
 
 **Skips.** `SCREENS.md` says every step but the last has a way straight into the

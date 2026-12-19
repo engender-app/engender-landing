@@ -107,7 +107,7 @@ Hard technical constraints, all of them load-bearing rather than preferences:
   `tests/policy.test.mjs` holds the line at the two things parsed before the
   policy arrives.
 - **This origin shares nothing with the Journal's.** No storage, no service
-  worker, no state handed over (ADR-0019 in the Journal repository). The two
+  worker, no state handed over (ADR-002 in the Journal repository). The two
   choices this origin remembers, language and theme, live in its own
   `localStorage` under its own keys and never travel.
 - **The page works without scripting**, in the visitor's system theme, and
@@ -180,7 +180,7 @@ their own life is something to be ashamed of. Name the controls, say they stay
 off until somebody turns them on, and leave the judgement to the person whose
 situation it is.
 
-**Colour never judges** (Journal ADR-0012). No red for a bad day, no green for a
+**Colour never judges** (Journal ADR-036). No red for a bad day, no green for a
 good one, no diverging ramp anywhere, and this holds for any chart, heat map or
 data figure this site ever draws.
 

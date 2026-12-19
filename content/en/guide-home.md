@@ -19,7 +19,7 @@ row", "Quick add", "Entry") and the English catalogue for on-screen labels
 **Today, not Home.** The ticket was written against an older app with a Home
 tab carrying a mood pick, a look-back teaser, milestones and recent entries.
 The Journal's phase 10 renamed the tabs Today, Journal, Look back and
-Transition (ADR-0072). The look-back teaser moved to Look back, recent entries
+Transition (ADR-046). The look-back teaser moved to Look back, recent entries
 live on Journal, and milestones reach Today as pinned rows or agenda items. The
 chapter follows `SCREENS.md` and the app's own tab name; the route stays
 `/guide/home/`.

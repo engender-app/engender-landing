@@ -500,7 +500,7 @@
   /* The splash is the site's door, and a door opens on a field: one solid
      band of the live flag's own colour, full bleed, with the entry and the
      claim set on it and the sun drawn on its corner. That is the app's
-     ADR-0075 taken at poster scale, and Alicja's instruction for this site
+     colour rule taken at poster scale, and Alicja's instruction for this site
      was to treat the whole thing as a header (2026-09-22) rather than to put
      the headword alone on it the way a door does.
 

@@ -34,7 +34,7 @@
    the palette strip, rules and marks. Putting body text on a raw stripe is
    the one way to break this palette.
 
-   And the app's colour budget, translated (ADR-0075 there, ADR-0003 here).
+   And the app's colour budget, translated (its colour rule there, ADR-0003 here).
    The app allows one field per screen, at the top, with blocks below it only
    where a value sits on one. A page eight acts long cannot take a rule
    written for a screen, so the site's rule is one field per *act*: the
@@ -164,7 +164,7 @@
 
 /* The splash's field, and what reads on it. The app opens every door on a
    solid band of the live flag's own colour with the screen's title on it
-   (its ADR-0075), and the splash is this site's door - Alicja, 2026-09-22:
+   (its colour rule), and the splash is this site's door - Alicja, 2026-09-22:
    "we treat it as a header basically". $lib/flags carries the eight bands,
    which of the two inks each one takes, and why nonbinary's is deepened.
 
@@ -358,7 +358,7 @@
      tier 3, a change inside one region: --dur-slow.
      tier 0, the authored moment and the ambient loop.
 
-     ADR-0078 there is the default this site now runs on as well: a change of
+     The app's motion rule is the default this site now runs on as well: a change of
      state moves, and a surface that sits still through a change has to say
      why in the ticket that owns it. */
   --dur-fast: 150ms;
@@ -719,7 +719,7 @@ a {
   /* The label meets the thumb on one frame, which is the app's rule for a
      segmented control: "the chosen label's colour now runs on the pill's
      duration, so the ink and the page-coloured label meet on one frame
-     instead" (ADR-0078). Here the label changes weight rather than colour,
+     instead" (the app's motion rule). Here the label changes weight rather than colour,
      and font-weight interpolates on a variable face. */
   transition: font-weight var(--dur-med) var(--ease-out);
 }
@@ -981,7 +981,7 @@ a {
        instead of the rise, so a row of frames and a column of prose do not
        arrive identically - and because the app's rule for a block is that it
        slides in from its own edge and clips, and never fades up from nothing
-       (ADR-0078). The 0.4 opacity this used to start at was exactly that
+       (the app's motion rule). The 0.4 opacity this used to start at was exactly that
        fade, so it is gone: a block is either uncovered or not yet drawn. */
     .wipe {
       animation: uncover 1ms linear both;

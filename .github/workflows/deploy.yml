@@ -4,7 +4,7 @@
 #
 # What this workflow can reach is the point of it. The Journal is a different
 # origin, on a different host, in a different repository, with credentials this
-# workflow has never seen (ADR-0019). The three secrets below open one shared
+# workflow has never seen (ADR-002). The three secrets below open one shared
 # hosting account, and the target directory inside that account is checked
 # before anything is uploaded, because the sites of other people's projects
 # live in neighbouring directories on it.

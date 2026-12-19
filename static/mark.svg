@@ -1,5 +1,5 @@
 <!-- The app's mark, copied from ../gender-diary/brand/mark/svg/trans-tile.svg
-     (ADR-0088 there). It is generated: the geometry lives in that repository's
+     (ADR-014 there). It is generated: the geometry lives in that repository's
      src/lib/components/mark.ts and its stripes are read from its palettes.css, so a
      change is made there and re-copied here, never edited in this file.
      Trans is the app's default palette and the one flag this site rests on

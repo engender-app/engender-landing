@@ -8,7 +8,7 @@ says whether it may be published (docs/adr/0001). The catalogue carries the
 rendered strings under `guide.chapters.settings.sections`.
 
 **Sources.** The Journal's `SCREENS.md` ("Settings" and "Notifications and
-quiet hours"), ADR-0036 as amended by ADR-0084, and the unprompted registry.
+quiet hours"), ADR-046 as amended by ADR-046, and the unprompted registry.
 The current screen has three sections: Appearance, Tracking, Privacy and data.
 
 **Rechecked 2026-11-11.** The chapter below was checked against the Journal's

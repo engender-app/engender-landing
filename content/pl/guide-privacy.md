@@ -9,7 +9,7 @@ notatki. Kursywą przed cytatem oznaczono, czy tekst może się ukazać
 `guide.chapters.privacy.sections`.
 
 **Źródła.** Polityka prywatności i `SECURITY.md` z repozytorium Journal oraz
-decyzje o szyfrowaniu: ADR-0018, ADR-0020 i ADR-0007. Polityka osobno opisuje
+decyzje o szyfrowaniu: ADR-004, ADR-004 i ADR-027. Polityka osobno opisuje
 aplikację webową, wydania na Androida i pliki udostępniane poza urządzenie.
 Ten rozdział zachowuje te granice.
 

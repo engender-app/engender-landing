@@ -138,7 +138,7 @@ The positioning line "A transition tracker with a journal at its heart" was deci
 
 "100% free" and "will never be able to" are in your brief. Neither phrase is on the page above. v12 bans "100 percent private" as security theatre and the same reasoning applies to a percentage on "free": "Free, for good", plus the reason the licence makes it so, is a stronger sentence than a number. "Unable" is written as "I cannot sell what I do not have" and "I never have it", which is the same claim with its mechanism attached.
 
-"Voice training" is not the app's word. The screen is practice plus benchmarks, and ADR-0059 tightly restricts what the pitch figure may say. The card says "Voice" and "practise".
+"Voice training" is not the app's word. The screen is practice plus benchmarks, and ADR-057 tightly restricts what the pitch figure may say. The card says "Voice" and "practise".
 
 ## Facts to fix or verify before shipping
 

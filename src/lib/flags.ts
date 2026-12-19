@@ -29,7 +29,7 @@ export interface Accent {
 
 /** The band of a flag the splash wears as its field, and what reads on it.
 
-    The app opens every door on one of these (its ADR-0075): the first inner
+    The app opens every door on one of these (its colour rule): the first inner
     band that is a colour and differs from the outermost, so no band is stolen
     from the sun and the field is never white or black. Two flags name their
     own against that arithmetic, both on Alicja's word against a render - the

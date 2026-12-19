@@ -16,13 +16,13 @@ and the italic marker above a blockquote says whether it may be published
 ("Recent entries", "Saved questions", "Starred").
 
 **Journal, not Calendar.** The tab was renamed in the Journal's phase 10
-(ADR-0072); the screen behind it still lives at `/calendar`, and so does this
+(ADR-046); the screen behind it still lives at `/calendar`, and so does this
 chapter's route. Starred entries are no longer a screen of their own: since
 phase 11 ticket 18 they are a filter on search, which is how the chapter
 describes them.
 
 **The body map is one slider.** The Journal's `body_map_hint` string still
-says "set dysphoria, euphoria, or both", but ADR-0081 made a region one value
+says "set dysphoria, euphoria, or both", but the app made a region one value
 on one dysphoria-euphoria scale with the midpoint meaning nothing said. The
 chapter follows the ADR.
 

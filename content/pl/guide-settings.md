@@ -8,7 +8,7 @@ notatki. Kursywą przed cytatem oznaczono, czy tekst może się ukazać
 `guide.chapters.settings.sections`.
 
 **Źródła.** `SCREENS.md` aplikacji, części „Settings” i „Notifications and
-quiet hours”, ADR-0036 z poprawką ADR-0084 oraz rejestr powiadomień. Obecny
+quiet hours”, ADR-046 z poprawką ADR-046 oraz rejestr powiadomień. Obecny
 ekran ma trzy sekcje: Appearance, Tracking, Privacy and data.
 
 **Sprawdzone 2026-11-11.** Rozdział poniżej sprawdzono z gałęzią

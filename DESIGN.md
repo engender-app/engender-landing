@@ -232,7 +232,7 @@ its token layer on 2026-09-07 and kept moving to 2026-09-21, and six of the
 premises ticket 03 argued from stopped being true: the gradient exception was
 deleted from the app's palettes on 2026-09-09, the radius ramp collapsed to one
 value, the elevation ramp retired, colour got a budget and a grammar
-(ADR-0075 there), the motion default reversed (ADR-0078 there), and the reading
+(the app's colour rule), the motion default reversed (its motion rule), and the reading
 face turned out never to have been DM Sans at all - the app's `--font-body` has
 been Nunito since its first commit, so that sentence was wrong the day it was
 written rather than made wrong by a change. Ticket 08, on 2026-09-21, rebound
@@ -325,7 +325,7 @@ flag is up and whichever theme is on.
 
 `field-flag` is the splash's own, and it cycles. The app opens every door on a
 solid band of the live flag's colour with the screen's title on it (its
-ADR-0075), and the splash is this site's door, so it wears one - with the whole
+colour rule), and the splash is this site's door, so it wears one - with the whole
 entry on it rather than a title alone, which is Alicja's instruction for this
 site (2026-09-22: "we treat it as a header basically"). The eight bands are the
 app's own: the first inner band that is a colour and differs from the outermost,
@@ -362,14 +362,14 @@ the swatches. A browser test asserts the motif overlaps no text, because this is
 the one rule that can be broken invisibly.
 
 **At most one field per act, and a block only where a value sits on it.** The
-app's ADR-0075 allows one field of flag colour per screen, at the top, with
+app's colour rule allows one field of flag colour per screen, at the top, with
 blocks below it behind values, and nothing else coloured. A page eight acts long
 cannot take a rule written for a screen, so the unit here is the act. What that
 comes to on the built page: the privacy act is a field, the warning in the
 support act is a block, and every other act is flush on the page. The site's own
 rule, recorded here as such, and the divergence is in ADR-0003.
 
-**Colour never judges.** Inherited from the Journal's ADR-0012 and binding on
+**Colour never judges.** Inherited from the Journal's ADR-036 and binding on
 anything this site ever draws: no red for bad, no green for good, no diverging
 ramp.
 
@@ -607,7 +607,7 @@ redrawn: `static/mark.svg` and two PNG renders. It is the tab's icon, the
 install icon, and the one drawn element on the social card; in the page it
 appears once, at 24px beside the site's name in the foot bar. It is generated
 in the app repository from the geometry Alicja signed off on 2026-09-21
-(ADR-0088 there), so a change is made there and re-copied here.
+(ADR-014 there), so a change is made there and re-copied here.
 
 **The mark does not move, anywhere, ever**, and nothing recolours it: it is the
 trans tile in both themes and under every flag the rest of the page is wearing.
@@ -652,7 +652,7 @@ motion, because it is movement tied to reading.
 ## Motion
 
 The durations, the curves and the tier names are the app's own, copied from its
-`src/lib/theme/base.css`, and the default is the app's ADR-0078: **a change of
+`src/lib/theme/base.css`, and the default is the app's motion rule: **a change of
 state moves, and a surface that sits still through a change has to say why.**
 Ticket 03 ran on the reverse of that.
 

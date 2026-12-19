@@ -12,12 +12,12 @@ and the italic marker above a blockquote says whether it may be published
 **Sources.** The Journal's `SCREENS.md` ("The four doors", Look back door:
 `/stats`, `/stats/[reading]`, `/wrapped/[cadence]`, `/on-this-day`,
 `/body-map`, `/compare`), `CONTEXT.md` ("Wrapped", "Wrapped card",
-"Era"), ADR-0081 for the body map, and the tile list in the Journal's
+"Era"), the one-scale body map, and the tile list in the Journal's
 `src/routes/stats/+page.svelte` for which readings the grid holds and in what
 order. Reading names are the English catalogue's.
 
 **Look back, not Stats.** The tab was renamed in the Journal's phase 10
-(ADR-0072); the route stays `/guide/stats/`. The ticket's "correlation cards"
+(ADR-046); the route stays `/guide/stats/`. The ticket's "correlation cards"
 and "trend chart" are gone as such: the readings grid replaced them, with
 "Tags, and how a scale moved" absorbing the old tag-insight cards and "Day by
 day" standing where the trend chart was.

@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const contentDirectory = fileURLToPath(new URL('../content/', import.meta.url));
 
 /** A marker publishes its blocks when it opens `Gate: shipped` and stops
-    there. `Gate: shipped, ADR-0007.` and `Gate: shipped, all eight.` are the
+    there. `Gate: shipped, ADR-027.` and `Gate: shipped, all eight.` are the
     same mark with a note after it. `Gate: shipped as far as the licence goes.`
     is not: it carries on qualifying the word, and what follows it names a
     condition that has not been met. Holding that block is the point of reading

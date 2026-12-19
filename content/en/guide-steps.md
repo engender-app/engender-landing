@@ -25,8 +25,8 @@ space and the resource directory went to Support; photos got Media. The effects
 timeline is now changes you've noticed, on Care, and presentations are modes in
 Settings, so neither has a place here. The routes follow the app's groups.
 
-**Left out on purpose.** The voice pitch ranges (ADR-0059), the benchmark's
-quality floor, the reasons tucking and compression get no duration cue (ADR-0064),
+**Left out on purpose.** The voice pitch ranges (ADR-057), the benchmark's
+quality floor, the reasons tucking and compression get no duration cue,
 and the roadmap's individual Polish goals, which belong to the app.
 
 **Rechecked 2026-11-11.** The chapter below was checked against the Journal's
