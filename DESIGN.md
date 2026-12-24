@@ -145,7 +145,6 @@ spacing:
   entry: 'clamp(1.25rem, 3vh, 2rem)'
   target: '44px'
   bar: '72px'
-  bar-narrow: '128px'
 motion:
   ease-out: 'cubic-bezier(0.22, 1, 0.36, 1)'
   ease-out-soft: 'cubic-bezier(0.38, 0.32, 0.2, 1)'
@@ -460,8 +459,11 @@ more space above a heading than below it throughout.
 
 ### Named Rules
 
-**A picture sits next to the sentences it proves.** Each feature cell carries a
-crop of its own screen, and the landing page shows no full frame (Export's and
+**A picture sits next to the sentences it proves.** Each feature carries a
+crop of its own screen, cut in an empty band so no word is sliced. Journal and
+Look back have a row each with a crop up to 30rem wide, the other six sit three
+across, and none has an icon beside its name: eight equal cells drew every crop
+234px wide on a desktop, too small to read. And the landing page shows no full frame (Export's and
 the privacy row were dropped, 2026-12-03 and 2026-12-04). The tour of eight frames is the
 Guide's, at the end of Getting started (2026-12-02), so the landing page shows
 each part of the app once. Nothing on this page scrolls sideways.
@@ -573,9 +575,10 @@ a group of steps.
 
 The site's door, and its one field. A full-bleed band of the live flag's own
 colour carrying the entry, the claim and the subheadline, with the sun drawn on
-its top-right corner and clipped by it. Its colour is a registered property, so
-it travels with the flag over `--dur-motif` rather than switching, and the
-header changes colour on the same clock as the sun drawn on it. Square, not
+its top-right corner and clipped by it. On a flag
+change the next field opens as a circle from behind the sun over `--dur-motif`,
+with the words drawn again inside it in that field's ink. Field and ink used to
+ease together, and on ten of the sixteen changes the words vanished on the way. Square, not
 rounded: the site's fields bleed to the window, so there is no corner to round.
 
 The action and the channel badges sit under it on the page, which is where the
@@ -593,12 +596,14 @@ valuable band on a page whose first screen is a dictionary entry.
 
 It carries, left to right: the way back on any page that is not the landing
 page - the app's mark and the site's name - the Guide and source links, the
-rights line, then the language and theme switches pushed right.
+rights line, then the language and theme controls and the button that stops the
+flags (WCAG 2.2.2) pushed right.
 Opaque, hairline top edge, no shadow, and the document reserves `--footer-h`
-plus a line of air at its foot so nothing is ever under it. Below 40rem the
-labels and the rights line leave the layout - not the accessibility tree - and
-the switches take a row of their own, because squeezed onto one line the switch
-halves measured 23.5px against a 44px floor.
+plus a line of air at its foot so nothing is ever under it. It is
+one 72px row at every width. The rights line goes at 66rem; below 48rem words
+become signs and each control shows only the half a press would give. For a
+reader with text at 200% it is not fixed at all and sits at the foot of the
+page.
 
 ### The mark
 
@@ -660,8 +665,8 @@ Ticket 03 ran on the reverse of that.
 | --- | --- | --- | --- |
 | 1 | `--dur-press` 260ms | `--ease-press` | the action answering a press |
 | 2 | `--dur-fast` 150ms / `--dur-med` 240ms | `--ease-out` | something leaving / arriving |
-| 3 | `--dur-slow` 380ms | `--ease-out` | a change inside one region |
-| 0 | `--dur-authored` 700ms | `--ease-out` | the splash's entrance |
+| 3 | `--dur-slow` 380ms | `--ease-out` | a picture uncovering, a quarter of it on screen |
+| 0 | `--dur-authored` 700ms | `--ease-out` | the splash's entrance; an act's rule drawn from the left, on `--ease-out-soft` |
 | 0 | `--dur-motif` 900ms | `--ease-out` | a flag change, ring by ring |
 | 0 | `--dur-rule-sweep` 1500ms | `--ease-out-soft` | a flag sweeping over a rule |
 
@@ -688,10 +693,11 @@ than judged: `tests/site.test.mjs` samples the action's fill and every ring's
 transform on every animation frame across a flag change and fails a property
 that reaches its new value in one frame.
 
-**Blocks clip, text rises.** A block arrives by uncovering from its own edge and
-never fades up from nothing, which is the app's rule for a solid object on a
-flat page; running text arrives on a 20px rise. The wipe used to start at 0.4
-opacity, which was exactly the fade that rule forbids.
+**Pictures and rules arrive, text does not.** A picture uncovers from its top
+edge and never fades up from nothing, which is the app's rule for a solid
+object on a flat page. An act's rule is drawn from the left. Below the splash
+text is simply there: thirty-five blocks of it used to rise 20px each, which
+said nothing.
 
 **Every infinite loop has an off switch under reduced motion, not a shorter
 duration.** A 1ms infinite loop is a strobe.

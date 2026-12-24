@@ -953,6 +953,14 @@ a {
   animation: var(--dur-crossfade) ease-in-out both guide-fade-in;
 }
 
+/* The two halves add up to one, so whatever is the same in both pages holds
+   still. The browser does this in the animation these rules replace; without
+   it the splash's field went dark halfway through a theme change. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: plus-lighter;
+}
+
 @keyframes guide-fade-out {
   to { opacity: 0; }
 }
