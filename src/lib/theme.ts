@@ -49,6 +49,11 @@ export function prepareTheme(): Promise<unknown> {
 /** How long a click waits for those pictures before the page swaps anyway. */
 const PICTURE_WAIT_MS = 400;
 
+/** The last theme asked for. A press can overtake an earlier one that is still
+    waiting for its pictures, and the last press is the one that counts. */
+let wanted: Theme | null = null;
+let swaps = 0;
+
 /** Changes the theme as one crossfade of the whole page.
  *
  * Every element's own transition is off while the new page is captured
@@ -57,6 +62,7 @@ const PICTURE_WAIT_MS = 400;
  * eased over 150ms, so for a few frames a label sat on the other theme's
  * fill. */
 export async function switchTheme(next: Theme): Promise<void> {
+  wanted = next;
   if (next === currentTheme()) {
     applyThemeChoice(next);
     return;
@@ -65,17 +71,19 @@ export async function switchTheme(next: Theme): Promise<void> {
     prepareTheme(),
     new Promise((resolve) => setTimeout(resolve, PICTURE_WAIT_MS)),
   ]);
+  if (wanted !== next || next === currentTheme()) return;
+  const swap = ++swaps;
   const root = document.documentElement;
   root.dataset.themeSwap = '';
   try {
     if (document.startViewTransition) {
-      await document.startViewTransition(() => applyThemeChoice(next)).finished;
+      await document.startViewTransition(() => applyThemeChoice(wanted ?? next)).finished;
     } else {
       applyThemeChoice(next);
       /* Read once, so the new colours are settled before transitions return. */
       void root.offsetHeight;
     }
   } finally {
-    delete root.dataset.themeSwap;
+    if (swap === swaps) delete root.dataset.themeSwap;
   }
 }

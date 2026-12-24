@@ -38,7 +38,7 @@
   const translated = $derived(localesOf(page).length > 1);
   const listed = $derived(!UNLISTED_PAGES.includes(page));
 
-  /* The scroll reveals for browsers that cannot scrub them in CSS. It decides
+  /* The pictures and rules that arrive as they are reached. It decides
      for itself whether there is anything to do, and returns the teardown.
      onMount rather than $effect because it reads the laid-out page once and
      has nothing to re-run for. One frame later so section offsets are taken

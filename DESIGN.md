@@ -299,9 +299,9 @@ which is the *live flag's* own `--accent` as the app defines it for that
 palette - so the one thing to press changes colour with the motif instead of
 staying one product colour while everything around it turns over. The app picked
 those eight to be sat on, and each clears 4.5:1 against `--on-accent` in both
-themes; the tightest is nonbinary's 4.54 on light. It is a registered custom
-property (`@property --flag-accent`) so it can be transitioned: the button
-changes colour and does not move, which is the whole of its motion.
+themes; the tightest is nonbinary's 4.54 on light. The button's
+background is transitioned: it changes colour and does not move, which is the
+whole of its motion.
 
 Two things were considered and not taken. The app's own Ink treatment for its
 primary button - `--text` as ground and `--bg` as label - is a truer copy and

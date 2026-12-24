@@ -2682,18 +2682,10 @@ async function backgroundFailures(page, decoder) {
        keeps it that way. Attributes are the one loosening the policy makes,
        for ticket 09's staggered entrance, and they are enough here. */
     await page.evaluate(() => {
-      /* The reveals come off entirely rather than being paused, because what
-         is being measured is the page a person reads and a reveal is a thing
-         that happens on the way to it. Frozen half way through, a reveal is
-         a section at 40% opacity washed out toward the page colour, and the
-         measurement then reports a contrast failure about a frame nobody
-         reads. Removing the animation leaves each element in its own settled
-         state, which is what `.reveal` styles as: the motion only ever takes
-         it away and gives it back.
-
-         It also fixes the rectangles. A scrubbed reveal moves its element by
-         up to 1.5rem, so measuring on one frame and photographing on the next
-         samples a point that has since slid onto the next paragraph. */
+      /* The entrance comes off entirely rather than being paused, because what
+         is being measured is the page a person reads. Frozen half way through,
+         the measurement reports a contrast failure about a frame nobody
+         reads. */
       for (const node of document.querySelectorAll("main, main *")) {
         node.style.animationName = "none";
       }
@@ -3862,8 +3854,8 @@ for (const scheme of ["light", "dark"]) {
 
   test(`${scheme}: the action without scripting is this theme's own accent`, async () => {
     /* The state nothing was watching. The live flag's accent is published onto
-       the document by a script, and a registered custom property whose var()
-       resolves to nothing falls back to the value it was *registered* with -
+       the document by a script, and while it was a registered custom property a var()
+       that resolved to nothing fell back to the value it was *registered* with -
        one value, for one theme. So a page with no scripting painted the
        button in whatever that registration happened to say, which on the
        two-colour version was a pair of raw trans stripes under a white label
@@ -4305,8 +4297,8 @@ test("a flag change travels, and nothing arrives in one frame", async () => {
     );
 
     /* The fill. One flag change inside nine seconds, and the colour has to be
-       caught somewhere between the two - a registered property that stopped
-       being registered would jump, and would look identical in a screenshot. */
+       caught somewhere between the two - a fill that lost its
+       transition would jump, and would look identical in a screenshot. */
     const fills = samples.map((frame) => frame.fill);
     const distinctFills = new Set(fills);
     assert.ok(
@@ -4345,9 +4337,9 @@ test("a flag change travels, and nothing arrives in one frame", async () => {
 test("the motion system ships no animation runtime at all", async () => {
   /* Ticket 18 added motion.dev for one job, choreographing the hero stroke.
      Ticket 03's redesign has no stroke, and everything that replaced it - the
-     flag cycle, the breathing sun, the travelling band, the reveals, the
-     pinned pan - is CSS driven by tokens, plus one small hand-rolled
-     IntersectionObserver for browsers that cannot scrub. So the dependency
+     flag cycle, the breathing sun, the travelling band, the splash's
+     circle - is CSS driven by tokens, plus one small IntersectionObserver for
+     the pictures and rules that arrive. So the dependency
      went with the stroke rather than being kept in case.
 
      This is a landing page whose whole argument is that the app holds nothing
@@ -4581,15 +4573,68 @@ for (const scheme of ["light", "dark"]) {
   });
 }
 
-test("a dark system finds the theme control on Dark before any script", async () => {
-  const { context, page } = await visitor({ colorScheme: "dark", javaScriptEnabled: false });
+for (const scheme of ["light", "dark"]) {
+  test(`a ${scheme} system finds the theme control on its own word before the page's scripts arrive`, async () => {
+    /* The control used to be drawn on Light and correct itself on hydration.
+       Every module is held back; only the inline script in the head runs. */
+    const { context, page } = await visitor({ colorScheme: scheme });
+    try {
+      await page.route("**/*.js", (route) => route.abort());
+      await page.goto(`${base}/en/`);
+      const seen = await page.evaluate(() => {
+        const thumb = document.querySelector(".theme-control .switch-thumb").getBoundingClientRect();
+        const over = [...document.querySelectorAll(".theme-control button")].find((button) => {
+          const box = button.getBoundingClientRect();
+          const middle = thumb.left + thumb.width / 2;
+          return thumb.width > 0 && middle > box.left && middle < box.right;
+        });
+        return { word: over?.textContent.trim(), pressed: over?.getAttribute("aria-pressed") };
+      });
+      assert.equal(seen.pressed, null, "the page hydrated, so this proves nothing");
+      assert.equal(seen.word, scheme === "dark" ? "Dark" : "Light");
+    } finally {
+      await context.close();
+    }
+  });
+}
+
+test("the last theme pressed wins, even while an earlier press waits for its picture", async () => {
+  const { context, page } = await visitor({});
+  try {
+    await page.route("**/splash/*dark*", () => {});
+    await page.goto(`${base}/en/`);
+    await page.locator('.theme-control [aria-pressed="true"]').waitFor();
+    await page.evaluate(() => {
+      const [light, dark] = document.querySelectorAll(".theme-control button");
+      dark.click();
+      setTimeout(() => light.click(), 100);
+    });
+    await page.waitForTimeout(1200);
+    const pressed = await page.locator('.theme-control [aria-pressed="true"]').innerText();
+    assert.equal(pressed.trim(), "Light");
+    assert.equal(await themeNow(page), "light", "the page went dark after Light was pressed last");
+  } finally {
+    await context.close();
+  }
+});
+
+test("coming back to the splash finds it on the flag the page is on", async () => {
+  const { context, page } = await visitor({});
   try {
     await page.goto(`${base}/en/`);
-    assert.equal(await styleOf(page, ":root", "colorScheme"), "dark");
-    assert.equal(
-      await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--theme-thumb").trim()),
-      "100%",
-    );
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(6300);
+    await page.getByRole("button", { name: "Pause the flags" }).click();
+    await page.waitForTimeout(1200);
+    const held = await styleOf(page, ".splash", "backgroundColor");
+    assert.notEqual(held, asRgb(FIELD_BANDS[0][1]), "no flag change happened, so this proves nothing");
+    await page.locator(".more").click();
+    await page.waitForURL("**/privacy/");
+    await page.getByRole("link", { name: "engender", exact: true }).click();
+    await page.waitForURL(`${base}/en/`);
+    await page.locator(".splash").waitFor();
+    assert.equal(await styleOf(page, ".splash", "backgroundColor"), held);
+    assert.equal(await page.locator(".splash-next").count(), 0, "a paused page played a flag change");
   } finally {
     await context.close();
   }

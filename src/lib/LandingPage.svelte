@@ -58,10 +58,11 @@
   /* The splash's field. `shown` is the flag it has settled on, `next` the one
      opening over it. A plain comparison against `shown` would make the effect
      read what it writes, so what it compares against is kept outside the
-     graph, the way StripeRule does it. */
-  let shown = $state<Flag>(FLAGS[0]);
+     graph, the way StripeRule does it. All start on the live flag, which is
+     not the first one for a reader coming back from another page. */
+  let shown = $state<Flag>(untrack(() => flagCycle.flag));
   let next = $state<Flag | null>(null);
-  let seen: Flag = FLAGS[0];
+  let seen: Flag = untrack(() => flagCycle.flag);
 
   function settle() {
     if (next) shown = next;

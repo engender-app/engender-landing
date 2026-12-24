@@ -214,11 +214,16 @@ test('unsent answers are asked about before a link or a reload takes them', asyn
     assert.ok(page.url().endsWith('/pl/feedback/'), `the page was left anyway: ${page.url()}`);
     assert.equal(await page.inputValue('#feedback-good'), 'Kalendarz');
 
+    // A link that loads its page in full was cancelled and never asked about.
+    await page.click('footer .language-control a[href*="/en/"]');
+    await page.waitForTimeout(500);
+    assert.equal(asked, 2, 'the language link did nothing');
+
     // Once the answers are in a mail there is nothing left to lose.
     await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /mail/i.test(b.textContent)).click());
     await page.click('footer a.brand');
     await page.waitForURL('**/pl/');
-    assert.equal(asked, 1, 'asked again about answers that were already sent');
+    assert.equal(asked, 2, 'asked again about answers that were already sent');
   } finally {
     await context.close();
   }
