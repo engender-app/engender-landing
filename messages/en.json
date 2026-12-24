@@ -1093,6 +1093,10 @@
   ],
   "holdsAlso": [
     {
+      "lead": "Search",
+      "rest": " across your notes and tags."
+    },
+    {
       "lead": "Letters",
       "rest": " that open on a date you choose."
     },

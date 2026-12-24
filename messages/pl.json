@@ -1071,6 +1071,10 @@
   ],
   "holdsAlso": [
     {
+      "lead": "Wyszukiwanie",
+      "rest": " w notatkach i tagach."
+    },
+    {
       "lead": "Listy",
       "rest": " do siebie, które otworzą się w wybranym dniu."
     },

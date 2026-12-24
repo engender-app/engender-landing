@@ -191,6 +191,8 @@ reader. „Trackować” is Alicja's word from the old section and stays.
 
 *Gate: shipped.*
 
+> **Wyszukiwanie** w notatkach i tagach.
+>
 > **Listy** do siebie, które otworzą się w wybranym dniu.
 >
 > **Kroki prawne** w Polsce z miejscem na własne i instytucje, w

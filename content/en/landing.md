@@ -262,6 +262,8 @@ pitch figure may not be presented as a target.
 
 *Gate: shipped.*
 
+> **Search** across your notes and tags.
+>
 > **Letters** that open on a date you choose.
 >
 > **Transition steps.** The legal steps in Poland with room for your own, and the
