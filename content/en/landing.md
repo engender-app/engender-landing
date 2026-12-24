@@ -294,8 +294,8 @@ pitch figure may not be presented as a target.
 > **Photo metadata.** When you add a photo to the journal, engender saves a copy without
 > embedded location or device details.
 >
-> **Screen capture.** On Android, Block screenshots also stops screen recording and
-> hides the journal preview in Recents.
+> **Screen capture.** On Android, turn on Block screenshots to stop screenshots
+> and screen recording and hide the journal preview in Recents.
 >
 > **Encryption.** Photos and recordings are encrypted with the journal. On Android, the
 > phone's key store protects the key.
@@ -428,7 +428,7 @@ already says them.*
 > On your device, encrypted. engender has no account and no server that holds your entries, so I cannot read them.
 
 > **Does engender work on iPhone?**
-> Yes, in the browser. There is no iPhone app and none is planned, but the web app has almost all the same features. Open it in Safari, or add it to your Home Screen: tap Share, then Add to Home Screen.
+> Yes, in the browser. There is no iPhone app and none is planned, but the web app has almost all the same features.
 
 > **What happens if I lose my phone or forget my PIN?**
 > I cannot recover either. A journal on a lost phone is gone unless you exported a backup, an encrypted file you keep somewhere else. A forgotten PIN needs the recovery key, if you made one beforehand.

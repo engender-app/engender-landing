@@ -229,6 +229,40 @@ test('unsent answers are asked about before a link or a reload takes them', asyn
   }
 });
 
+test('Back asks about unsent answers, and leaves once the answer is yes', async () => {
+  const { context, page } = await visitor('/pl/');
+  try {
+    await page.waitForLoadState('networkidle');
+    /* The page has no link to the form, so one is borrowed: it has to be
+       reached inside the site for Back not to unload the page by itself. */
+    await page.evaluate(() => {
+      const link = document.querySelector('footer nav a, .more');
+      link.setAttribute('href', '/pl/feedback/');
+      link.removeAttribute('data-sveltekit-reload');
+      window.sameDocument = true;
+      link.click();
+    });
+    await page.waitForURL('**/pl/feedback/');
+    assert.equal(await page.evaluate(() => window.sameDocument), true, 'the form was a full page load, so this proves nothing');
+    await page.fill('#feedback-good', 'Kalendarz');
+    const answers = ['dismiss', 'accept'];
+    let asked = 0;
+    page.on('dialog', (dialog) => dialog[answers[asked++]]?.().catch(() => {}));
+    await page.evaluate(() => history.back());
+    await page.waitForTimeout(700);
+    assert.equal(asked, 1, 'Back did not ask');
+    assert.ok(page.url().endsWith('/pl/feedback/'), `left after "stay": ${page.url()}`);
+    assert.equal(await page.inputValue('#feedback-good'), 'Kalendarz');
+    await page.evaluate(() => history.back());
+    /* Not waitForURL: the address reads /pl/ for a moment before the undo. */
+    await page.waitForTimeout(1500);
+    assert.equal(asked, 2);
+    assert.equal(page.url(), base + '/pl/', 'said yes to leaving and stayed');
+  } finally {
+    await context.close();
+  }
+});
+
 for (const { name, run } of tests) {
   try {
     await run();

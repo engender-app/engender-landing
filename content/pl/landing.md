@@ -193,7 +193,7 @@ reader. „Trackować” is Alicja's word from the old section and stays.
 
 > **Listy** do siebie, które otworzą się w wybranym dniu.
 >
-> **Kroki tranzycji.** Kroki prawne w Polsce z miejscem na własne i instytucje, w
+> **Kroki prawne** w Polsce z miejscem na własne i instytucje, w
 > których po wyroku trzeba zmienić dane.
 >
 > **Bezpieczna przestrzeń.** Dobre dni, własna lista rzeczy, które pomagają, oraz spis
@@ -223,8 +223,8 @@ reader. „Trackować” is Alicja's word from the old section and stays.
 > **Metadane zdjęć.** Gdy dodasz zdjęcie do dziennika, engender zapisze kopię bez
 > informacji o miejscu zrobienia zdjęcia i o urządzeniu.
 >
-> **Zrzuty i nagrania ekranu.** Na Androidzie Blokuj zrzuty ekranu blokuje też nagrania
-> i ukrywa podgląd dziennika na liście ostatnich aplikacji.
+> **Zrzuty i nagrania ekranu.** Na Androidzie włącz Blokuj zrzuty ekranu, żeby
+> zablokować zrzuty i nagrania oraz ukryć podgląd dziennika na liście ostatnich aplikacji.
 >
 > **Szyfrowanie.** Zdjęcia i nagrania są zaszyfrowane razem z dziennikiem. Na Androidzie
 > klucza pilnuje magazyn kluczy w telefonie.
@@ -318,7 +318,7 @@ tłumaczone. Źródła twierdzeń są w `faq-copy.md` tego ticketu.*
 > Na twoim urządzeniu, zaszyfrowany. engender nie ma kont ani serwera, na którym leżałyby wpisy, więc nie mogę ich przeczytać.
 
 > **Czy engender działa na iPhonie?**
-> Tak, przez przeglądarkę. Aplikacji na iPhone'a nie ma i nie jest planowana, ale wersja w przeglądarce ma prawie te same funkcje. Otworzysz ją w Safari albo dodasz do ekranu początkowego: Udostępnij, potem „Do ekranu początkowego”.
+> Tak, przez przeglądarkę. Aplikacji na iPhone'a nie ma i nie jest planowana, ale wersja w przeglądarce ma prawie te same funkcje.
 
 > **Co, jeśli zgubię telefon albo zapomnę PIN-u?**
 > Nie odzyskam ani dziennika, ani PIN-u. Dziennik ze zgubionego telefonu przepada, chyba że masz kopię zapasową: zaszyfrowany plik wyeksportowany wcześniej i trzymany gdzie indziej. Na zapomniany PIN pomaga klucz odzyskiwania, ale trzeba go utworzyć zawczasu.

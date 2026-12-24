@@ -104,7 +104,7 @@
         },
         {
           "lead": "Screen capture.",
-          "rest": " On Android, Block screenshots also stops screen recording and hides the journal preview in Recents."
+          "rest": " On Android, turn on Block screenshots to stop screenshots and screen recording and hide the journal preview in Recents."
         },
         {
           "lead": "Encryption.",
@@ -141,7 +141,7 @@
     "note": "Safari clears data from sites you haven't opened in a while. Once the journal is on your Home Screen, that stops."
   },
   "androidHeading": "On Android",
-  "acquisitionAndroid": "engender installs as an app. There are four places to get it.",
+  "acquisitionAndroid": "The same journal, as an app on your phone. There are four places to get it.",
   "channelStatus": "Not available yet.",
   "channelReleased": "Released.",
   "channels": [
@@ -184,7 +184,7 @@
     },
     {
       "question": "Does engender work on iPhone?",
-      "answer": "Yes, in the browser. There is no iPhone app and none is planned, but the web app has almost all the same features. Open it in Safari, or add it to your Home Screen: tap Share, then Add to Home Screen."
+      "answer": "Yes, in the browser. There is no iPhone app and none is planned, but the web app has almost all the same features."
     },
     {
       "question": "What happens if I lose my phone or forget my PIN?",

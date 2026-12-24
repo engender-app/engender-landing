@@ -104,7 +104,7 @@
         },
         {
           "lead": "Zrzuty i nagrania ekranu.",
-          "rest": " Na Androidzie Blokuj zrzuty ekranu blokuje też nagrania i ukrywa podgląd dziennika na liście ostatnich aplikacji."
+          "rest": " Na Androidzie włącz Blokuj zrzuty ekranu, żeby zablokować zrzuty i nagrania oraz ukryć podgląd dziennika na liście ostatnich aplikacji."
         },
         {
           "lead": "Szyfrowanie.",
@@ -184,7 +184,7 @@
     },
     {
       "question": "Czy engender działa na iPhonie?",
-      "answer": "Tak, przez przeglądarkę. Aplikacji na iPhone'a nie ma i nie jest planowana, ale wersja w przeglądarce ma prawie te same funkcje. Otworzysz ją w Safari albo dodasz do ekranu początkowego: Udostępnij, potem „Do ekranu początkowego”."
+      "answer": "Tak, przez przeglądarkę. Aplikacji na iPhone'a nie ma i nie jest planowana, ale wersja w przeglądarce ma prawie te same funkcje."
     },
     {
       "question": "Co, jeśli zgubię telefon albo zapomnę PIN-u?",
@@ -1075,8 +1075,8 @@
       "rest": " do siebie, które otworzą się w wybranym dniu."
     },
     {
-      "lead": "Kroki tranzycji.",
-      "rest": " Kroki prawne w Polsce z miejscem na własne i instytucje, w których po wyroku trzeba zmienić dane."
+      "lead": "Kroki prawne",
+      "rest": " w Polsce z miejscem na własne i instytucje, w których po wyroku trzeba zmienić dane."
     },
     {
       "lead": "Bezpieczna przestrzeń.",

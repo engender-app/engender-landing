@@ -14,6 +14,12 @@ export function guardUnsent(unsent: () => boolean): void {
   beforeNavigate((navigation) => {
     if (!unsent()) return;
     navigation.cancel();
-    if (navigation.to) location.href = navigation.to.url.href;
+    const to = navigation.to?.url.href;
+    if (!to) return;
+    const leave = () => (location.href = to);
+    /* A cancelled Back is undone by going forward again, a moment later, and
+       that would cancel a page load started here. */
+    if (navigation.type === 'popstate') addEventListener('popstate', leave, { once: true });
+    else leave();
   });
 }
