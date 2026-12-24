@@ -475,10 +475,19 @@ test("a reload with a stored dark choice never paints light", async () => {
 test("each theme button sets its own theme, and pressing the current one does nothing", async () => {
   const { context, page } = await visitor({ colorScheme: "dark" });
   try {
+    await page.route("**/splash/*", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      await route.continue();
+    });
     await page.goto(`${base}/en/`);
     await page.waitForLoadState("networkidle");
+    /* A press waits up to 400ms for the other theme's pictures before it
+       swaps, so the theme is read once that wait is over and the swap is done.
+       The pictures are held back here, because a slow machine did the same and
+       the theme was read too early. */
     const press = async (name) => {
       await page.getByRole("button", { name }).click();
+      await page.waitForTimeout(600);
       await page.waitForFunction(() => !("themeSwap" in document.documentElement.dataset));
       return themeNow(page);
     };
@@ -4613,6 +4622,23 @@ test("the last theme pressed wins, even while an earlier press waits for its pic
     const pressed = await page.locator('.theme-control [aria-pressed="true"]').innerText();
     assert.equal(pressed.trim(), "Light");
     assert.equal(await themeNow(page), "light", "the page went dark after Light was pressed last");
+  } finally {
+    await context.close();
+  }
+});
+
+test("a theme pressed just before leaving the page is still remembered", async () => {
+  const { context, page } = await visitor({});
+  try {
+    await page.route("**/splash/*dark*", () => {});
+    await page.goto(`${base}/en/`);
+    await page.locator('.theme-control [aria-pressed="true"]').waitFor();
+    await page.evaluate(() => {
+      document.querySelectorAll(".theme-control button")[1].click();
+      location.reload();
+    });
+    await page.waitForEvent("load");
+    assert.equal(await themeNow(page), "dark", "leaving early lost the theme that was pressed");
   } finally {
     await context.close();
   }

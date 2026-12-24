@@ -63,6 +63,8 @@ let swaps = 0;
  * fill. */
 export async function switchTheme(next: Theme): Promise<void> {
   wanted = next;
+  /* Kept before the wait below, so leaving the page during it loses nothing. */
+  localStorage.setItem(THEME_KEY, next);
   if (next === currentTheme()) {
     applyThemeChoice(next);
     return;
