@@ -6,6 +6,8 @@
   "themeSystem": "System",
   "themeLight": "Light",
   "themeDark": "Dark",
+  "flagsPause": "Pause the flags",
+  "flagsPlay": "Play the flags",
   "meta": {
     "cardAlt": "The engender logo and name above the line \"Small entries, big picture\", with the trans flag as a strip along the bottom.",
     "landing": {
@@ -34,7 +36,7 @@
   },
   "sectionPrivacy": "What it protects from, and what it doesn't",
   "privacyHandoff": [
-    "Your journal stays on your device. There is no engender account, no server, and no copy of your entries anywhere but where you put them. I cannot read your journal, but I also cannot recover it.",
+    "Your journal stays on your device. There is no account, and no copy of your entries anywhere but where you put them. I cannot read your journal, but I also cannot recover it.",
     "On your device it is encrypted, and you choose what opens it: a passphrase, a PIN, your fingerprint or face, or the device's own lock. On Android the app does not even ask for internet permission. In a browser, the web host sees the app being loaded and checking for updates, and nothing of what you write.",
     "If you would rather not rely on my server at all, you can put the web app on a server of your own."
   ],
@@ -89,12 +91,8 @@
       "paragraphs": [
         "Choose how to unlock the journal in Privacy and data. The journal can stay fully unlocked, but you can also lock it with a PIN, a passphrase or a fingerprint. You can also use Disguise, which changes your lock screen, the app icon and its name in the app drawer to neutral ones.",
         {
-          "lead": "Access.",
-          "rest": " Use a passphrase, a PIN, your fingerprint or face, or your device's lock."
-        },
-        {
           "lead": "Disguise.",
-          "rest": " The browser tab says Notes instead of engender. On Android, the app takes a neutral name and icon. Once the journal is unlocked, nothing inside changes."
+          "rest": " The browser tab says Notes instead of engender. Once the journal is unlocked, nothing inside changes."
         },
         {
           "lead": "Locking again.",
@@ -110,7 +108,7 @@
         },
         {
           "lead": "Encryption.",
-          "rest": " The whole journal, photos and recordings included, is encrypted. On Android, the phone's own key store protects the key."
+          "rest": " Photos and recordings are encrypted with the journal. On Android, the phone's key store protects the key."
         }
       ]
     },
@@ -130,10 +128,10 @@
     }
   ],
   "sectionAcquisition": "How to get it",
-  "acquisitionIntro": "engender runs in a browser. It opens straight away, with nothing to install and no account to make.",
+  "acquisitionIntro": "engender runs in a browser. It opens straight away, with nothing to install.",
   "startJournal": "Start today",
   "installJournal": "Install the web app",
-  "demo": { "link": "Try the demo", "note": "a sample journal with 270 entries" },
+  "demo": { "link": "Try the demo", "note": "a sample journal, already filled in" },
   "getAndroid": "Get it on Android",
   "getIphone": "Get it on iPhone",
   "iphone": {
@@ -142,7 +140,8 @@
     "steps": ["Open journal.engender.app in Safari.", "Tap Share (it may be under ⋯).", "Choose Add to Home Screen."],
     "note": "Safari clears data from sites you haven't opened in a while. Once the journal is on your Home Screen, that stops."
   },
-  "acquisitionAndroid": "The Android app is the same journal as an app. These are the four places to get it, and each becomes a link as it goes live. Google Play is last for a reason.",
+  "androidHeading": "On Android",
+  "acquisitionAndroid": "The same journal, as an app on your phone. There are four places to get it.",
   "channelStatus": "Not available yet.",
   "channelReleased": "Released.",
   "channels": [
@@ -152,7 +151,7 @@
     },
     {
       "name": "F-Droid",
-      "note": "Makes its own copy from the public code, so you don't have to trust a file from me."
+      "note": "Builds it from the public code and publishes my file only if the two match."
     },
     {
       "name": "Obtainium",
@@ -160,7 +159,7 @@
     },
     {
       "name": "Google Play",
-      "note": "Works, and tells Google you have a trans app on your phone. Nothing in engender changes that."
+      "note": "Tells Google you have a trans app on your phone. Nothing in engender changes that."
     }
   ],
   "signatures": [
@@ -185,7 +184,7 @@
     },
     {
       "question": "Does engender work on iPhone?",
-      "answer": "Yes, in the browser. There is no iPhone app and none is planned, but the web version is essentially the same app, with almost the same features. Apple users can open it in Safari or put it on the Home Screen: tap Share, then Add to Home Screen."
+      "answer": "Yes, in the browser. There is no iPhone app and none is planned, but the web app has almost all the same features."
     },
     {
       "question": "What happens if I lose my phone or forget my PIN?",
@@ -202,13 +201,14 @@
   ],
   "sectionSupport": "Who made this",
   "support": [
-    "I'm Alicja Barankiewicz, a trans data engineer in Warsaw, and I make engender on my own. There is no company behind it. It costs nothing, with no plan and no ads.",
+    "I'm Alicja Barankiewicz, a trans data engineer in Warsaw, and I make engender on my own. There is no company behind it.",
     "I also run nazwozbior.pl, which searches every name in the Polish PESEL registry for anyone looking for the one that fits.",
-    "Even if I drop the project, your data stays within reach. It lives on your device, and the Android app needs no server, so it keeps working. At any time you can export your journal to CSV, which any spreadsheet opens, or to JSON; an encrypted backup also carries your photos and recordings. The code and the backup format are public, so anyone can keep the app going or read your backup with their own tool. The licence cannot be taken back."
+    "Even if I drop the project, your data stays within reach. The Android app needs no server, so it keeps working. You can export your journal to CSV, which any spreadsheet opens, or to JSON; an encrypted backup also carries your photos and recordings. The code and the backup format are public, so anyone can keep the app going or read your backup with their own tool. The GPLv3 licence cannot be taken back."
   ],
   "privacyPage": {
     "title": "Privacy policy",
-    "intro": "Last updated: 2026-12-16 engender is a journal for tracking a gender transition, made and published by Alicja Barankiewicz in Warsaw, Poland. This policy covers the Android app, the web app, the website and guide, and support messages.",
+    "updated": "Last updated: 2026-12-16",
+    "intro": "engender is a journal for tracking a gender transition, made and published by Alicja Barankiewicz in Warsaw, Poland. This policy covers the Android app, the web app, the website and guide, and support messages.",
     "guideLink": "Read the Privacy chapter in the Guide.",
     "sections": [
       {
@@ -970,7 +970,7 @@
           {
             "heading": "What other people can see",
             "paragraphs": [
-              "Disguise app renames the app to Notes on the launcher, lock screen and browser tab, and on Android it blocks screenshots. It is not encryption, and Android still shows the real name in App info, permission prompts, notification headers and the widget picker. Notifications hide sensitive titles unless you turn that off."
+              "Disguise app renames the app to Notes on the launcher, lock screen and browser tab, and on Android it hides the Recents preview (on Android 12 and older it blocks screenshots too). It is not encryption, and Android still shows the real name in App info, permission prompts, notification headers and the widget picker. Notifications hide sensitive titles unless you turn that off."
             ],
             "images": [
               {
@@ -1053,17 +1053,17 @@
     {
       "heading": "Journal",
       "body": "How today felt. A mood, a note, your own scales, tags, photos, a voice memo, and where in your body dysphoria or euphoria sat. The mood is the only part you need. ",
-      "alt": "Mood faces from awful to great with good picked, and sliders for dysphoria to euphoria and for femininity."
+      "alt": "Two entries on the same day, each with its own time and mood."
     },
     {
       "heading": "Look back",
       "body": "Change is hard to see day to day. A few months on one chart make it obvious, and you can spot what moves your dysphoria up or down.",
-      "alt": "Four Look back tiles: mood day by day, two scales against each other, how a tag moved the mood, and the body map."
+      "alt": "A chart of daily ratings on the dysphoria-to-euphoria scale over six months."
     },
     {
       "heading": "HRT",
       "body": "Your medication schedule with the next dose and how much is left, doses logged as you take them, reminders you can answer with Taken or Skip, and lab results drawn as a chart. The app never suggests a dose or shows a reference range.",
-      "alt": "Dose days for estradiol, progesterone and sertraline, then estradiol's last dose, next dose and the day the supply runs out."
+      "alt": "Dose days for estradiol, progesterone and sertraline."
     },
     {
       "heading": "Surgeries",
@@ -1087,9 +1087,38 @@
     },
     {
       "heading": "Clinician summary",
-      "body": "Never forget a thing at your endo appointment again. Show your doses, labs, side effects and noticed changes on one printout, over a range you choose, with only the sections you choose.",
+      "body": "Your doses, labs, side effects and noticed changes on one printout for your endo appointment, with the dates and sections you choose.",
       "alt": "The regimen part of a clinician visit summary, with estradiol valerate at 4 mg intramuscular, weekly, since 30 May 2025."
     }
   ],
-  "holdsAlso": "Also in there: search across your notes and tags, milestones with countdowns ahead and anniversaries behind, letters that open on a date you choose, a roadmap of the legal steps in Poland with room for your own, the offices to update after a name change, binder and tucking wear time, hair removal sessions, waiting lists, notes on the people you see, what each visit or prescription cost, appointment prep, Safe space with your good days and your own comfort list, a directory of trans organisations and helplines you can read offline, one photo library across all of it, and a place for referrals and court orders. If you already have a diary in Daylio, it imports."
+  "holdsAlso": [
+    {
+      "lead": "Search",
+      "rest": " across your notes and tags."
+    },
+    {
+      "lead": "Letters",
+      "rest": " that open on a date you choose."
+    },
+    {
+      "lead": "Transition steps.",
+      "rest": " The legal steps in Poland with room for your own, and the offices to update after a name change."
+    },
+    {
+      "lead": "Safe space.",
+      "rest": " Your good days, your own comfort list, and a directory of trans organisations and helplines you can read offline."
+    },
+    {
+      "lead": "Appointments.",
+      "rest": " Prep, waiting lists, referrals and what each visit cost."
+    },
+    {
+      "lead": "Wear time",
+      "rest": " for binders and tucking, and hair removal sessions."
+    },
+    {
+      "lead": "Daylio.",
+      "rest": " If you already have a diary there, it imports."
+    }
+  ]
 }

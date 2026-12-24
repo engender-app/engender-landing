@@ -1,5 +1,4 @@
-/* Copies the Journal's screenshots for this site into static/ and
-   src/lib/cellShots.json, from site-screens/ at the Journal's latest stable
+/* Copies the Journal's screenshots for this site into static/, from site-screens/ at the Journal's latest stable
    release, or at APP_REF when set. The Journal's pull requests shoot them;
    this repository keeps no copy. Set GH_TOKEN to raise GitHub's rate limit.
    See docs/landing-screenshots.md. */
@@ -34,7 +33,6 @@ try {
     await rm(join(root, 'static', dir), { recursive: true, force: true });
     await cp(join(source, 'static', dir), join(root, 'static', dir), { recursive: true });
   }
-  await cp(join(source, 'src/lib/cellShots.json'), join(root, 'src/lib/cellShots.json'));
   console.log(`screenshots from ${repository} ${ref}`);
 } finally {
   await rm(clone, { recursive: true, force: true });

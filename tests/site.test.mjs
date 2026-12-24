@@ -34,8 +34,8 @@ const DEMO_URL = "https://demo.engender.app/";
 /* What the demo link says, by language, and the note that describes it: the
    one thing the pair must say is that the journal behind it is a sample. */
 const DEMO_LINK = {
-  en: { name: "Try the demo", note: "a sample journal with 270 entries" },
-  pl: { name: "Zajrzyj do testowego dziennika", note: "270 przykładowych wpisów" },
+  en: { name: "Try the demo", note: "a sample journal, already filled in" },
+  pl: { name: "Zajrzyj do testowego dziennika", note: "z przykładowymi wpisami" },
 };
 
 /* The Journal again, asked to offer to install itself: a browser installs an
@@ -72,14 +72,12 @@ const ACQUISITION = {
     action: "Start today",
     status: "Not available yet.",
     released: "Released.",
-    channelsPending: "each becomes a link as it goes live",
   },
   pl: {
     heading: "Jak pobrać",
     action: "Zacznij dziś",
     status: "Jeszcze niedostępne.",
     released: "Dostępne.",
-    channelsPending: "odnośniki pojawią się, gdy wydania będą dostępne",
   },
 };
 
@@ -427,16 +425,17 @@ test("the theme control overrides the system theme and is remembered", async () 
   const { context, page } = await visitor({ colorScheme: "light" });
   try {
     await page.goto(`${base}/en/`);
-    await page.getByRole("switch", { name: "Light" }).click();
-    assert.equal(await themeNow(page), "dark");
+    await page.waitForLoadState("networkidle");
+    await page.getByRole("button", { name: "Dark" }).click();
+    await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
 
     await page.reload();
     assert.equal(await themeNow(page), "dark");
     await page.waitForLoadState("networkidle");
     assert.equal(
       await page
-        .getByRole("switch", { name: "Dark" })
-        .getAttribute("aria-checked"),
+        .getByRole("button", { name: "Dark" })
+        .getAttribute("aria-pressed"),
       "true",
       "the control showed a different choice than the page was using",
     );
@@ -453,7 +452,9 @@ test("a reload with a stored dark choice never paints light", async () => {
   const { context, page } = await visitor({ colorScheme: "light" });
   try {
     await page.goto(`${base}/en/`);
-    await page.getByRole("switch", { name: "Light" }).click();
+    await page.waitForLoadState("networkidle");
+    await page.getByRole("button", { name: "Dark" }).click();
+    await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
 
     await page.reload();
     assert.equal(
@@ -471,15 +472,20 @@ test("a reload with a stored dark choice never paints light", async () => {
   }
 });
 
-test("the theme switch flips in both directions", async () => {
+test("each theme button sets its own theme, and pressing the current one does nothing", async () => {
   const { context, page } = await visitor({ colorScheme: "dark" });
   try {
     await page.goto(`${base}/en/`);
-    await page.getByRole("switch", { name: "Dark" }).click();
-    assert.equal(await themeNow(page), "light");
-
-    await page.getByRole("switch", { name: "Light" }).click();
-    assert.equal(await themeNow(page), "dark");
+    await page.waitForLoadState("networkidle");
+    const press = async (name) => {
+      await page.getByRole("button", { name }).click();
+      await page.waitForFunction(() => !("themeSwap" in document.documentElement.dataset));
+      return themeNow(page);
+    };
+    assert.equal(await press("Light"), "light");
+    /* It was one switch, so a second press on Light turned the page dark. */
+    assert.equal(await press("Light"), "light", "pressing Light on the light page changed the theme");
+    assert.equal(await press("Dark"), "dark");
   } finally {
     await context.close();
   }
@@ -567,19 +573,6 @@ for (const locale of ["en", "pl"]) {
     try {
       await page.goto(`${base}/${locale}/`);
       const section = acquisitionSection(page, locale);
-
-      /* The sentence the whole section stands on. Four channels listed
-         while none is live would read as an offer with nothing behind it,
-         so the copy says out loud that each becomes a link as it goes live
-         (the Polish still says there is no Android app, pending Alicja's
-         translation pass). Asserted here because every other assertion
-         below still passes with it deleted. */
-      assert.ok(
-        (await section.innerText()).includes(
-          ACQUISITION[locale].channelsPending,
-        ),
-        "the page listed Android channels without saying they are not live yet",
-      );
 
       const entries = channelEntries(section);
       assert.equal(
@@ -686,7 +679,7 @@ test("the site keeps to its own origin and its own storage", async () => {
   try {
     await page.goto(`${base}/`);
     await page.waitForURL(`${base}/pl/`);
-    await page.getByRole("switch", { name: "Jasny" }).click();
+    await page.getByRole("button", { name: "Ciemny" }).click();
     await page.getByRole("link", { name: "English" }).click();
     await page.waitForURL(`${base}/en/`);
 
@@ -789,7 +782,7 @@ for (const locale of ["en", "pl"]) {
 
       const oppositeLanguage = locale === "en" ? "Polski" : "English";
       const expectedPath = locale === "en" ? "/pl/" : "/en/";
-      const lightLabel = locale === "en" ? "Light" : "Jasny";
+      const darkLabel = locale === "en" ? "Dark" : "Ciemny";
 
       /* The theme control goes first, on the page as it was loaded. Switching
          language is a full document load, and pressing a theme button on the
@@ -798,8 +791,8 @@ for (const locale of ["en", "pl"]) {
          answer until the component has hydrated. That race belongs to the
          test, not to the person, so it is simply avoided here. */
       assert.ok(
-        await tabTo(page, lightLabel),
-        `Tab never reached the theme switch: ${lightLabel}`,
+        await tabTo(page, darkLabel),
+        `Tab never reached the theme buttons: ${darkLabel}`,
       );
 
       const ring = await page.evaluate(() => {
@@ -815,6 +808,7 @@ for (const locale of ["en", "pl"]) {
       );
 
       await page.keyboard.press("Space");
+      await page.waitForFunction(() => document.documentElement.dataset.theme);
       assert.equal(
         await themeNow(page),
         "dark",
@@ -875,17 +869,11 @@ for (const locale of ["en", "pl"]) {
         );
       }
 
-      const themeSwitch = page.getByRole("switch");
-      assert.equal(
-        await themeSwitch.count(),
-        1,
-        `the theme switch was not exposed as one control`,
-      );
-      assert.equal(
-        await themeSwitch.getAttribute("aria-labelledby"),
-        "theme-label",
-        `the theme switch is not labelled by ${themeLabel}`,
-      );
+      const theme = page.getByRole("group", { name: themeLabel, exact: true });
+      assert.equal(await theme.count(), 1, `no group announces itself as ${themeLabel}`);
+      assert.equal(await theme.getByRole("button").count(), 2, "the theme group is not two buttons");
+      const pause = locale === "en" ? "Pause the flags" : "Zatrzymaj flagi";
+      assert.equal(await page.getByRole("button", { name: pause }).count(), 1, "nothing offers to stop the flag cycle");
     } finally {
       await context.close();
     }
@@ -2179,7 +2167,7 @@ test("switching language on the privacy page stays on the privacy page", async (
     assert.equal(await page.locator("main h1").innerText(), PRIVACY_TITLE.pl);
 
     // And back out to the landing page in the language the reader is now in.
-    await page.getByRole("link", { name: "engender" }).click();
+    await page.getByRole("link", { name: "engender", exact: true }).click();
     await page.waitForURL(`${base}/pl/`);
   } finally {
     await context.close();
@@ -2646,6 +2634,13 @@ async function pixelDecoder() {
 /** Walks a page from top to bottom a screen at a time and reports every text
     element whose contrast against its own background falls under the bar. */
 async function backgroundFailures(page, decoder) {
+  /* Held on one flag: a change in the middle of a measurement draws the
+     splash's words a second time, after this has taken the ink off. */
+  const pause = page.locator(".cycle-button");
+  await page.waitForLoadState("networkidle");
+  if ((await pause.getAttribute("aria-label")) === "Pause the flags") await pause.click();
+  await page.waitForFunction(() => !document.querySelector(".splash-next"));
+
   /* The splash entrance runs for 0.7s behind a delay of up to 0.44s, and it
      animates opacity. Measuring through it reads a half-faded control against
      the page and calls that a contrast failure, which photographs the page
@@ -2687,18 +2682,10 @@ async function backgroundFailures(page, decoder) {
        keeps it that way. Attributes are the one loosening the policy makes,
        for ticket 09's staggered entrance, and they are enough here. */
     await page.evaluate(() => {
-      /* The reveals come off entirely rather than being paused, because what
-         is being measured is the page a person reads and a reveal is a thing
-         that happens on the way to it. Frozen half way through, a reveal is
-         a section at 40% opacity washed out toward the page colour, and the
-         measurement then reports a contrast failure about a frame nobody
-         reads. Removing the animation leaves each element in its own settled
-         state, which is what `.reveal` styles as: the motion only ever takes
-         it away and gives it back.
-
-         It also fixes the rectangles. A scrubbed reveal moves its element by
-         up to 1.5rem, so measuring on one frame and photographing on the next
-         samples a point that has since slid onto the next paragraph. */
+      /* The entrance comes off entirely rather than being paused, because what
+         is being measured is the page a person reads. Frozen half way through,
+         the measurement reports a contrast failure about a frame nobody
+         reads. */
       for (const node of document.querySelectorAll("main, main *")) {
         node.style.animationName = "none";
       }
@@ -3018,19 +3005,13 @@ test("scroll-driven motion runs with scripting switched off", async () => {
       "the flag rail did not fill without scripting",
     );
 
-    const reveals = await page
-      .locator(".reveal")
-      .evaluateAll((found) =>
-        found.map((node) => getComputedStyle(node).animationName),
-      );
-    assert.ok(
-      reveals.length >= 8,
-      `only ${reveals.length} items were set up to reveal`,
-    );
-    assert.ok(
-      reveals.every((name) => name === "rise"),
-      "some items were not revealing without scripting",
-    );
+    /* And nothing waits for a script that will not come: the arrivals mark
+       what they hide themselves, so without them everything is drawn. */
+    const clipped = await page
+      .locator("main .wipe > *, main .rule > *")
+      .evaluateAll((found) => found.map((node) => getComputedStyle(node).clipPath));
+    assert.ok(clipped.length >= 12, `only ${clipped.length} pictures and rules found`);
+    assert.ok(clipped.every((clip) => clip === "none"), "something is hidden without scripting");
 
     /* The motif without scripting is the motif holding still: the app's
        default flag, correctly stacked, no cycle and no breathing. It is not a
@@ -3061,39 +3042,21 @@ test("scroll-driven motion runs with scripting switched off", async () => {
   }
 });
 
-test("the reveals are per item rather than per section", async () => {
-  /* The failure this exists for is the one ticket 17 was written about: the
-     class sitting on whole <section> elements, where a 600px block sliding
-     24px is invisible by construction and the page reads as still. */
+test("prose never moves: only pictures and rules arrive", async () => {
+  /* Every block of text used to rise 20px as it scrolled in, thirty-five of
+     them, and text sat half-faded beside text that was solid. */
   const { context, page } = await visitor({});
   try {
     await page.goto(`${base}/en/`);
-
-    const sections = await page
-      .locator("main section")
+    await page.waitForLoadState("networkidle");
+    const moving = await page
+      .locator("main section p, main section h2, main section h3")
       .evaluateAll((found) =>
-        found.map((node) => getComputedStyle(node).animationName),
+        found
+          .filter((node) => getComputedStyle(node).animationName !== "none" || getComputedStyle(node).opacity !== "1")
+          .map((node) => node.textContent.slice(0, 40)),
       );
-    assert.ok(
-      sections.every((name) => name === "none"),
-      "a whole section is still being revealed as one lump",
-    );
-
-    /* And they are staggered against each other, which for a scrubbed
-       animation means their ranges are offset rather than their delays. */
-    const ranges = await page
-      .locator(".entries .reveal")
-      .evaluateAll((found) =>
-        found.map((node) => getComputedStyle(node).animationRangeStart),
-      );
-    assert.ok(
-      ranges.length >= 4,
-      `only ${ranges.length} feature entries reveal`,
-    );
-    assert.ok(
-      new Set(ranges).size > 1,
-      `every item reveals at the same point, so nothing is staggered: ${ranges[0]}`,
-    );
+    assert.deepEqual(moving, [], "text below the splash is animated");
   } finally {
     await context.close();
   }
@@ -3153,68 +3116,27 @@ test("reduced motion removes the pinning and the loops, and finishes the page", 
       "a ring still transitions transform with reduced motion",
     );
 
-    const reveals = await page.locator(".reveal").evaluateAll((found) =>
-      found.map((node) => ({
-        animation: getComputedStyle(node).animationName,
-        opacity: getComputedStyle(node).opacity,
-      })),
-    );
-    assert.ok(
-      reveals.every(
-        (item) => item.animation === "none" && item.opacity === "1",
-      ),
-      "an item is still revealing, or was left invisible, with reduced motion",
-    );
-  } finally {
-    await context.close();
-  }
-});
-
-test("the hand-rolled fallback stands down where the CSS works", async () => {
-  /* reveal.ts exists for browsers without scroll-driven animations. Where
-     they are supported it must do nothing at all, or an element gets moved
-     twice: once by the scrubbed animation and once by a transition. */
-  const { context, page } = await visitor({});
-  try {
-    await page.goto(`${base}/en/`);
-    await page.waitForLoadState("networkidle");
-
-    assert.ok(
-      await page.evaluate(() => CSS.supports("animation-timeline", "view()")),
-      "this browser cannot scrub, so the assertion below proves nothing",
-    );
     assert.equal(
       await page.locator("[data-reveal]").count(),
       0,
-      "the fallback marked elements in a browser whose CSS already reveals them",
+      "something is waiting to arrive with reduced motion",
     );
   } finally {
     await context.close();
   }
 });
 
-test("the hand-rolled fallback reveals items in a browser that cannot scrub", async () => {
-  /* The other half of the test above, and the only way to reach it here:
-     Chromium can scrub, so reveal.ts stands down and its actual behaviour
-     would never run in this suite. Telling the page that one feature query
-     answers no is enough to take the branch a Safari or Firefox visitor
-     takes, without pretending to be either. */
+test("what is below the fold waits, and arrives when it is reached", async () => {
   const { context, page } = await visitor({});
   try {
-    await context.addInitScript(() => {
-      const real = CSS.supports.bind(CSS);
-      CSS.supports = (...query) =>
-        query.some((part) => String(part).includes("animation-timeline"))
-          ? false
-          : real(...query);
-    });
     await page.goto(`${base}/en/`);
     await page.waitForLoadState("networkidle");
+    await page.waitForFunction(() => document.querySelector('[data-reveal="pending"]'));
 
     const waiting = page.locator('[data-reveal="pending"]');
     assert.ok(
       (await waiting.count()) > 0,
-      "the fallback marked nothing, so nothing below the fold would ever arrive",
+      "nothing was marked, so nothing below the fold would ever arrive",
     );
 
     /* Nothing already on screen is touched, because hiding what somebody is
@@ -3228,7 +3150,7 @@ test("the hand-rolled fallback reveals items in a browser that cannot scrub", as
     assert.equal(
       aboveTheFold,
       0,
-      "the fallback hid something the reader could already see",
+      "something the reader could already see was hidden",
     );
 
     /* A handle rather than the locator. `[data-reveal="pending"]` stops
@@ -3256,6 +3178,19 @@ test("the hand-rolled fallback reveals items in a browser that cannot scrub", as
       "in",
       "an item scrolled into view never arrived",
     );
+
+    /* And all of them end up drawn, once the reader has been past. */
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {
+        window.scrollTo(0, y);
+        await new Promise((resolve) => setTimeout(resolve, 60));
+      }
+    });
+    await page.waitForTimeout(1200);
+    const left = await page
+      .locator("main .wipe > *, main .rule > *")
+      .evaluateAll((found) => found.filter((node) => /[1-9]/.test(getComputedStyle(node).clipPath)).length);
+    assert.equal(left, 0, `${left} pictures and rules are still covered at the foot of the page`);
   } finally {
     await context.close();
   }
@@ -3524,57 +3459,46 @@ test("the frames wear the live flag, a different stripe each", async () => {
 
 /** The Features cells, in the order the catalogue lists them, by the name
     their crop is captured under (scripts/capture-landing-screens.mjs). */
-const CELL_SHOTS = ["journal", "lookback", "hrt", "surgeries", "tryouts", "eras", "voice", "summary"];
+const CELL_SHOTS = ["day", "scale", "cell-hrt", "cell-surgeries", "cell-tryouts", "cell-eras", "cell-voice", "cell-summary"];
 
-test("every Features cell shows its app icon and a detail of its screen", async () => {
-  /* Alicja asked for the cells to show what the app does rather than only
-     say it (2026-11-30): each carries the icon the app gives that area in its
-     More hub or tab bar, in an outlined box with no fill, and a crop of that
-     area's screen. */
+test("every feature shows a detail of its screen, and the first two show it large", async () => {
+  /* Alicja asked for the cells to show what the app does rather than only say
+     it (2026-11-30). Eight equal cells drew each crop 234px wide on a desktop,
+     too small to read, so Journal and Look back have a row each. */
   const { context, page } = await visitor({});
   try {
+    await page.setViewportSize({ width: 1440, height: 900 });
     for (const locale of ["en", "pl"]) {
       await page.goto(`${base}/${locale}/`);
       await page.waitForLoadState("networkidle");
-      const cells = page.locator(".holds > li");
-      assert.equal(await cells.count(), CELL_SHOTS.length, `${locale}: the cells and their crops do not pair up`);
-
-      const found = await cells.evaluateAll((nodes) =>
+      const found = await page.locator(".holds > li").evaluateAll((nodes) =>
         nodes.map((cell) => {
-          const tile = cell.querySelector(".cell-icon");
           const image = cell.querySelector(".cell-shot img");
+          const box = image.getBoundingClientRect();
           return {
-            heading: cell.querySelector(".cell-head")?.textContent.trim(),
-            glyph: Boolean(tile?.querySelector("svg path, svg rect, svg circle")),
-            fill: tile && getComputedStyle(tile).backgroundColor,
-            ink: tile && getComputedStyle(tile.querySelector("svg")).stroke,
-            paper: getComputedStyle(document.body).backgroundColor,
-            src: image && new URL(image.src).pathname,
-            alt: image?.alt.trim(),
+            heading: cell.querySelector("h3").textContent.trim(),
+            src: new URL(image.src).pathname,
+            alt: image.alt.trim(),
+            width: box.width,
+            /* The rows of the shot that are showing, from its own 864. */
+            rows: Math.round((box.height / box.width) * 864),
+            panel: image.parentElement.clientHeight - box.height,
           };
         }),
       );
-
-      const parse = (colour) => colour.match(/[\d.]+/g).slice(0, 3).map(Number);
-      const channel = (n) => {
-        const v = n / 255;
-        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-      };
-      const luminance = ([r, g, b]) => 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+      assert.equal(found.length, CELL_SHOTS.length, `${locale}: the features and their crops do not pair up`);
       for (const [at, cell] of found.entries()) {
-        assert.ok(cell.glyph, `${locale} ${cell.heading}: no icon`);
-        assert.match(cell.fill, /^rgba\(0, 0, 0, 0\)$|transparent/, `${locale} ${cell.heading}: the icon sits on a fill`);
-        const [bright, dark] = [luminance(parse(cell.ink)), luminance(parse(cell.paper))].sort((a, b) => b - a);
-        const ratio = (bright + 0.05) / (dark + 0.05);
-        /* An icon is a graphic, so 3:1 is its floor. */
-        assert.ok(ratio >= 3, `${locale} ${cell.heading}: the icon is ${ratio.toFixed(2)}:1 on the page`);
-
-        assert.equal(cell.src, `/screens/${locale}-cell-${CELL_SHOTS[at]}.webp`, `${locale} ${cell.heading}: wrong crop`);
+        assert.equal(cell.src, `/screens/${locale}-${CELL_SHOTS[at]}.webp`, `${locale} ${cell.heading}: wrong crop`);
         assert.ok(cell.alt && cell.alt !== cell.heading, `${locale} ${cell.heading}: the crop has no description of its own`);
+        assert.ok(cell.width >= (at < 2 ? 440 : 300), `${locale} ${cell.heading}: the crop is ${cell.width}px wide`);
+        assert.ok(cell.panel >= -1, `${locale} ${cell.heading}: the crop is taller than its panel, so it is cut`);
         const response = await page.request.get(base + cell.src);
         assert.equal(response.status(), 200, `${locale} ${cell.heading}: the crop is not in the build`);
-        assert.equal(response.headers()["content-type"], "image/webp");
       }
+      /* The photo in the sample journal's milestone starts at row 597 of the
+         English shot and 670 of the Polish, and it is a flat placeholder. */
+      const eras = found[CELL_SHOTS.indexOf("cell-eras")];
+      assert.ok(eras.rows < (locale === "en" ? 597 : 670), `${locale}: the Eras crop shows the placeholder photo`);
     }
   } finally {
     await context.close();
@@ -3589,7 +3513,7 @@ test("a cell crop that arrives late fades in rather than appearing in one frame"
   try {
     let release;
     const held = new Promise((resolve) => (release = resolve));
-    await page.route("**/screens/en-cell-journal.webp", async (route) => {
+    await page.route("**/screens/en-day.webp", async (route) => {
       await held;
       await route.continue();
     });
@@ -3692,7 +3616,7 @@ test("a flag change sweeps in over the one before it", async () => {
   }
 });
 
-for (const width of [390, 1280]) {
+for (const width of [320, 360, 390, 641, 820, 1040, 1280]) {
   test(`the page reserves room for the bar at ${width}px`, async () => {
     /* The chrome is fixed to the foot of the window, so the document has to
        reserve exactly as much room at its foot as the bar actually occupies.
@@ -3700,7 +3624,8 @@ for (const width of [390, 1280]) {
        - the controls decide the real height - so the two can drift apart, and
        when they do the last line of every page is under the bar.
 
-       They drift at 390 first, because the bar wraps to two rows there. */
+       They did, from 641 to about 1040px, where the bar wrapped to a second
+       row while the token still said one. */
     const { context, page } = await visitor({});
     try {
       await page.setViewportSize({ width, height: 844 });
@@ -3929,8 +3854,8 @@ for (const scheme of ["light", "dark"]) {
 
   test(`${scheme}: the action without scripting is this theme's own accent`, async () => {
     /* The state nothing was watching. The live flag's accent is published onto
-       the document by a script, and a registered custom property whose var()
-       resolves to nothing falls back to the value it was *registered* with -
+       the document by a script, and while it was a registered custom property a var()
+       that resolved to nothing fell back to the value it was *registered* with -
        one value, for one theme. So a page with no scripting painted the
        button in whatever that registration happened to say, which on the
        two-colour version was a pair of raw trans stripes under a white label
@@ -4341,8 +4266,7 @@ test("a flag change travels, and nothing arrives in one frame", async () => {
 
      Three things move on a flag change and they are three different
      mechanisms, which is why one of them passing says nothing about the other
-     two: the action's fill interpolates because --flag-accent is a registered
-     property, a ring's radius is a transition on transform, and the rule's
+     two: the action's fill is a transition on its own background, a ring's radius is a transition on transform, and the rule's
      sweep is a keyframed clip-path. The old build had a fourth case that
      looked fine at speed and was not - two flags with the same stripe count
      moved no ring at all - which is why the count of *distinct* values is
@@ -4373,8 +4297,8 @@ test("a flag change travels, and nothing arrives in one frame", async () => {
     );
 
     /* The fill. One flag change inside nine seconds, and the colour has to be
-       caught somewhere between the two - a registered property that stopped
-       being registered would jump, and would look identical in a screenshot. */
+       caught somewhere between the two - a fill that lost its
+       transition would jump, and would look identical in a screenshot. */
     const fills = samples.map((frame) => frame.fill);
     const distinctFills = new Set(fills);
     assert.ok(
@@ -4413,9 +4337,9 @@ test("a flag change travels, and nothing arrives in one frame", async () => {
 test("the motion system ships no animation runtime at all", async () => {
   /* Ticket 18 added motion.dev for one job, choreographing the hero stroke.
      Ticket 03's redesign has no stroke, and everything that replaced it - the
-     flag cycle, the breathing sun, the travelling band, the reveals, the
-     pinned pan - is CSS driven by tokens, plus one small hand-rolled
-     IntersectionObserver for browsers that cannot scrub. So the dependency
+     flag cycle, the breathing sun, the travelling band, the splash's
+     circle - is CSS driven by tokens, plus one small IntersectionObserver for
+     the pictures and rules that arrive. So the dependency
      went with the stroke rather than being kept in case.
 
      This is a landing page whose whole argument is that the app holds nothing
@@ -4481,6 +4405,288 @@ for (const locale of ["en", "pl"]) {
       assert.equal(await page.locator("article .frames li").count(), 8);
     } finally {
       await context.close();
+    }
+  });
+}
+
+// The landing audit of 2026-12-24
+
+for (const [width, height] of [[1280, 720], [1366, 768], [1024, 768], [1440, 900], [390, 844], [360, 740]]) {
+  test(`the first action is on the first screen at ${width}x${height}`, async () => {
+    const { context, page } = await visitor({});
+    try {
+      await page.setViewportSize({ width, height });
+      for (const locale of ["en", "pl"]) {
+        await page.goto(`${base}/${locale}/`);
+        await page.evaluate(() => document.fonts.ready);
+        const { action, bar } = await page.evaluate(() => ({
+          action: document.querySelector(".way.primary").getBoundingClientRect().bottom,
+          bar: document.querySelector("footer").getBoundingClientRect().top,
+        }));
+        assert.ok(action <= bar, `${locale}: the button ends at ${action} and the bar starts at ${bar}`);
+      }
+    } finally {
+      await context.close();
+    }
+  });
+}
+
+for (const [width, height] of [[1440, 900], [390, 844]]) {
+  test(`Get it on Android lands on the Android heading and a store at ${width}px`, async () => {
+    const { context, page } = await visitor({});
+    try {
+      await page.setViewportSize({ width, height });
+      await page.goto(`${base}/en/#get-it`);
+      await page.evaluate(() => document.fonts.ready);
+      const landed = await page.evaluate(() => {
+        const target = document.getElementById("get-it");
+        return {
+          heading: target.querySelector("h3")?.textContent,
+          top: target.getBoundingClientRect().top,
+          store: document.querySelector(".channels li p").getBoundingClientRect().bottom,
+          bar: document.querySelector("footer").getBoundingClientRect().top,
+        };
+      });
+      assert.equal(landed.heading, "On Android");
+      assert.ok(landed.top >= 0 && landed.top < 100, `the heading landed at ${landed.top}`);
+      assert.ok(landed.store <= landed.bar, `the first store ends at ${landed.store}, under the bar at ${landed.bar}`);
+    } finally {
+      await context.close();
+    }
+  });
+}
+
+test("the browser's Back does not replay the scroll, and an in-page link does travel", async () => {
+  const { context, page } = await visitor({});
+  try {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${base}/en/`);
+    await page.waitForLoadState("networkidle");
+    const positions = (act) =>
+      page.evaluate(
+        (act) =>
+          new Promise((resolve) => {
+            const seen = [];
+            if (act === "back") history.back();
+            else document.querySelector('a[href="#get-it"]').click();
+            const started = performance.now();
+            const sample = () => {
+              seen.push(Math.round(scrollY));
+              if (performance.now() - started < 1800) requestAnimationFrame(sample);
+              else resolve([...new Set(seen)]);
+            };
+            requestAnimationFrame(sample);
+          }),
+        act,
+      );
+    const travelled = await positions("link");
+    assert.ok(travelled.length > 10, `the in-page link jumped: ${travelled}`);
+    await page.locator(".more").click();
+    await page.waitForURL("**/privacy/");
+    const returned = await positions("back");
+    assert.ok(returned.length <= 4, `Back scrolled through ${returned.length} positions`);
+    assert.ok(returned.at(-1) > 1000, `Back did not return to where the reader was: ${returned}`);
+  } finally {
+    await context.close();
+  }
+});
+
+test("the splash's words are always one flag's ink on that flag's field", async () => {
+  /* The field and the ink used to ease from one flag to the next together, and
+     on ten of the sixteen changes they met: the words were gone for part of a
+     second. Sampled on every frame of two changes. */
+  const { context, page } = await visitor({});
+  try {
+    await page.goto(`${base}/en/`);
+    await page.waitForLoadState("networkidle");
+    const { pairs, opened } = await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          const pairs = new Set();
+          const opened = new Set();
+          const started = performance.now();
+          const sample = () => {
+            for (const field of document.querySelectorAll(".splash, .splash-next")) {
+              const word = getComputedStyle(field.querySelector(".tagline")).color;
+              pairs.add(`${getComputedStyle(field).backgroundColor}|${word}`);
+              if (field.matches(".splash-next")) opened.add(getComputedStyle(field).clipPath);
+            }
+            if (performance.now() - started < 11500) requestAnimationFrame(sample);
+            else resolve({ pairs: [...pairs], opened: opened.size });
+          };
+          requestAnimationFrame(sample);
+        }),
+    );
+    const finished = new Set(FIELD_BANDS.map(([, fill, ink]) => `${asRgb(fill)}|${asRgb(ink)}`));
+    assert.deepEqual(pairs.filter((pair) => !finished.has(pair)), [], "the words were painted in a colour between two flags");
+    assert.ok(pairs.length >= 2, "no flag change was seen");
+    assert.ok(opened >= 10, `the new field took ${opened} shapes, so it switched rather than opened`);
+  } finally {
+    await context.close();
+  }
+});
+
+test("the flag cycle can be paused and started again", async () => {
+  const { context, page } = await visitor({});
+  try {
+    await page.goto(`${base}/en/`);
+    await page.waitForLoadState("networkidle");
+    await page.getByRole("button", { name: "Pause the flags" }).click();
+    await page.waitForTimeout(1500);
+    const field = () => styleOf(page, ".splash", "backgroundColor");
+    const held = await field();
+    await page.waitForTimeout(5600);
+    assert.equal(await field(), held, "the flag changed while paused");
+    assert.equal(await styleOf(page, ".splash .sun", "animationPlayState"), "paused");
+    await page.getByRole("button", { name: "Play the flags" }).click();
+    await page.waitForTimeout(6300);
+    assert.notEqual(await field(), held, "the flags did not start again");
+  } finally {
+    await context.close();
+  }
+});
+
+for (const scheme of ["light", "dark"]) {
+  test(`${scheme}: the focus ring on the privacy field holds 3:1`, async () => {
+    const { context, page } = await visitor({ colorScheme: scheme });
+    try {
+      await page.goto(`${base}/en/`);
+      await page.keyboard.press("Tab");
+      await page.locator(".field .more").focus();
+      const [ring, field] = await page.evaluate(() => [
+        getComputedStyle(document.activeElement).outlineColor,
+        getComputedStyle(document.querySelector(".field")).backgroundColor,
+      ]);
+      const luminance = (colour) => {
+        const [r, g, b] = colour.match(/[\d.]+/g).slice(0, 3).map((n) => {
+          const v = Number(n) / 255;
+          return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const [bright, dark] = [luminance(ring), luminance(field)].sort((a, b) => b - a);
+      const ratio = (bright + 0.05) / (dark + 0.05);
+      assert.ok(ratio >= 3, `the ring is ${ratio.toFixed(2)}:1 on the field`);
+    } finally {
+      await context.close();
+    }
+  });
+}
+
+for (const scheme of ["light", "dark"]) {
+  test(`a ${scheme} system finds the theme control on its own word before the page's scripts arrive`, async () => {
+    /* The control used to be drawn on Light and correct itself on hydration.
+       Every module is held back; only the inline script in the head runs. */
+    const { context, page } = await visitor({ colorScheme: scheme });
+    try {
+      await page.route("**/*.js", (route) => route.abort());
+      await page.goto(`${base}/en/`);
+      const seen = await page.evaluate(() => {
+        const thumb = document.querySelector(".theme-control .switch-thumb").getBoundingClientRect();
+        const over = [...document.querySelectorAll(".theme-control button")].find((button) => {
+          const box = button.getBoundingClientRect();
+          const middle = thumb.left + thumb.width / 2;
+          return thumb.width > 0 && middle > box.left && middle < box.right;
+        });
+        return { word: over?.textContent.trim(), pressed: over?.getAttribute("aria-pressed") };
+      });
+      assert.equal(seen.pressed, null, "the page hydrated, so this proves nothing");
+      assert.equal(seen.word, scheme === "dark" ? "Dark" : "Light");
+    } finally {
+      await context.close();
+    }
+  });
+}
+
+test("the last theme pressed wins, even while an earlier press waits for its picture", async () => {
+  const { context, page } = await visitor({});
+  try {
+    await page.route("**/splash/*dark*", () => {});
+    await page.goto(`${base}/en/`);
+    await page.locator('.theme-control [aria-pressed="true"]').waitFor();
+    await page.evaluate(() => {
+      const [light, dark] = document.querySelectorAll(".theme-control button");
+      dark.click();
+      setTimeout(() => light.click(), 100);
+    });
+    await page.waitForTimeout(1200);
+    const pressed = await page.locator('.theme-control [aria-pressed="true"]').innerText();
+    assert.equal(pressed.trim(), "Light");
+    assert.equal(await themeNow(page), "light", "the page went dark after Light was pressed last");
+  } finally {
+    await context.close();
+  }
+});
+
+test("coming back to the splash finds it on the flag the page is on", async () => {
+  const { context, page } = await visitor({});
+  try {
+    await page.goto(`${base}/en/`);
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(6300);
+    await page.getByRole("button", { name: "Pause the flags" }).click();
+    await page.waitForTimeout(1200);
+    const held = await styleOf(page, ".splash", "backgroundColor");
+    assert.notEqual(held, asRgb(FIELD_BANDS[0][1]), "no flag change happened, so this proves nothing");
+    await page.locator(".more").click();
+    await page.waitForURL("**/privacy/");
+    await page.getByRole("link", { name: "engender", exact: true }).click();
+    await page.waitForURL(`${base}/en/`);
+    await page.locator(".splash").waitFor();
+    assert.equal(await styleOf(page, ".splash", "backgroundColor"), held);
+    assert.equal(await page.locator(".splash-next").count(), 0, "a paused page played a flag change");
+  } finally {
+    await context.close();
+  }
+});
+
+for (const locale of ["en", "pl"]) {
+  test(`${locale}: the privacy policy dates itself on its own line and its addresses are links`, async () => {
+    const { context, page } = await visitor({});
+    try {
+      await page.goto(`${base}/${locale}/privacy/`);
+      const updated = await page.locator(".updated").innerText();
+      assert.match(updated, /\d{4}(-\d\d-\d\d)?$/, `the date line runs on: ${updated}`);
+      assert.ok((await page.locator(".intro").innerText()).startsWith("engender"));
+      const plain = await page.locator("article p").evaluateAll((found) =>
+        found.flatMap((node) => {
+          const copy = node.cloneNode(true);
+          for (const link of copy.querySelectorAll("a")) link.remove();
+          return copy.textContent.match(/https:\/\/\S+|\S+@\S+/g) ?? [];
+        }),
+      );
+      assert.deepEqual(plain, [], "an address is plain text");
+      const hrefs = await page.locator('article a[href^="https:"], article a[href^="mailto:"]').evaluateAll((found) => found.map((a) => a.getAttribute("href")));
+      assert.ok(hrefs.length >= 5 && hrefs.every((href) => !/[.,)]$/.test(href)), `a link swallowed its punctuation: ${hrefs}`);
+    } finally {
+      await context.close();
+    }
+  });
+}
+
+for (const [size, width] of [["a browser font size of 32px", 390], ["a browser font size of 32px", 320]]) {
+  test(`${size} at ${width}px keeps every page in the window and the bar off the text`, async () => {
+    const large = await launchChromium({ args: ["--blink-settings=defaultFontSize=32"] });
+    try {
+      const page = await large.newPage({ viewport: { width, height: 844 } });
+      for (const locale of ["en", "pl"]) {
+        await page.goto(`${base}/${locale}/`);
+        await page.evaluate(() => document.fonts.ready);
+        const found = await page.evaluate(() => ({
+          root: getComputedStyle(document.documentElement).fontSize,
+          wide: document.documentElement.scrollWidth,
+          bar: getComputedStyle(document.querySelector("footer")).position,
+          cut: [...document.querySelectorAll(".nameplate p, .claim p, .way, footer a, footer button")]
+            .filter((node) => node.getClientRects().length && node.scrollWidth > node.clientWidth + 1 && getComputedStyle(node).display !== "inline")
+            .map((node) => node.textContent.trim()),
+        }));
+        assert.equal(found.root, "32px", "the browser ignored the font size, so this proves nothing");
+        assert.ok(found.wide <= width, `/${locale}/ is ${found.wide}px wide`);
+        assert.equal(found.bar, "static", "the bar still covers the page at this size");
+        assert.deepEqual(found.cut, [], `/${locale}/ cuts text off`);
+      }
+    } finally {
+      await large.close();
     }
   });
 }

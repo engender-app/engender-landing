@@ -42,7 +42,7 @@ what is current.
 
 *Gate: shipped.*
 
-> Disguise app renames the app to Notes on the launcher, lock screen and browser tab, and on Android it blocks screenshots. It is not encryption, and Android still shows the real name in App info, permission prompts, notification headers and the widget picker. Notifications hide sensitive titles unless you turn that off.
+> Disguise app renames the app to Notes on the launcher, lock screen and browser tab, and on Android it hides the Recents preview (on Android 12 and older it blocks screenshots too). It is not encryption, and Android still shows the real name in App info, permission prompts, notification headers and the widget picker. Notifications hide sensitive titles unless you turn that off.
 
 ### Android and network access
 

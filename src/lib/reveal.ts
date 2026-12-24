@@ -1,48 +1,35 @@
-/** The scroll reveals for browsers that cannot scrub them (ticket 17).
+/** The page's two arrivals: a picture uncovered from its top edge (`.wipe`)
+ * and an act's stripe rule drawn from the left (`.rule`). What each looks
+ * like is in base.css; this only decides when.
  *
- * Chromium does the whole thing in CSS, with `animation-timeline: view()` in
- * base.css, and gets it with scripting switched off. Everywhere else this
- * stands in: the same staggered arrival, driven by an IntersectionObserver,
- * with no scrubbing. Written here rather than installed, because a landing
- * page arguing that the app holds nothing back should not ship 40kb of
- * animation library to slide some paragraphs upward.
+ * On a clock rather than scrubbed by the scroll. Scrubbed, a card was half
+ * uncovered for as long as a reader paused there, and on a tall window it was
+ * finished before it had properly come into view.
  *
  * It adds movement and never anything else. With this file blocked, never
- * loaded or simply broken, every element it would have touched is already in
- * its finished state, which is what `.reveal` styles as when nothing marks it.
- *
- * `.wipe` is picked up here too. In CSS a wipe is a clip-path uncovering a
- * card from one edge, which is a different material from the prose rise on
- * purpose; the fallback gives both the rise, because clip-path scrubbed by
- * hand on every frame is exactly the expense this file exists to avoid, and
- * an arrival that arrives is the part that carries the meaning.
+ * loaded or broken, everything it would have touched is already drawn.
  */
 export function startReveals(): () => void {
-  /* Three ways to decide there is nothing to do here, in the order that costs
-     least. The support check is the important one: where the CSS works, this
-     must not also run, or an element gets moved by both. */
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
-  if (CSS.supports('animation-timeline', 'view()')) return () => {};
   if (!('IntersectionObserver' in window)) return () => {};
 
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
+        /* Once each: a reveal is an arrival, not a state that tracks the
+           scrollbar. */
         (entry.target as HTMLElement).dataset.reveal = 'in';
-        /* Once each. A reveal is an arrival, not a state that tracks the
-           scrollbar, and re-hiding something a reader has already read to
-           replay it on the way back up would be an animation with no reason
-           anybody could write down. */
         observer.unobserve(entry.target);
       }
     },
-    { rootMargin: '0px 0px -10% 0px' },
+    /* Less the bar at the foot of the window, which covers what is behind it. */
+    { threshold: 0.25, rootMargin: '0px 0px -72px 0px' },
   );
 
-  for (const item of document.querySelectorAll<HTMLElement>('.reveal, .wipe')) {
+  for (const item of document.querySelectorAll<HTMLElement>('main .wipe, main .rule')) {
     /* Only what is still below the fold. Hiding something that is already on
-       screen so it can fade back in is a flash in the face of somebody who
+       screen so it can come back in is a flash in the face of somebody who
        was reading it, and this file runs after the page has painted. */
     if (item.getBoundingClientRect().top < window.innerHeight) continue;
     item.dataset.reveal = 'pending';

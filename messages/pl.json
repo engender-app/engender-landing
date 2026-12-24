@@ -6,6 +6,8 @@
   "themeSystem": "Systemowy",
   "themeLight": "Jasny",
   "themeDark": "Ciemny",
+  "flagsPause": "Zatrzymaj flagi",
+  "flagsPlay": "Wznów flagi",
   "meta": {
     "cardAlt": "Logo i nazwa engender nad hasłem „Małe wpisy, pełen obraz”, z flagą transpłciową jako paskiem u dołu.",
     "landing": {
@@ -89,12 +91,8 @@
       "paragraphs": [
         "W sekcji Prywatność i dane wybierasz, jak otwierać dziennik. Może być stale odblokowany, ale może również korzystać z PIN-u, hasła czy odcisku palca. Możesz również skorzystać z opcji kamuflażu, który zmieni ekran blokady, ikonę oraz nazwę aplikacji w systemie na neutralną.",
         {
-          "lead": "Dostęp.",
-          "rest": " Hasło, PIN lub biometria."
-        },
-        {
           "lead": "Kamuflaż.",
-          "rest": " Karta przeglądarki pokazuje „Notatki” zamiast engender. Na Androidzie aplikacja dostaje neutralną nazwę i ikonę. Po odblokowaniu dziennika w środku aplikacja nie zmienia się w ogóle."
+          "rest": " Karta przeglądarki pokazuje „Notatki” zamiast engender. Po odblokowaniu w środku nic się nie zmienia."
         },
         {
           "lead": "Ponowna blokada.",
@@ -110,7 +108,7 @@
         },
         {
           "lead": "Szyfrowanie.",
-          "rest": " Cały dziennik, razem ze zdjęciami i nagraniami, jest zaszyfrowany. Na Androidzie klucza pilnuje magazyn kluczy w telefonie."
+          "rest": " Zdjęcia i nagrania są zaszyfrowane razem z dziennikiem. Na Androidzie klucza pilnuje magazyn kluczy w telefonie."
         }
       ]
     },
@@ -130,10 +128,10 @@
     }
   ],
   "sectionAcquisition": "Jak pobrać",
-  "acquisitionIntro": "engender działa w przeglądarce. Otwiera się od razu, bez instalacji i bez konta.",
+  "acquisitionIntro": "engender działa w przeglądarce. Otwiera się od razu, bez instalacji.",
   "startJournal": "Zacznij dziś",
   "installJournal": "Zainstaluj z przeglądarki",
-  "demo": { "link": "Zajrzyj do testowego dziennika", "note": "270 przykładowych wpisów" },
+  "demo": { "link": "Zajrzyj do testowego dziennika", "note": "z przykładowymi wpisami" },
   "getAndroid": "Pobierz na Androida",
   "getIphone": "Dodaj na iPhone'a",
   "iphone": {
@@ -142,7 +140,8 @@
     "steps": ["Otwórz journal.engender.app w Safari.", "Dotknij Udostępnij (może się chować pod ⋯).", "Wybierz Do ekranu początkowego."],
     "note": "Safari usuwa dane stron, których dawno nie otwierano. Dziennik dodany do ekranu początkowego jest przed tym chroniony."
   },
-  "acquisitionAndroid": "Aplikacja na Androida ma te same funkcje, co appka webowa. Poniżej są cztery miejsca pobrania; odnośniki pojawią się, gdy wydania będą dostępne.",
+  "androidHeading": "Na Androidzie",
+  "acquisitionAndroid": "Aplikacja na Androida ma te same funkcje co appka webowa. Poniżej są cztery miejsca pobrania.",
   "channelStatus": "Jeszcze niedostępne.",
   "channelReleased": "Dostępne.",
   "channels": [
@@ -152,7 +151,7 @@
     },
     {
       "name": "F-Droid",
-      "note": "Robi własną kopię z otwartego kodu, więc nie musisz ufać plikowi ode mnie."
+      "note": "Buduje aplikację z otwartego kodu i publikuje mój plik tylko wtedy, gdy oba są zgodne."
     },
     {
       "name": "Obtainium",
@@ -185,7 +184,7 @@
     },
     {
       "question": "Czy engender działa na iPhonie?",
-      "answer": "Tak, przez przeglądarkę. Aplikacji na iPhone'a nie ma i nie jest planowana, ale wersja webowa to w zasadzie ta sama aplikacja, z prawie tymi samymi funkcjami. Na sprzęcie Apple można ją otworzyć w Safari albo dodać do ekranu początkowego: Udostępnij, potem „Do ekranu początkowego”."
+      "answer": "Tak, przez przeglądarkę. Aplikacji na iPhone'a nie ma i nie jest planowana, ale wersja w przeglądarce ma prawie te same funkcje."
     },
     {
       "question": "Co, jeśli zgubię telefon albo zapomnę PIN-u?",
@@ -202,13 +201,14 @@
   ],
   "sectionSupport": "Kto to robi",
   "support": [
-    "Nazywam się Alicja Barankiewicz. Jestem osobą trans, na co dzień zajmuję się inżynierią danych w Warszawie, a engender robię sama. Nie stoi za nim żadna firma. Aplikacja jest darmowa, bez abonamentu i bez reklam.",
+    "Nazywam się Alicja Barankiewicz. Jestem osobą trans, na co dzień zajmuję się inżynierią danych w Warszawie, a engender robię sama. Nie stoi za nim żadna firma.",
     "Prowadzę też nazwozbior.pl, wyszukiwarkę wszystkich imion z rejestru PESEL dla osób, które szukają imienia dla siebie.",
-    "Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Są na twoim urządzeniu, a aplikacja na Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. W każdej chwili możesz wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON; zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są otwarte, więc każdy może prowadzić aplikację dalej albo napisać narzędzie do odczytu twojej kopii. Licencji nie da się cofnąć."
+    "Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Aplikacja na Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. Możesz wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON; zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są otwarte, więc każdy może prowadzić aplikację dalej albo napisać narzędzie do odczytu twojej kopii. Licencji GPLv3 nie da się cofnąć."
   ],
   "privacyPage": {
     "title": "Polityka prywatności",
-    "intro": "Ostatnia aktualizacja: 16 grudnia 2026 engender to dziennik tranzycji. Tworzy go i publikuje Alicja Barankiewicz w Warszawie. Ta polityka dotyczy aplikacji na Androida, aplikacji w przeglądarce, strony internetowej z przewodnikiem i wiadomości z prośbą o pomoc.",
+    "updated": "Ostatnia aktualizacja: 16 grudnia 2026",
+    "intro": "engender to dziennik tranzycji. Tworzy go i publikuje Alicja Barankiewicz w Warszawie. Ta polityka dotyczy aplikacji na Androida, aplikacji w przeglądarce, strony internetowej z przewodnikiem i wiadomości z prośbą o pomoc.",
     "guideLink": "Szczegóły znajdziesz w rozdziale Prywatność Przewodnika.",
     "sections": [
       {
@@ -948,7 +948,7 @@
           {
             "heading": "Co widzą inni",
             "paragraphs": [
-              "Kamuflaż aplikacji zmienia jej nazwę na Notatki w launcherze, na ekranie blokady i na karcie przeglądarki, a na Androidzie blokuje zrzuty ekranu. To nie szyfrowanie, a Android nadal pokazuje prawdziwą nazwę w informacjach o aplikacji, przy prośbach o uprawnienia, w nagłówkach powiadomień i w wyborze widżetów. Powiadomienia ukrywają wrażliwe tytuły, dopóki tego nie wyłączysz."
+              "Kamuflaż aplikacji zmienia jej nazwę na Notatki w launcherze, na ekranie blokady i na karcie przeglądarki, a na Androidzie ukrywa podgląd na liście ostatnich aplikacji (na Androidzie 12 i starszych blokuje też zrzuty ekranu). To nie szyfrowanie, a Android nadal pokazuje prawdziwą nazwę w informacjach o aplikacji, przy prośbach o uprawnienia, w nagłówkach powiadomień i w wyborze widżetów. Powiadomienia ukrywają wrażliwe tytuły, dopóki tego nie wyłączysz."
             ],
             "images": [
               {
@@ -1031,17 +1031,17 @@
     {
       "heading": "Dziennik",
       "body": "Jak minął twój dzień. Nastrój, notatka, własne skale, tagi, zdjęcia, notatka głosowa i miejsce na ciele, w którym pojawiła się dysforia albo euforia. Aby dodać wpis, wystarczy zaznaczyć nastrój.",
-      "alt": "Buźki nastroju od „okropnie” do „świetnie” z zaznaczonym „dobrze”, pod nimi suwak od dysforii do euforii i suwak kobiecości."
+      "alt": "Dwa wpisy z tego samego dnia, każdy z własną godziną i nastrojem."
     },
     {
       "heading": "Statystyki",
       "body": "Z dnia na dzień trudno zauważyć zmianę. Kilka miesięcy na jednym wykresie pokazuje ją od razu. Widać też, co podnosi albo obniża twoją dysforię.",
-      "alt": "Cztery kafelki statystyk: nastrój dzień po dniu, dwie skale naraz, jak tag zmienia nastrój i mapa ciała."
+      "alt": "Wykres pokazuje pół roku dziennych ocen na skali od dysforii do euforii."
     },
     {
       "heading": "HRT",
       "body": "Harmonogram przyjmowanych leków z przypomnieniem o następnej dawce i kończącym się zapasie, oraz wynikami badań na wykresie. Aplikacja nie podpowiada dawek i nie pokazuje norm laboratoryjnych.",
-      "alt": "Dni dawek walerianianu estradiolu, progesteronu i sertraliny, potem ostatnia dawka, następna i dzień końca zapasu."
+      "alt": "Dni dawek walerianianu estradiolu, progesteronu i sertraliny."
     },
     {
       "heading": "Operacje",
@@ -1065,9 +1065,38 @@
     },
     {
       "heading": "Zestawienie dla lekarza",
-      "body": "Już nic nie umknie ci na wizycie u endo. Dawki, wyniki badań, skutki uboczne i zauważone zmiany pokażesz na jednym wydruku, za wybrany okres i tylko z tymi sekcjami, które wybierzesz.",
+      "body": "Dawki, wyniki badań, skutki uboczne i zauważone zmiany na jednym wydruku na wizytę u endo, za wybrany czas i tylko z wybranymi sekcjami.",
       "alt": "Kuracja w zestawieniu dla lekarza: walerianian estradiolu, 4 mg domięśniowo co tydzień, od 30 maja 2025."
     }
   ],
-  "holdsAlso": "Poza tym: wyszukiwanie w notatkach i tagach, kamienie milowe z odliczaniem i rocznicami, listy do siebie, mapa kroków prawnych w Polsce z miejscem na własne, instytucje, w których po wyroku trzeba zmienić dane, czas noszenia bindera i tuckingu, sesje depilacji, kolejki do specjalistów, notatki o lekarzach, do których chodzisz, koszt każdej wizyty i recepty, przygotowanie do wizyty, Bezpieczna przestrzeń z dobrymi dniami i własną listą rzeczy, które pomagają, spis organizacji trans i telefonów zaufania dostępny bez internetu, jedna biblioteka zdjęć na wszystko i miejsce na skierowania i postanowienia sądu. Rok zapisków w Daylio da się zaimportować."
+  "holdsAlso": [
+    {
+      "lead": "Wyszukiwanie",
+      "rest": " w notatkach i tagach."
+    },
+    {
+      "lead": "Listy",
+      "rest": " do siebie, które otworzą się w wybranym dniu."
+    },
+    {
+      "lead": "Kroki prawne",
+      "rest": " w Polsce z miejscem na własne i instytucje, w których po wyroku trzeba zmienić dane."
+    },
+    {
+      "lead": "Bezpieczna przestrzeń.",
+      "rest": " Dobre dni, własna lista rzeczy, które pomagają, oraz spis organizacji trans i telefonów zaufania dostępny bez internetu."
+    },
+    {
+      "lead": "Wizyty.",
+      "rest": " Przygotowanie, kolejki do specjalistów, skierowania i koszt każdej wizyty."
+    },
+    {
+      "lead": "Czas noszenia",
+      "rest": " bindera i tuckingu oraz sesje depilacji."
+    },
+    {
+      "lead": "Daylio.",
+      "rest": " Zapiski stamtąd da się zaimportować."
+    }
+  ]
 }

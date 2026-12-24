@@ -21,9 +21,12 @@ for (const locale of ['en', 'pl']) {
       paragraphs.push(...block.split(/\n(?=- )/).map(item => plain(item.replace(/^- /, ''))));
     }
   }
+  /* The policy opens with its date, then the introduction. Joined, they read
+     as one run-on sentence at the top of the page. */
+  const [updated, ...introduction] = intro;
   const cataloguePath = `messages/${locale}.json`;
   const catalogue = JSON.parse(readFileSync(cataloguePath, 'utf8'));
-  catalogue.privacyPage = { ...catalogue.privacyPage, title, intro: intro.join(' '), sections };
+  catalogue.privacyPage = { ...catalogue.privacyPage, title, updated, intro: introduction.join(' '), sections };
   writeFileSync(cataloguePath, JSON.stringify(catalogue, null, 2) + '\n');
   const quote = paragraphs => '*Gate: shipped.*\n\n' + paragraphs.map(p => '> ' + p).join('\n>\n') + '\n';
   const copy = '# Privacy policy\n\nCopied from the Journal canonical policy. Run `node scripts/sync-privacy-policy.mjs /path/to/gender-diary` to update.\n\n'

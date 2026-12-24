@@ -14,6 +14,7 @@
   import { tick } from 'svelte';
   import { quintOut } from 'svelte/easing';
   import PageShell from '$lib/PageShell.svelte';
+  import { guardUnsent } from '$lib/unsent';
   import FlagSun from '$lib/FlagSun.svelte';
   import StripeRule from '$lib/StripeRule.svelte';
   import Mark from '$lib/Mark.svelte';
@@ -148,6 +149,11 @@
   const empty = $derived(attempted && !message);
 
   let mail = $state('');
+  /** What has already gone into a mail or onto the clipboard, so leaving after
+      that is not questioned. */
+  let handedOver = '';
+  guardUnsent(() => message !== '' && message !== handedOver);
+
   let copied = $state<{ ok: boolean; text: string } | null>(null);
 
   function sendable(): boolean {
@@ -170,6 +176,7 @@
   function send() {
     if (!sendable()) return;
     mail = mailtoUrl(f.emailSubject, message);
+    handedOver = message;
     follow(mail);
     announce(plain(f.sent));
   }
@@ -202,6 +209,7 @@
     const text = message;
     const ok = await writeClipboard(text);
     copied = { ok, text };
+    if (ok) handedOver = text;
     announce(plain(ok ? fill(f.copied, { address: SUPPORT_ADDRESS }) : f.copyFailed));
   }
 

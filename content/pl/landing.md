@@ -184,21 +184,28 @@ reader. „Trackować” is Alicja's word from the old section and stays.
 > wcześniejszymi nagraniami. Wysokość, rezonans i tempo mówienia opisują nagranie, ale
 > nie oceniają głosu.
 
-> **Zestawienie dla lekarza** Już nic nie umknie ci na wizycie u endo. Dawki, wyniki badań, skutki uboczne i zauważone zmiany pokażesz na jednym wydruku, za wybrany okres i tylko z tymi sekcjami, które wybierzesz.
+> **Zestawienie dla lekarza** Dawki, wyniki badań, skutki uboczne i zauważone zmiany na
+> jednym wydruku na wizytę u endo, za wybrany czas i tylko z wybranymi sekcjami.
 
 ### Also in there
 
 *Gate: shipped.*
 
-> Poza tym: wyszukiwanie w notatkach i tagach, kamienie milowe z odliczaniem i
-> rocznicami, listy do siebie, mapa kroków prawnych w Polsce z miejscem na własne,
-> instytucje, w których po wyroku trzeba zmienić dane, czas noszenia bindera i tuckingu,
-> sesje depilacji, kolejki do specjalistów, notatki o lekarzach, do których chodzisz,
-> koszt każdej wizyty i recepty, przygotowanie do wizyty, Bezpieczna przestrzeń z
-> dobrymi dniami i własną listą rzeczy, które pomagają, spis organizacji trans i
-> telefonów zaufania dostępny bez internetu, jedna biblioteka zdjęć na wszystko i
-> miejsce na skierowania i postanowienia sądu. Rok zapisków w Daylio da się
-> zaimportować.
+> **Wyszukiwanie** w notatkach i tagach.
+>
+> **Listy** do siebie, które otworzą się w wybranym dniu.
+>
+> **Kroki prawne** w Polsce z miejscem na własne i instytucje, w
+> których po wyroku trzeba zmienić dane.
+>
+> **Bezpieczna przestrzeń.** Dobre dni, własna lista rzeczy, które pomagają, oraz spis
+> organizacji trans i telefonów zaufania dostępny bez internetu.
+>
+> **Wizyty.** Przygotowanie, kolejki do specjalistów, skierowania i koszt każdej wizyty.
+>
+> **Czas noszenia** bindera i tuckingu oraz sesje depilacji.
+>
+> **Daylio.** Zapiski stamtąd da się zaimportować.
 
 ### Jeśli potrzebujesz prywatności
 
@@ -209,11 +216,8 @@ reader. „Trackować” is Alicja's word from the old section and stays.
 > opcji kamuflażu, który zmieni ekran blokady, ikonę oraz nazwę aplikacji w systemie na
 > neutralną.
 >
-> **Dostęp.** Hasło, PIN lub biometria.
->
-> **Kamuflaż.** Karta przeglądarki pokazuje „Notatki” zamiast engender. Na Androidzie
-> aplikacja dostaje neutralną nazwę i ikonę. Po odblokowaniu dziennika w środku aplikacja
-> nie zmienia się w ogóle.
+> **Kamuflaż.** Karta przeglądarki pokazuje „Notatki” zamiast engender. Po odblokowaniu
+> w środku nic się nie zmienia.
 >
 > **Ponowna blokada.** Dziennik może się blokować od razu po wyjściu z aplikacji, po
 > minucie, pięciu minutach albo dopiero po ponownym uruchomieniu.
@@ -224,7 +228,8 @@ reader. „Trackować” is Alicja's word from the old section and stays.
 > **Zrzuty i nagrania ekranu.** Na Androidzie włącz Blokuj zrzuty ekranu, żeby
 > zablokować zrzuty i nagrania oraz ukryć podgląd dziennika na liście ostatnich aplikacji.
 >
-> **Szyfrowanie.** Cały dziennik, razem ze zdjęciami i nagraniami, jest zaszyfrowany. Na Androidzie klucza pilnuje magazyn kluczy w telefonie.
+> **Szyfrowanie.** Zdjęcia i nagrania są zaszyfrowane razem z dziennikiem. Na Androidzie
+> klucza pilnuje magazyn kluczy w telefonie.
 
 ### Wygląd
 
@@ -274,9 +279,8 @@ trans” is blunter than the English original's „aplikacja”, and it is the a
 of what a Play install records: not that some app arrived, but which one. Polish carries
 this without a euphemism, so it does not get one.
 
-Play is listed last in both languages, and both say so. „Nie bez powodu” is the whole
-argument compressed, with the reason one line below on the Play entry itself, which is
-where a reader is looking when it matters.
+Play is listed last in both languages, with the reason on the Play entry itself, which
+is where a reader is looking when it matters.
 
 ### Odnośnik do dema
 
@@ -286,7 +290,8 @@ Drugi, cichszy sposób wejścia: odnośnik do `https://demo.engender.app/`, czyl
 aplikacji otwartej na przykładowym dzienniku. To odnośnik, nie przycisk, więc
 „Zacznij dziś” zostaje jedynym wypełnionym kształtem na stronie. Kształt Alicja
 wybrała 2026-12-05 z trzech wariantów: oko, pogrubiony odnośnik ze strzałką
-„Zajrzyj do testowego dziennika” i pod nim „270 przykładowych wpisów”. Słowa
+„Zajrzyj do testowego dziennika” i pod nim liczba przykładowych wpisów. Liczba zniknęła
+2026-12-24, bo zmienia się z rokiem. Słowa
 „testowy” i „przykładowy” są jej, zamiast „zmyślony”; po angielsku „sample”
 zamiast „made-up”.
 
@@ -315,7 +320,7 @@ tłumaczone. Źródła twierdzeń są w `faq-copy.md` tego ticketu.*
 > Na twoim urządzeniu, zaszyfrowany. engender nie ma kont ani serwera, na którym leżałyby wpisy, więc nie mogę ich przeczytać.
 
 > **Czy engender działa na iPhonie?**
-> Tak, przez przeglądarkę. Aplikacji na iPhone'a nie ma i nie jest planowana, ale wersja webowa to w zasadzie ta sama aplikacja, z prawie tymi samymi funkcjami. Na sprzęcie Apple można ją otworzyć w Safari albo dodać do ekranu początkowego: Udostępnij, potem „Do ekranu początkowego”.
+> Tak, przez przeglądarkę. Aplikacji na iPhone'a nie ma i nie jest planowana, ale wersja w przeglądarce ma prawie te same funkcje.
 
 > **Co, jeśli zgubię telefon albo zapomnę PIN-u?**
 > Nie odzyskam ani dziennika, ani PIN-u. Dziennik ze zgubionego telefonu przepada, chyba że masz kopię zapasową: zaszyfrowany plik wyeksportowany wcześniej i trzymany gdzie indziej. Na zapomniany PIN pomaga klucz odzyskiwania, ale trzeba go utworzyć zawczasu.
@@ -337,7 +342,6 @@ the heading does not gender the author.*
 
 > Nazywam się Alicja Barankiewicz. Jestem osobą trans, na co dzień zajmuję się
 > inżynierią danych w Warszawie, a engender robię sama. Nie stoi za nim żadna firma.
-> Aplikacja jest darmowa, bez abonamentu i bez reklam.
 >
 > Prowadzę też nazwozbior.pl, wyszukiwarkę wszystkich imion z rejestru PESEL dla osób,
 > które szukają imienia dla siebie.
@@ -351,7 +355,12 @@ is named in the same breath.
 *Gate: shipped. The Journal repository is public now, which was the condition this
 block waited on.*
 
-> Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Są na twoim urządzeniu, a aplikacja na Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. W każdej chwili możesz wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON; zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są otwarte, więc każdy może prowadzić aplikację dalej albo napisać narzędzie do odczytu twojej kopii. Licencji nie da się cofnąć.
+> Nawet jeśli porzucę ten projekt, łatwo dostaniesz się do swoich danych. Aplikacja na
+> Androida nie potrzebuje żadnego serwera, więc będzie działać dalej. Możesz
+> wyeksportować dziennik do CSV, które otworzy każdy arkusz kalkulacyjny, albo do JSON;
+> zaszyfrowana kopia zapasowa obejmuje też zdjęcia i nagrania. Kod i format kopii są
+> otwarte, więc każdy może prowadzić aplikację dalej albo napisać narzędzie do odczytu
+> twojej kopii. Licencji GPLv3 nie da się cofnąć.
 
 ### Support
 
