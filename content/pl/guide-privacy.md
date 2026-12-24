@@ -42,7 +42,7 @@ jest rozdział.
 
 *Gate: shipped.*
 
-> Kamuflaż aplikacji zmienia jej nazwę na Notatki w launcherze, na ekranie blokady i na karcie przeglądarki, a na Androidzie blokuje zrzuty ekranu. To nie szyfrowanie, a Android nadal pokazuje prawdziwą nazwę w informacjach o aplikacji, przy prośbach o uprawnienia, w nagłówkach powiadomień i w wyborze widżetów. Powiadomienia ukrywają wrażliwe tytuły, dopóki tego nie wyłączysz.
+> Kamuflaż aplikacji zmienia jej nazwę na Notatki w launcherze, na ekranie blokady i na karcie przeglądarki, a na Androidzie ukrywa podgląd na liście ostatnich aplikacji (na Androidzie 12 i starszych blokuje też zrzuty ekranu). To nie szyfrowanie, a Android nadal pokazuje prawdziwą nazwę w informacjach o aplikacji, przy prośbach o uprawnienia, w nagłówkach powiadomień i w wyborze widżetów. Powiadomienia ukrywają wrażliwe tytuły, dopóki tego nie wyłączysz.
 
 ### Android i połączenie z siecią
 

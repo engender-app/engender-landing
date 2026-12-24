@@ -31,13 +31,16 @@ const PERIOD_MS = 5000;
 let index = $state(0);
 let timer: ReturnType<typeof setInterval> | null = null;
 let holders = 0;
+/** Set by the reader, from the bar's pause button. Kept while they move from
+    page to page and not stored: it is a pause, not a preference. */
+let paused = $state(false);
 
 function tick() {
   index = (index + 1) % FLAGS.length;
 }
 
 function run() {
-  if (timer !== null || holders === 0) return;
+  if (timer !== null || holders === 0 || paused) return;
   /* A hidden document gets no timer at all rather than a paused one: nothing
      is owed to a tab in the background, and visibilitychange starts it again
      when the reader comes back. */
@@ -80,9 +83,18 @@ export function holdCycle(): () => void {
   };
 }
 
+export function toggleCycle(): void {
+  paused = !paused;
+  if (paused) halt();
+  else run();
+}
+
 export const flagCycle = {
   get flag(): Flag {
     return FLAGS[index];
+  },
+  get paused(): boolean {
+    return paused;
   },
   get activeIndex(): number {
     return index;

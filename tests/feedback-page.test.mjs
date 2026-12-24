@@ -198,6 +198,32 @@ test('Both languages: hreflang and the language switch point at each other, noin
   assert.ok(!sitemap.includes('/feedback/'), 'the sitemap lists the feedback page');
 });
 
+test('unsent answers are asked about before a link or a reload takes them', async () => {
+  const { context, page } = await visitor();
+  try {
+    await page.waitForLoadState('networkidle');
+    await page.fill('#feedback-good', 'Kalendarz');
+    let asked = 0;
+    page.on('dialog', (dialog) => {
+      asked += 1;
+      dialog.dismiss();
+    });
+    await page.click('footer a.brand');
+    await page.waitForTimeout(500);
+    assert.equal(asked, 1, 'the link left without asking');
+    assert.ok(page.url().endsWith('/pl/feedback/'), `the page was left anyway: ${page.url()}`);
+    assert.equal(await page.inputValue('#feedback-good'), 'Kalendarz');
+
+    // Once the answers are in a mail there is nothing left to lose.
+    await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /mail/i.test(b.textContent)).click());
+    await page.click('footer a.brand');
+    await page.waitForURL('**/pl/');
+    assert.equal(asked, 1, 'asked again about answers that were already sent');
+  } finally {
+    await context.close();
+  }
+});
+
 for (const { name, run } of tests) {
   try {
     await run();

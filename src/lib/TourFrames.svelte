@@ -19,7 +19,7 @@
 
 <ol class="frames" style:--across={across}>
   {#each screens as screen, at (screen)}
-    <li class="wipe" style:--reveal-index={screen}>
+    <li class="wipe" style:--reveal-index={at}>
       <!-- Shaped like the phone the screenshot is of, and edged in a
            different stripe of the live flag each, so a row of frames is
            several of the flag's colours rather than copies of one, and each

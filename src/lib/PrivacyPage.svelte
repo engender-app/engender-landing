@@ -1,6 +1,5 @@
 <script lang="ts">
   import PageShell from '$lib/PageShell.svelte';
-  import Prose from '$lib/Prose.svelte';
   import FlagSun from '$lib/FlagSun.svelte';
   import StripeRule from '$lib/StripeRule.svelte';
   import { messages, pathFor, type Locale } from '$lib/site';
@@ -8,6 +7,15 @@
   let { locale }: { locale: Locale } = $props();
 
   const privacy = $derived(messages[locale].privacyPage);
+
+  /* The policy is plain text in the catalogue, so its addresses are found
+     here. A full stop or comma after one belongs to the sentence. */
+  const ADDRESS = /(https:\/\/[^\s()]*[^\s().,]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/;
+  const linked = (text: string) =>
+    text.split(ADDRESS).map((part, index) => ({
+      text: part,
+      href: index % 2 ? (part.startsWith('https:') ? part : `mailto:${part}`) : undefined,
+    }));
 </script>
 
 <!-- The copy here is `content/*/privacy.md`'s, through the message catalogue,
@@ -30,22 +38,21 @@
     </div>
     <div class="masthead-inner">
       <h1>{privacy.title}</h1>
+      <p class="updated">{privacy.updated}</p>
       <p class="intro">{privacy.intro}</p>
     </div>
   </div>
 
   <article>
-    <!-- Per paragraph rather than per section. A section here can be 600px
-         tall, and 600px of page sliding 20px as it goes by is motion nobody
-         can see; the paragraphs arriving one after another is the same idea at
-         a size that reads. -->
     {#each privacy.sections as section (section.heading)}
       <section>
-        <div class="section-head reveal">
+        <div class="section-head">
           <h2>{section.heading}</h2>
           <StripeRule />
         </div>
-        <Prose paragraphs={section.paragraphs} reveal />
+        {#each section.paragraphs as paragraph, index (index)}
+          <p>{#each linked(paragraph) as part, at (at)}{#if part.href}<a href={part.href} rel="noopener">{part.text}</a>{:else}{part.text}{/if}{/each}</p>
+        {/each}
       </section>
     {/each}
     <p class="guide-link"><a href={pathFor(locale, 'guide-privacy')}>{privacy.guideLink}</a></p>
@@ -97,6 +104,12 @@
     margin: 0;
   }
 
+  .updated {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    color: var(--text-2);
+  }
+
   article {
     max-width: 48rem;
     margin: 0 auto;
@@ -131,14 +144,15 @@
     margin: 0;
   }
 
-  article :global(p) {
+  article p {
     max-width: 62ch;
     color: var(--text-2);
     overflow-wrap: anywhere;
   }
 
-  article :global(p strong) {
-    color: var(--text);
-    font-weight: var(--weight-bold);
+  /* The 44px target without moving the lines: padding on an inline box
+     reaches past its line and changes no layout. */
+  article p a {
+    padding-block: 0.7rem;
   }
 </style>

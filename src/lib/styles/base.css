@@ -128,72 +128,15 @@
 
 /* ---- The action's colour ------------------------------------------------ */
 
-/* One colour, registered rather than declared so it can be transitioned. An
-   ordinary custom property is a string as far as the cascade is concerned and
-   jumps from one value to the next; registered as a colour it interpolates,
-   and every rule reading it recomputes each frame.
+/* --flag-accent is the live flag's own --accent: the app's per-palette button
+   colour, copied value for value from its src/lib/theme/palettes.css, already
+   chosen there to be sat on. Each theme block below names its own fallback in
+   the var() that reads the published value, for a page without scripting.
 
-   This is the whole of the action's motion: it changes colour with the flag
-   and it does not move (Alicja, 2026-08-28). It was two colours and a
-   120-degree ramp until ticket 08; the ramp went with the app's, and what is
-   left is the flag's own --accent - the app's per-palette button colour,
-   copied value for value from its src/lib/theme/palettes.css, already chosen
-   there to be sat on.
-
-   The initial value below is the trans palette's light accent, and it is only
-   ever a last resort: each theme block names its own fallback in the var()
-   that reads the published value, because a registered property whose var()
-   resolves to nothing falls back to *this* value rather than to the theme's.
-   That is what the old two-colour version did, and it was wrong in a way
-   nothing could see: before hydration and for good without scripting, the
-   action painted the two raw trans stripes it was registered with - #5BCEFA
-   under a white label, 1.8:1 - and every test measured the recipe rather than
-   the button. Ticket 08's own first attempt reproduced it one step milder,
-   painting the light accent under the dark theme's near-black label at 3.7:1,
-   and the test that now reads the element's own background is what caught
-   it.
-
-   Outside every reduced-motion clamp deliberately, on the same reasoning as
-   --dur-crossfade: prefers-reduced-motion is about movement, and a change of
-   colour moves nothing. */
-@property --flag-accent {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #b85272;
-}
-
-/* The splash's field, and what reads on it. The app opens every door on a
-   solid band of the live flag's own colour with the screen's title on it
-   (its colour rule), and the splash is this site's door - Alicja, 2026-09-22:
-   "we treat it as a header basically". $lib/flags carries the eight bands,
-   which of the two inks each one takes, and why nonbinary's is deepened.
-
-   Registered for the same reason the accent is: as a plain custom property
-   the header would jump from one flag to the next, and as a colour it
-   interpolates over the motif's own duration, so the whole header changes
-   colour on the same clock as the sun drawn on it.
-
-   One pair for both themes. Ink does not change with the theme, only the
-   paper does, so this header is the same in light and dark and its contrast
-   is checked once rather than twice. */
-@property --field-flag {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #f5a9b8;
-}
-
-@property --field-flag-ink {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #101820;
-}
-
-:root {
-  transition:
-    --flag-accent var(--dur-motif) linear,
-    --field-flag var(--dur-motif) linear,
-    --field-flag-ink var(--dur-motif) linear;
-}
+   It changes in one step here, and the two buttons that wear it ease their
+   own background over --dur-motif. It used to be a registered property
+   easing on :root, with the splash's field and ink beside it, which restyled
+   the whole document on every frame of every flag change. */
 
 /* ---- The inks ----------------------------------------------------------- */
 
@@ -239,6 +182,13 @@
   /* The fallback is the trans palette's light accent: the flag a page
      without scripting rests on, in this theme's value. */
   --flag-accent: var(--flag-accent-light, #b85272);
+  /* Where the theme control's thumb sits and which word is bold, decided by
+     the same cascade as the paper so the control is right before any script. */
+  --theme-thumb: 0%;
+  --theme-light-weight: var(--weight-bold);
+  --theme-light-alone: none;
+  --theme-dark-alone: grid;
+  --theme-dark-weight: var(--weight-medium);
   color-scheme: light;
 }
 
@@ -254,6 +204,11 @@
     --accent-2: #63c4ee;
     --on-accent: #0d141a;
     --flag-accent: var(--flag-accent-dark, #f0a3b6);
+    --theme-thumb: 100%;
+    --theme-light-weight: var(--weight-medium);
+    --theme-dark-weight: var(--weight-bold);
+    --theme-light-alone: grid;
+    --theme-dark-alone: none;
     color-scheme: dark;
   }
 }
@@ -271,6 +226,11 @@
   --accent-2: #63c4ee;
   --on-accent: #0d141a;
   --flag-accent: var(--flag-accent-dark, #f0a3b6);
+  --theme-thumb: 100%;
+  --theme-light-weight: var(--weight-medium);
+  --theme-dark-weight: var(--weight-bold);
+  --theme-light-alone: grid;
+  --theme-dark-alone: none;
   color-scheme: dark;
 }
 
@@ -438,6 +398,9 @@ body {
   font-weight: var(--weight-regular);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* A web address in the middle of a sentence breaks rather than widening the
+     page: at 200% text one of them is wider than a phone. */
+  overflow-wrap: break-word;
   /* Room for the fixed bar at the foot, plus a line of air, so the last line
      of the page is never under it and never against it either. The cushion is
      also the margin the reservation needs: the bar's height is what its
@@ -487,6 +450,12 @@ a {
   border-radius: var(--r-block);
 }
 
+/* On an ink field the ring is the field's own foreground: --accent-2 measures
+   1.23:1 on the blue in light and 2.87:1 in dark. */
+.field :focus-visible {
+  outline-color: var(--on-field);
+}
+
 :root {
   /* The caret and the scrollbar, from the palette rather than from the
      browser's idea of grey. `color-scheme` above already tells the browser
@@ -502,24 +471,30 @@ a {
 
    Under reduced motion the rail is not rendered - it is movement tied to
    reading - so hiding the scrollbar there would leave no position indicator at
-   all and nothing to drag. Hence the media query: the two are a pair, and
+   all and nothing to drag. The same goes for a browser that cannot
+   drive the rail from the scroll. Hence the two conditions: the two are a pair, and
    neither should be removed without the other being present. Keyboard and wheel
    scrolling are untouched either way. */
 @media (prefers-reduced-motion: no-preference) {
-  :root {
-    scrollbar-width: none;
-  }
+  @supports (animation-timeline: scroll()) {
+    :root {
+      scrollbar-width: none;
+    }
 
-  :root::-webkit-scrollbar {
-    width: 0;
-    height: 0;
+    :root::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
   }
 }
 
 /* An in-page link travels to its target instead of jumping there in one
-   frame: the splash's Android button is one, and it crosses the whole page. */
+   frame. PageShell stamps the attribute on that click and takes it off when
+   the scroll ends. It is not a standing rule on :root, because then the
+   browser's own Back and every new page replayed the scroll too, about a
+   second of page rushing past on each. */
 @media (prefers-reduced-motion: no-preference) {
-  :root {
+  :root[data-scroll="smooth"] {
     scroll-behavior: smooth;
   }
 }
@@ -564,11 +539,14 @@ a {
   bottom: 0;
   z-index: 10;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem clamp(0.75rem, 2vw, 1.75rem);
+  gap: clamp(0.5rem, 1.6vw, 1.75rem);
   min-height: var(--footer-h);
   padding: 0.5rem clamp(1rem, 4vw, 2.5rem);
+  /* One row at every width, so --footer-h is true at every width: what gives
+     way as it narrows is in the media queries at the end of this section. The
+     wrap is for a browser that enlarges the text and nothing else. */
+  flex-wrap: wrap;
   /* Opaque, not glass. Content scrolls under it and the words have to hold. */
   background: var(--bg);
   /* Its own edge, so --outline rather than the --hairline a separator takes,
@@ -645,19 +623,9 @@ a {
   flex: none;
 }
 
-/* Wraps for the same reason the bar does. Somebody running large text has a
-   control row far wider than the phone it sits on, and a control that can only
-   lay itself out on one line pushes the whole document sideways. */
 .control {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-}
-
-.control-label {
-  color: var(--text-2);
-  font-size: 0.8125rem;
 }
 
 .control a,
@@ -699,7 +667,6 @@ a {
   border-radius: var(--r-track);
   border: 1px solid var(--outline);
   background: var(--surface-2);
-  overflow: clip;
 }
 
 .control .switch-option {
@@ -707,6 +674,7 @@ a {
   z-index: 1;
   display: grid;
   place-items: center;
+  background: none;
   min-height: var(--target);
   padding: 0.3rem 0.75rem;
   border: 0;
@@ -746,69 +714,154 @@ a {
   transform: translateX(100%);
 }
 
-.theme-control .switch[aria-checked="true"] .switch-thumb {
-  transform: translateX(100%);
+.theme-control .switch-thumb {
+  transform: translateX(var(--theme-thumb));
 }
 
-.theme-control .switch[aria-checked="true"] .switch-option:last-of-type,
-.theme-control .switch[aria-checked="false"] .switch-option:first-of-type {
-  font-weight: var(--weight-bold);
+.theme-control .switch-option:first-child {
+  font-weight: var(--theme-light-weight);
 }
 
-.control .switch:focus-visible,
+.theme-control .switch-option:nth-child(2) {
+  font-weight: var(--theme-dark-weight);
+}
+
+/* Above the other half, so the ring is whole. */
 .control .switch-option:focus-visible {
+  z-index: 2;
   outline: 2px solid var(--accent-2);
   outline-offset: 3px;
 }
 
-/* On a phone the bar drops its labels out of the layout - not out of the
-   accessibility tree, see .vh - and the rights line with them, so the two
-   switches and the two links get the width. */
-@media (max-width: 40rem) {
-  :root {
-    /* Two rows of controls, so the page reserves two rows of room. */
-    --footer-h: 128px;
-  }
+.option-icon,
+.option-code {
+  display: none;
+}
 
-  .bar {
-    gap: 0.4rem 0.6rem;
-    padding-inline: 0.75rem;
-  }
+.option-code::before {
+  content: attr(data-code);
+}
 
-  .bar .control-label,
+/* The flag cycle's pause. It stops the sun's breath too, and is not drawn at
+   all where nothing moves by itself: no script, or reduced motion. */
+.control .cycle-button {
+  justify-content: center;
+  flex: none;
+  width: var(--target);
+  padding: 0;
+}
+
+.cycle-button svg {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control .cycle-button {
+    display: none;
+  }
+}
+
+:root:not([data-js]) .cycle-button {
+  display: none;
+}
+
+/* The rights line is the first thing to give way. */
+@media (max-width: 66rem) {
   .bar-rights {
+    display: none;
+  }
+}
+
+/* On a phone the words give way to signs: the source link and the two themes
+   keep their icon, and each of the two controls is only its other half: the
+   language and the theme a press would give. Every accessible name stays the word. Two rows of controls stood
+   here before and took 128px of a 844px screen. */
+@media (max-width: 47.99rem) {
+  .bar {
+    gap: 0.25rem;
+    padding-inline: 0.5rem;
+  }
+
+  .brand-name,
+  .source-word,
+  .option-word {
     position: absolute;
     width: 1px;
     height: 1px;
-    margin: -1px;
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
   }
 
-  /* A line break rather than a gap. On a phone the links and the two switches
-     cannot share a row and stay pressable - squeezed onto one line the switch
-     halves measured 23.5px against a 44px floor - so the spacer becomes a
-     full-width break and the controls take a row of their own. The bar is two
-     rows there, and --footer-h below reserves the room for both. */
-  .bar-spacer {
-    flex-basis: 100%;
-    height: 0;
+  .source-link {
+    justify-content: center;
+    min-width: var(--target);
+    font-size: 1.125rem;
   }
 
-  .control {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .control .switch {
-    width: 100%;
-    min-width: 0;
+  .option-icon,
+  .option-code {
+    display: block;
   }
 
   .control .switch-option {
-    padding-inline: 0.4rem;
-    font-size: 0.78125rem;
+    min-width: var(--target);
+    padding-inline: 0;
+  }
+
+  .brand {
+    justify-content: center;
+    min-width: var(--target);
+  }
+
+  .control .switch {
+    display: flex;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .control .switch-thumb,
+  .language-control [aria-current="page"] {
+    display: none;
+  }
+
+  .theme-control .switch-option:first-child {
+    display: var(--theme-light-alone);
+  }
+
+  .theme-control .switch-option:nth-child(2) {
+    display: var(--theme-dark-alone);
+  }
+
+  .control .switch-option {
+    border: 1px solid var(--outline);
+  }
+}
+
+@media (max-width: 21.99rem) {
+  .source-link {
+    display: none;
+  }
+}
+
+/* Text at 200% on a phone, a page zoomed to 400%, or a phone on its side: a
+   bar fixed over the page would cover too much of it, so it goes to the foot
+   of the document and wraps as it likes. rem in a media query is the reader's
+   own text size, which is what makes this fire for large text. */
+@media (max-width: 19.99rem), (max-height: 20rem) {
+  .bar {
+    position: static;
+    flex-wrap: wrap;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+
+  :root {
+    scroll-padding-bottom: 1rem;
   }
 }
 
@@ -874,6 +927,21 @@ a {
 }
 
 /* ---- Motion ---------------------------------------------------------- */
+
+/* A theme change is one crossfade of the whole page, so nothing in the new
+   page may still be easing between two themes underneath it. The control's own
+   thumb and labels are the exception: they are what moved. */
+:root[data-theme-swap],
+:root[data-theme-swap] *:not(.theme-control *) {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme-swap]::view-transition-old(root),
+  :root[data-theme-swap]::view-transition-new(root) {
+    animation-duration: var(--dur-med);
+  }
+}
 
 /* Guide chapter navigation uses the native view transition API. Only opacity
    changes, including for readers who prefer reduced motion. */
@@ -943,9 +1011,9 @@ a {
      computes to `all 0s ease` on a WebView that cannot parse it, which would
      strand the hover's transform as well. */
   .cta {
-    transition-property: transform;
-    transition-duration: var(--dur-press);
-    transition-timing-function: var(--ease-press);
+    transition-property: transform, background-color;
+    transition-duration: var(--dur-press), var(--dur-motif);
+    transition-timing-function: var(--ease-press), linear;
   }
 
   .cta:hover {
@@ -956,73 +1024,34 @@ a {
     transform: translateY(0) scale(0.97);
   }
 
-  /* Tier 2, arrival. Per item rather than per section: a 600px block sliding
-     20px is invisible by construction, and `--reveal-index` is an item's
-     position in its own group.
+  /* Tier 2, arrival, and there are two of them. A picture is uncovered from
+     its top edge once a quarter of it is on screen, and an act's stripe rule
+     is drawn from the left as the act arrives. Prose does not move: every
+     paragraph used to rise 20px as it came into view, thirty-five blocks of
+     it, which said nothing and left text half-faded beside text that was
+     solid.
 
-     Scroll-driven and CSS-only, so a Chromium visitor gets it with scripting
-     switched off. Browsers without scroll-driven animations skip this block
-     and get $lib/reveal.ts instead. Browsers with neither show the finished
-     page, which is what `.reveal` styles as when nothing touches it. */
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: rise 1ms linear both;
-      animation-timeline: view();
-      /* The stagger is the offset, because a scrubbed animation has no delay
-         to give it: two cards side by side enter the viewport on the same
-         frame and would otherwise land together. Capped at the fifth item so
-         a long list does not push its tail off the bottom. */
-      animation-range: entry calc(5% + min(var(--reveal-index, 0), 4) * 7%)
-        entry calc(55% + min(var(--reveal-index, 0), 4) * 7%);
-    }
-
-    /* Tier 3, a change inside one region: a wipe uncovering from one edge,
-       capped to a block-sized area the way the app caps it. Blocks get this
-       instead of the rise, so a row of frames and a column of prose do not
-       arrive identically - and because the app's rule for a block is that it
-       slides in from its own edge and clips, and never fades up from nothing
-       (the app's motion rule). The 0.4 opacity this used to start at was exactly that
-       fade, so it is gone: a block is either uncovered or not yet drawn. */
-    .wipe {
-      animation: uncover 1ms linear both;
-      animation-timeline: view();
-      animation-range: entry 8% entry 52%;
-    }
+     $lib/reveal.ts marks only what is below the fold when it runs, so nothing
+     already on screen blinks out and back in, and without scripting nothing
+     is ever hidden. The clip is on what is inside the marked
+     element: the observer counts an element's own clip-path, so one that hid
+     itself was never seen to arrive. */
+  .wipe[data-reveal="pending"] > * {
+    clip-path: inset(0 0 100% 0);
   }
 
-  @keyframes uncover {
-    from {
-      clip-path: inset(0 0 100% 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
+  .wipe[data-reveal="in"] > * {
+    clip-path: inset(0);
+    transition: clip-path var(--dur-slow) var(--ease-out);
+    transition-delay: calc(var(--reveal-index, 0) * var(--stagger-step));
   }
 
-  /* The hand-rolled half, for browsers without the above. reveal.ts marks
-     only what is below the fold when it runs, so nothing already on screen
-     blinks out and back in, and it never marks anything at all when the
-     rules above are supported. */
-  [data-reveal="pending"] {
-    opacity: 0;
-    transform: translateY(1.25rem);
+  .rule[data-reveal="pending"] > * {
+    clip-path: inset(0 100% 0 0);
   }
 
-  [data-reveal="in"] {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity var(--dur-authored) var(--ease-out),
-      transform var(--dur-authored) var(--ease-out);
-    transition-delay: calc(min(var(--reveal-index, 0), 4) * 70ms);
-  }
-
-  /* The tour's pan. The distance is the strip's own width less a windowful,
-     and the min() keeps a strip narrower than the window from sliding the
-     wrong way on a very wide screen. */
-  @keyframes pan {
-    to {
-      transform: translateX(min(0px, calc(-100% + 100vw)));
-    }
+  .rule[data-reveal="in"] > * {
+    clip-path: inset(0);
+    transition: clip-path var(--dur-authored) var(--ease-out-soft);
   }
 }

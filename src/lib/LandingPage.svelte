@@ -4,10 +4,9 @@
   import FlagSun from '$lib/FlagSun.svelte';
   import StripeRule from '$lib/StripeRule.svelte';
   import Mark from '$lib/Mark.svelte';
-  import { FLAGS } from '$lib/flags';
+  import { untrack } from 'svelte';
+  import { FLAGS, type Flag } from '$lib/flags';
   import { flagCycle } from '$lib/flagCycle.svelte';
-  import { APP_ICONS, type AppIcon } from '$lib/appIcons';
-  import CELL_SHOT_SIZES from '$lib/cellShots.json';
   import { DEMO_URL, FDROID_URL, JOURNAL_INSTALL_URL, JOURNAL_URL, RELEASES_URL, messages, pathFor, type Locale } from '$lib/site';
 
   let { locale }: { locale: Locale } = $props();
@@ -56,26 +55,53 @@
     image.addEventListener('error', arrive, { once: true });
   }
 
-  /* By index into `m.holds`: the icon the app gives each cell's area, and the
-     crop of its screen that the Journal's
-     scripts/site-screens/capture-landing-screens.mjs takes under
-     that name. The cells show what each area looks like rather than only
-     saying it (Alicja, 2026-11-30). */
-  const CELLS: { icon: AppIcon; shot: keyof (typeof CELL_SHOT_SIZES)['en'] }[] = [
-    { icon: 'calendar', shot: 'journal' },
-    { icon: 'stats', shot: 'lookback' },
-    { icon: 'pill', shot: 'hrt' },
-    { icon: 'clipboard', shot: 'surgeries' },
-    { icon: 'hanger', shot: 'tryouts' },
-    { icon: 'summit', shot: 'eras' },
-    { icon: 'waveform', shot: 'voice' },
-    { icon: 'share', shot: 'summary' },
+  /* The splash's field. `shown` is the flag it has settled on, `next` the one
+     opening over it. A plain comparison against `shown` would make the effect
+     read what it writes, so what it compares against is kept outside the
+     graph, the way StripeRule does it. */
+  let shown = $state<Flag>(FLAGS[0]);
+  let next = $state<Flag | null>(null);
+  let seen: Flag = FLAGS[0];
+
+  function settle() {
+    if (next) shown = next;
+    next = null;
+  }
+
+  $effect(() => {
+    const live = flagCycle.flag;
+    if (live === seen) return;
+    seen = live;
+    /* One still opening lands before the following one starts. */
+    untrack(settle);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) shown = live;
+    else next = live;
+  });
+
+  /* Which screen each cell shows, by index into `m.holds`, and which rows of
+     it. Every cut falls in an empty band of the shot, per language because the
+     Polish wraps differently, so no word is sliced and no half of the next
+     thing shows. In the shot's own pixels, all of them 864 wide; the Journal's
+     scripts/site-screens/capture-landing-screens.mjs takes them.
+
+     The first two are the reason the app exists, so they get a row each at a
+     size their own labels can be read at. Eras stops above the entry's photo,
+     which in the sample journal is a flat placeholder. */
+  type Cut = { shot: string; height: number; from: number; to: Record<Locale, number> };
+  const LEADS: Cut[] = [
+    { shot: 'day', height: 1536, from: 330, to: { en: 1180, pl: 1180 } },
+    { shot: 'scale', height: 1536, from: 330, to: { en: 1100, pl: 1100 } },
   ];
-  /* The panel every crop sits in is the tallest crop's shape, across both
-     languages, so a row of cells lines up whichever one is tallest. */
-  const SHOT_PANEL = Math.max(
-    ...Object.values(CELL_SHOT_SIZES).flatMap((sizes) => Object.values(sizes).map(([w, h]) => h / w)),
-  );
+  const CELLS: Cut[] = [
+    { shot: 'cell-hrt', height: 1160, from: 0, to: { en: 480, pl: 480 } },
+    { shot: 'cell-surgeries', height: 1160, from: 0, to: { en: 438, pl: 484 } },
+    { shot: 'cell-tryouts', height: 1160, from: 0, to: { en: 486, pl: 486 } },
+    { shot: 'cell-eras', height: 1160, from: 0, to: { en: 488, pl: 552 } },
+    { shot: 'cell-voice', height: 1160, from: 0, to: { en: 409, pl: 409 } },
+    { shot: 'cell-summary', height: 1160, from: 0, to: { en: 497, pl: 497 } },
+  ];
+  /* One panel shape per language, the tallest cut's, so a row lines up. */
+  const panel = $derived(Math.max(...CELLS.map((cell) => cell.to[locale] - cell.from)));
 
   /* The groups whose presentation is not a plain list of sentences. */
   const CAREFUL_GROUP = 'careful';
@@ -94,7 +120,7 @@
        meets the word, completes the pun themselves, and only then is told what
        the app does (Alicja's decision, 2026-08-27). Nothing here explains the
        joke, which is the whole trick. -->
-  <div class="splash">
+  <div class="splash" style:--field={shown.field.fill} style:--field-ink={shown.field.ink}>
     <div class="sun-well" aria-hidden="true">
       <!-- Sized in px and vw, never rem. A rem clamp scales with the root
            font size, so at 200% text this motif's *floor* doubled to 640px on
@@ -105,54 +131,26 @@
       <FlagSun placement="corner" size="var(--splash-sun)" />
     </div>
 
+    {@render entry(true)}
 
-    <div class="sheet">
-      <!-- The name, then its definition directly under it as one block: the
-           entry annotates the name rather than standing apart from it
-           (Alicja's note, 2026-08-27). The tests read the site name off this
-           element, so no text-transform: innerText reports the transformed
-           casing. -->
-      <!-- The site's name is the h1 and it is not drawn: the headword below
-           says the word already, twice over would be a stutter, and Alicja
-           asked for the small one at the top to go. It stays in the document
-           because a landing page's h1 is its name, and the tests and the
-           metadata read it here. -->
-      <h1 class="vh">{m.pageTitle}</h1>
-
-      <div class="nameplate enter" style:--enter={0}>
-        <!-- The app's mark in line with its name, as a lockup (Alicja,
-             2026-11-25). The same file the bar uses, so it cannot drift from
-             the app's generated mark. Decorative: the headword says the name,
-             and an image adds nothing to the innerText the tests read. The
-             word has a span of its own so the contrast pass measures the word
-             against the field, not against the mark's stripes. -->
-        <p class="headword"><img class="lockup-mark" src="/mark.svg" alt="" aria-hidden="true" width="64" height="64" /><span>{m.hero.definition.headword}</span></p>
-        <p class="grammar tnum">
-          <em>{m.hero.definition.grammar}</em>&nbsp;{m.hero.definition.phonetics}
-        </p>
-        <p class="sense">{m.hero.definition.sense}</p>
+    <!-- A flag change opens the next flag's field as a circle from behind the
+         sun. The words are drawn a second time inside it, in that field's own
+         ink, so each letter changes colour as the edge crosses it and every
+         pixel is always one finished pair. Easing one ink into the other took
+         the text through the field's own colour: on ten of the sixteen changes
+         it was gone for part of a second. -->
+    {#if next}
+      <div
+        class="splash-next"
+        style:--field={next.field.fill}
+        style:--field-ink={next.field.ink}
+        aria-hidden="true"
+        inert
+        onanimationend={(event) => event.target === event.currentTarget && settle()}
+      >
+        {@render entry(false)}
       </div>
-
-      <!-- Flush with the nameplate above it, not indented. The indent read as
-           an accident rather than as a hierarchy (Alicja's note). -->
-      <div class="claim">
-        <p class="headline enter" style:--enter={1}>{m.hero.headline}</p>
-        <p class="subheadline enter" style:--enter={2}>{m.hero.subheadline}</p>
-        <p class="tagline enter" style:--enter={3}>{m.hero.tagline}</p>
-      </div>
-
-      <!-- The app's real entry screen, mood and gender scales set, in the
-           column the motif used to have to
-           itself, standing up out of the field's bottom edge. The splash's
-           clip cuts it there, so it reads as a phone rising rather than a
-           picture placed. Hidden from assistive tech: it is an illustration
-           of the words beside it, and its own text is a screenshot's. -->
-      <div class="screen enter" style:--enter={2} aria-hidden="true">
-        <!-- Lazy so the theme that is not showing is never fetched. -->
-        <img class="light" src="/splash/{locale}-entry.webp" alt="" width="390" height="844" loading="lazy" />
-        <img class="dark" src="/splash/{locale}-entry-dark.webp" alt="" width="390" height="844" loading="lazy" />
-      </div>
-    </div>
+    {/if}
   </div>
 
   <!-- Off the field and on the page. The app's own doors put the title on
@@ -216,42 +214,39 @@
 
   <section class="features">
     <div class="features-head">
-      <div class="section-head reveal">
+      <div class="section-head">
         <h2>{m.sectionFeatures}</h2>
         <StripeRule />
       </div>
       <!-- The one thing the old "What this is" section said that nothing else
            on the page does: the app decides nothing about you. -->
-      <p class="features-intro reveal">{m.featuresIntro}</p>
+      <p class="features-intro">{m.featuresIntro}</p>
     </div>
     <!-- What a reader came looking for, in the order Alicja gave (ticket
          10), rather than the app's own information architecture. -->
-    <ul class="holds cells" style:--shot-panel={1 / SHOT_PANEL}>
-      {#each m.holds as hold, index (hold.heading)}
-        {@const [shotWidth, shotHeight] = CELL_SHOT_SIZES[locale][CELLS[index].shot]}
-        <li class="wipe" style:--reveal-index={index}>
-          <div class="cell-title">
-            <span class="cell-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                {@html APP_ICONS[CELLS[index].icon]}
-              </svg>
-            </span>
-            <h3 class="cell-head">{hold.heading}</h3>
+    <ul class="holds leads">
+      {#each m.holds.slice(0, LEADS.length) as hold, index (hold.heading)}
+        <li>
+          <div class="lead-words">
+            <h3>{hold.heading}</h3>
+            <p>{hold.body}</p>
           </div>
-          <div class="cell-shot" use:fadeInOnLoad>
-            <img
-              src="/screens/{locale}-cell-{CELLS[index].shot}.webp"
-              alt={hold.alt}
-              width={shotWidth}
-              height={shotHeight}
-              loading="lazy"
-            />
-          </div>
+          {@render crop(LEADS[index], hold.alt, 0)}
+        </li>
+      {/each}
+    </ul>
+    <ul class="holds cells" style:--panel="864 / {panel}">
+      {#each m.holds.slice(LEADS.length) as hold, index (hold.heading)}
+        <li>
+          {@render crop(CELLS[index], hold.alt, index % 3)}
+          <h3 class="cell-head">{hold.heading}</h3>
           <p>{hold.body}</p>
         </li>
       {/each}
     </ul>
-    <p class="also reveal">{m.holdsAlso}</p>
+    <div class="entries also">
+      <Prose paragraphs={m.holdsAlso} />
+    </div>
 
     <div class="feature-groups">
       {#each featureGroups as group (group.id)}
@@ -266,13 +261,13 @@
        (base.css), so this block is the same blue in either theme. -->
   <section class="privacy field field-blue">
     <div class="field-inner">
-      <div class="section-head reveal">
+      <div class="section-head">
         <h2>{m.sectionPrivacy}</h2>
         <StripeRule />
       </div>
       <div class="privacy-copy">
-        <div class="lede"><Prose paragraphs={m.privacyHandoff.slice(0, 1)} reveal /></div>
-        <div class="privacy-rest reveal">
+        <div class="lede"><Prose paragraphs={m.privacyHandoff.slice(0, 1)} /></div>
+        <div class="privacy-rest">
           <Prose paragraphs={m.privacyHandoff.slice(1)} />
           <p class="more-line">
             <a class="more" href={pathFor(locale, 'privacy')}>{m.privacyPage.title}</a>
@@ -292,43 +287,38 @@
   {/if}
 
   <section class="support-section">
-    <div class="section-head reveal">
+    <div class="section-head">
       <h2>{m.sectionSupport}</h2>
       <StripeRule />
     </div>
-    <div class="support reveal">
-      <Prose paragraphs={m.support} reveal />
+    <div class="support">
+      <Prose paragraphs={m.support} />
     </div>
   </section>
 
-  <section class="acquisition-wrap" id="get-it">
+  <section class="acquisition-wrap">
     <div class="acquisition">
       <div class="acquisition-head">
-        <div class="section-head reveal">
+        <div class="section-head">
           <h2>{m.sectionAcquisition}</h2>
           <StripeRule />
         </div>
-        <p class="reveal">{m.acquisitionIntro}</p>
+        <p>{m.acquisitionIntro}</p>
       </div>
 
       <!-- The primary action, again at the moment a reader has just finished
            deciding: a plain link, in this tab, to the URL and nothing appended
            to it. What may not ride along with it is on JOURNAL_URL in
            $lib/site. -->
-      <p class="acquisition-action reveal"><a class="cta" href={JOURNAL_URL}>{m.startJournal}</a></p>
+      <p class="acquisition-action"><a class="cta" href={JOURNAL_URL}>{m.startJournal}</a></p>
 
-      <div class="iphone reveal" id="iphone">
-        <h3>{m.iphone.heading}</h3>
-        <p>{m.iphone.intro}</p>
-        <ol>
-          {#each m.iphone.steps as step (step)}
-            <li>{step}</li>
-          {/each}
-        </ol>
-        <p>{m.iphone.note}</p>
+      <!-- Where the splash's Android button lands. The heading is what tells
+           a reader they arrived: this used to open on the iPhone steps, with
+           the stores below the fold. -->
+      <div class="route android" id="get-it">
+        <h3>{m.androidHeading}</h3>
+        <p>{m.acquisitionAndroid}</p>
       </div>
-
-      <p class="android reveal">{m.acquisitionAndroid}</p>
 
       <!-- The three that do not report an install to Google first, alphabetical
            among themselves, and Google Play last. Unlike the splash's badges,
@@ -336,8 +326,8 @@
            becomes a link only when it has an artifact behind it (Journal
            ticket 18). -->
       <ul class="channels">
-        {#each m.channels as channel, index (channel.name)}
-          <li class={['wipe', !CHANNEL_URLS[channel.name] && 'soon']} style:--reveal-index={index}>
+        {#each m.channels as channel (channel.name)}
+          <li class:soon={!CHANNEL_URLS[channel.name]}>
             <div class="channel-head">
               <strong>
                 {#if CHANNEL_MARKS[channel.name]}
@@ -359,13 +349,24 @@
       <!-- How to tell this app from a copy. Two certificates because Play
            re-signs with its own key; content/en/landing.md says why the
            fingerprints are spelled out here rather than linked. -->
-      <div class="signature reveal">
+      <div class="signature">
         <dl>
           {#each m.signatures as signature (signature.sha256)}
             <dt>{signature.source}</dt>
             <dd><code>{signature.sha256}</code></dd>
           {/each}
         </dl>
+      </div>
+
+      <div class="route iphone" id="iphone">
+        <h3>{m.iphone.heading}</h3>
+        <p>{m.iphone.intro}</p>
+        <ol>
+          {#each m.iphone.steps as step (step)}
+            <li>{step}</li>
+          {/each}
+        </ol>
+        <p>{m.iphone.note}</p>
       </div>
     </div>
   </section>
@@ -374,13 +375,13 @@
        its first words, which is the sentence a search result or an assistant
        quotes. A heading per question so both can find it. -->
   <section class="questions-section">
-    <div class="section-head reveal">
+    <div class="section-head">
       <h2>{m.sectionQuestions}</h2>
       <StripeRule />
     </div>
     <div class="questions">
-      {#each m.questions as item, index (item.question)}
-        <div class="question reveal" style:--reveal-index={index}>
+      {#each m.questions as item (item.question)}
+        <div class="question">
           <h3>{item.question}</h3>
           <p>{item.answer}</p>
         </div>
@@ -390,13 +391,89 @@
 
 </PageShell>
 
+<!-- The splash's words. `real` is the one copy a reader, a screen reader and
+     a search engine meet; the other is the picture of it inside the opening
+     circle, so it carries no heading and does not make its entrance again. -->
+{#snippet entry(real: boolean)}
+  <div class="sheet">
+    {#if real}
+      <!-- The site's name is the h1 and it is not drawn: the headword below
+           says the word already, twice over would be a stutter, and Alicja
+           asked for the small one at the top to go. It stays in the document
+           because a landing page's h1 is its name, and the tests and the
+           metadata read it here. -->
+      <h1 class="vh">{m.pageTitle}</h1>
+    {/if}
+
+    <!-- The name, then its definition directly under it as one block: the
+         entry annotates the name rather than standing apart from it
+         (Alicja's note, 2026-08-27). The tests read the site name off this
+         element, so no text-transform: innerText reports the transformed
+         casing. -->
+    <div class="nameplate" class:enter={real} style:--enter={0}>
+      <!-- The app's mark in line with its name, as a lockup (Alicja,
+           2026-11-25). The same file the bar uses, so it cannot drift from
+           the app's generated mark. Decorative: the headword says the name,
+           and an image adds nothing to the innerText the tests read. The
+           word has a span of its own so the contrast pass measures the word
+           against the field, not against the mark's stripes. -->
+      <p class="headword"><img class="lockup-mark" src="/mark.svg" alt="" aria-hidden="true" width="64" height="64" /><span>{m.hero.definition.headword}</span></p>
+      <p class="grammar tnum">
+        <em>{m.hero.definition.grammar}</em>&nbsp;{m.hero.definition.phonetics}
+      </p>
+      <p class="sense">{m.hero.definition.sense}</p>
+    </div>
+
+    <!-- Flush with the nameplate above it, not indented. The indent read as
+         an accident rather than as a hierarchy (Alicja's note). -->
+    <div class="claim">
+      <p class="headline" class:enter={real} style:--enter={1}>{m.hero.headline}</p>
+      <p class="subheadline" class:enter={real} style:--enter={2}>{m.hero.subheadline}</p>
+      <p class="tagline" class:enter={real} style:--enter={3}>{m.hero.tagline}</p>
+    </div>
+
+    <!-- The app's real entry screen, mood and gender scales set, standing up
+         out of the field's bottom edge. The splash's clip cuts it there, so
+         it reads as a phone rising rather than a picture placed. Hidden from
+         assistive tech: it is an illustration of the words beside it, and its
+         own text is a screenshot's.
+
+         On a phone it is not drawn. It stood between the claim and the
+         buttons there, 440px of it, and the first feature right below shows
+         the same app at the same size. -->
+    <div class="screen" class:enter={real} style:--enter={2} aria-hidden="true">
+      {#if real}
+        <!-- Lazy so the theme that is not showing is never fetched until a
+             reader reaches for the theme control ($lib/theme). -->
+        <img class="light" data-themed src="/splash/{locale}-entry.webp" alt="" width="390" height="844" loading="lazy" />
+        <img class="dark" data-themed src="/splash/{locale}-entry-dark.webp" alt="" width="390" height="844" loading="lazy" />
+      {/if}
+    </div>
+  </div>
+{/snippet}
+
+{#snippet crop(cut: Cut, alt: string, index: number)}
+  {@const rows = cut.to[locale] - cut.from}
+  <div class="cell-shot wipe" style:--reveal-index={index} use:fadeInOnLoad>
+    <img
+      src="/screens/{locale}-{cut.shot}.webp"
+      {alt}
+      width="864"
+      height={cut.height}
+      loading="lazy"
+      style:aspect-ratio="864 / {rows}"
+      style:object-position="0 {(cut.from / (cut.height - rows)) * 100}%"
+    />
+  </div>
+{/snippet}
+
 {#snippet featureGroup(group: (typeof messages)['en']['features'][number])}
   <article
     class="group"
     class:careful={group.id === CAREFUL_GROUP}
     class:palettes={group.id === PALETTE_GROUP}
   >
-    <div class="group-head reveal">
+    <div class="group-head">
       <h3>{group.group}</h3>
       <StripeRule />
     </div>
@@ -436,9 +513,9 @@
            separator. -->
       {#each group.paragraphs as paragraph, entry (entry)}
         {#if typeof paragraph === 'string'}
-          <p class="plain reveal" style:--reveal-index={entry}>{paragraph}</p>
+          <p class="plain">{paragraph}</p>
         {:else}
-          <p class="reveal" style:--reveal-index={entry}>
+          <p>
             <strong>{paragraph.lead}</strong>{paragraph.rest}
           </p>
         {/if}
@@ -504,9 +581,8 @@
      was to treat the whole thing as a header (2026-09-22) rather than to put
      the headword alone on it the way a door does.
 
-     The colour is a registered property, so it travels with the flag over the
-     motif's own duration instead of switching: the header changes colour on
-     the same clock as the sun drawn on it.
+     The colour changes with the flag as a circle opening from behind the
+     sun: see .splash-next.
 
      One field per act is the site's rule, and this act's is this one. The
      action and the badges are underneath it on the page, which is where the
@@ -519,13 +595,39 @@
        the reader's text size. */
     --splash-sun: clamp(330px, 54vw, 660px);
     position: relative;
-    background: var(--field-flag);
-    color: var(--field-flag-ink);
+    background: var(--field);
+    color: var(--field-ink);
     /* Clips the corner motif and the swirl. Only here: a clip at the body
        would hide a layout broken by long Polish strings from the test that
        looks for exactly that. */
     overflow: clip;
-    padding-block: clamp(2.5rem, 8vh, 6rem) clamp(2.5rem, 6vh, 4.5rem);
+    /* The vertical room follows the window's height, steeply: at 720px tall
+       the four buttons under the field used to sit entirely behind the bar. */
+    --splash-foot: clamp(1.25rem, 14vh - 4.75rem, 4.5rem);
+    padding-block: clamp(1.75rem, 16vh - 5.5rem, 6rem) var(--splash-foot);
+  }
+
+  /* The next flag's field, over the settled one and under the phone. It opens
+     from behind the sun's rim and ends past the far corner: a percentage
+     radius is a share of the box's diagonal over root two, so 142% covers it
+     from any corner. */
+  .splash-next {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding-block: inherit;
+    background: var(--field);
+    color: var(--field-ink);
+    animation: open var(--dur-motif) var(--ease-out-soft) both;
+  }
+
+  @keyframes open {
+    from {
+      clip-path: circle(calc(var(--splash-sun) * 0.42) at 100% 0);
+    }
+    to {
+      clip-path: circle(142% at 100% 0);
+    }
   }
 
   /* Every line on the field is the full ink. The privacy field holds its
@@ -558,12 +660,13 @@
      one column, and stating it twice indented the action past the words it
      answers to. */
   .after-field {
-    padding-block: clamp(2rem, 6vh, 3.5rem) 0;
+    padding-block: clamp(1.25rem, 12vh - 4rem, 3.5rem) 0;
   }
 
   .sun-well {
     position: absolute;
     inset: 0;
+    z-index: 2;
     pointer-events: none;
   }
 
@@ -571,21 +674,22 @@
      band of its own put it in the middle of nowhere and it stopped reading as a
      corner at all (Alicja's note, 2026-08-28).
 
-     What keeps text off it is not arithmetic about how wide a line might get:
-     the sheet simply starts below the motif's reach. The motif is a circle
-     centred on the corner, so its reach down the page is half its diameter, and
-     --sun-size is in px and vw so that half is a fixed number whatever the
-     reader's text size. */
-  @media (max-width: 60rem) {
+     The headword sits beside it: its size is capped in vw, so with the
+     motif in vw too the two cannot meet at any width or text size. Every line
+     under the headword starts below the motif's reach. At 200% text, where
+     the lines grow and that no longer holds, the whole sheet starts below it
+     instead. */
+  @media (max-width: 47.99rem) {
     .splash {
-      --splash-sun: min(54vw, 270px);
-    }
-
-    .sheet {
-      padding-top: calc(var(--splash-sun) / 2);
+      --splash-sun: min(50vw, 250px);
     }
   }
 
+  @media (max-width: 19.99rem) {
+    .splash .sheet {
+      padding-top: calc(var(--splash-sun) / 2);
+    }
+  }
 
   /* One column on a phone, two once there is room. The second column holds no
      content: it is the space the motif is allowed to occupy, and capping the
@@ -600,7 +704,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  @media (min-width: 60rem) {
+  @media (min-width: 48rem) {
     .sheet {
       grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
     }
@@ -612,7 +716,7 @@
   }
 
   .nameplate {
-    margin-bottom: clamp(2.5rem, 8vh, 5rem);
+    margin-bottom: clamp(1.5rem, 16vh - 5.5rem, 5rem);
   }
 
 
@@ -631,6 +735,9 @@
      2026-08-28). */
   .nameplate {
     display: grid;
+    /* minmax(0, ...) so a long word at large text wraps instead of widening
+       the whole page: at 200% on a phone the document was 442px wide. */
+    grid-template-columns: minmax(0, 1fr);
     justify-items: start;
     max-width: 40ch;
   }
@@ -648,7 +755,7 @@
     /* The largest type on the page, and the reason the splash reads as a
        definition before it reads as a pitch. Under the craft floor's 6rem
        display ceiling. */
-    font-size: clamp(2.75rem, 7.5vw, 5rem);
+    font-size: min(clamp(2.75rem, 7.5vw, 5rem), 11vw);
     font-weight: var(--weight-display);
     line-height: 1;
     /* One step tighter than --display-track, which is what the app does to a
@@ -727,7 +834,7 @@
      with the link's first letter rather than with the eye. */
   .demo {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     column-gap: 0.6rem;
     margin: 0.25rem 0 0 0.35rem;
@@ -750,6 +857,8 @@
   /* The words carry the line and the arrow does not, so the line never
      breaks at the gap between them. */
   .demo-link .label {
+    min-width: 0;
+    overflow-wrap: anywhere;
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.3em;
@@ -783,7 +892,14 @@
     padding: 0;
   }
 
+  .ways li {
+    max-width: 100%;
+  }
+
   .way {
+    /* Long words break rather than widen a phone at 200% text. */
+    max-width: 100%;
+    overflow-wrap: anywhere;
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
@@ -804,6 +920,11 @@
     transition:
       border-color var(--dur-fast),
       background-color var(--dur-fast);
+  }
+
+  /* On every name, linked or not, so the four sit on one line. */
+  .channels strong {
+    min-height: var(--target);
   }
 
   .channels strong a {
@@ -844,6 +965,13 @@
 
     .way:active {
       transform: scale(0.97);
+    }
+
+    /* The flag's colour travels on the motif's clock, not on the hover's. */
+    .way.primary {
+      transition:
+        background-color var(--dur-motif) linear,
+        transform var(--dur-fast) var(--ease-out);
     }
   }
 
@@ -981,7 +1109,7 @@
     gap: clamp(1.25rem, 3vh, 2rem) clamp(2rem, 5vw, 4rem);
   }
 
-  .entries p {
+  .entries :global(p) {
     margin: 0;
     font-size: 1.0625rem;
     line-height: 1.6;
@@ -992,7 +1120,7 @@
   /* The lead stays inline: `rest` opens with its own separator, sometimes a
      comma, and a block lead would put a line break where the sentence needs
      none. With no boxes, weight and ink are the whole of the emphasis. */
-  .entries p strong {
+  .entries :global(p strong) {
     color: var(--text);
     font-weight: var(--weight-bold);
   }
@@ -1008,20 +1136,63 @@
     margin-bottom: 0.5rem;
   }
 
-  /* ---- Cells: what it holds ------------------------------------------ */
+  /* ---- What it holds -------------------------------------------------- */
 
-  /* Cells held by one hairline each, not cards. The app's rule 4 has three
-     treatments and a box of surface colour is none of them: a thing is flush
-     on the page, a block of the flag's colour with a value on it, or ink. A
-     cell is a sentence with a name in front of it, so it is flush, and what
-     says where one ends and the next begins is the line above it. */
-  .cells {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(1.75rem, 4vh, 2.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  .holds {
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  .holds p {
+    margin: 0;
+    color: var(--text-2);
+  }
+
+  /* The two leads: a name at a group's size, one sentence of prose, and a
+     crop wide enough that the app's own labels are read rather than guessed
+     at. The words sit on alternate sides so the pair is two different rows
+     and not the start of a list. */
+  .leads li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 6vw, 5rem);
+    padding-block: clamp(2rem, 6vh, 3.5rem);
+    border-top: 1px solid var(--hairline);
+  }
+
+  .leads li:nth-child(even) .lead-words {
+    order: 1;
+  }
+
+  .leads h3 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  }
+
+  .leads p {
+    max-width: 40ch;
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  }
+
+  .leads .cell-shot {
+    width: min(100%, 30rem);
+    justify-self: end;
+  }
+
+  .leads li:nth-child(even) .cell-shot {
+    justify-self: start;
+  }
+
+  /* Cells held by one hairline each, not cards. The app's rule 4 has three
+     treatments and a box of surface colour is none of them: a thing is flush
+     on the page, a block of the flag's colour with a value on it, or ink. */
+  .cells {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 5vh, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+    margin-bottom: clamp(2.5rem, 7vh, 4rem);
   }
 
   .cells li {
@@ -1030,57 +1201,37 @@
   }
 
   .cells p {
-    margin: 0;
     font-size: 1.0625rem;
     line-height: 1.55;
-    color: var(--text-2);
   }
 
-  .cell-title {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 0.875rem;
-  }
-
-  /* The app's .kit-row-ico at its 36px and 6px, without the block of colour:
-     the glyph in the text's ink inside a hairline edge (Alicja, 2026-11-30). */
-  .cell-icon {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    box-sizing: border-box;
-    border-radius: var(--r-block);
-    border: 1px solid var(--outline);
-    color: var(--text);
-  }
-
-  .cell-icon svg {
-    display: block;
-  }
-
-  /* Every crop sits in a panel of the same shape, the tallest crop's, filled
-     with the app's own light paper so a shorter crop reads as the same screen
-     with room around it rather than as a smaller picture. The crops are of the
-     light app in either theme, so this is the app's colour, not a token of
-     this site's. */
+  /* The crops are of the light app in either theme, so the paper behind them
+     is the app's colour, not a token of this site's. A shorter crop sits in
+     the middle of its panel and reads as the same screen with room around
+     it. */
   .cell-shot {
-    aspect-ratio: var(--shot-panel);
-    margin-bottom: 1rem;
+    display: grid;
+    align-content: center;
     border-radius: var(--r-block);
     border: 1px solid var(--outline);
     background: #f4f8fb;
     overflow: clip;
   }
 
+  .cells .cell-shot {
+    aspect-ratio: var(--panel);
+    margin-bottom: 1rem;
+  }
+
   .cell-shot img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transition: opacity var(--dur-motif) var(--ease-out);
+    height: auto;
+    object-fit: cover;
+    /* The second is the uncovering in base.css, which this rule outranks. */
+    transition:
+      opacity var(--dur-motif) var(--ease-out),
+      clip-path var(--dur-slow) var(--ease-out) calc(var(--reveal-index, 0) * var(--stagger-step));
   }
 
   /* Hidden at once, faded only on the way in: the transition belongs to the
@@ -1093,7 +1244,7 @@
   /* A content title, so the body face at its bold weight, the same treatment
      a frame's caption title and a channel's name get. */
   .cells .cell-head {
-    margin: 0;
+    margin: 0 0 0.35rem;
     font-family: var(--font-body);
     font-size: 1.125rem;
     font-weight: var(--weight-bold);
@@ -1102,16 +1253,14 @@
     color: var(--text);
   }
 
-  .holds {
-    margin-bottom: clamp(3.5rem, 10vh, 6rem);
+  .also {
+    margin-bottom: clamp(3.5rem, 10vh, 7rem);
+    padding-top: clamp(1.5rem, 3vh, 2.25rem);
+    border-top: 1px solid var(--hairline);
   }
 
-  /* Full width, level with the row of cells above it. */
-  .also {
-    margin: 0 0 clamp(3.5rem, 10vh, 7rem);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    color: var(--text-2);
+  .also.entries {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   }
 
   /* ---- The careful notice --------------------------------------------- */
@@ -1212,17 +1361,16 @@
     margin: 0;
   }
 
-  .iphone,
-  .android,
+  .route,
   .channels,
   .signature {
     grid-column: 1 / -1;
   }
 
-  /* The steps sit on the page like the Android paragraph below them, with a
-     heading the hero's iPhone button lands on. scroll-margin keeps that
-     heading clear of the viewport's top edge after the jump. */
-  .iphone {
+  /* One way of getting the app each, with a heading a splash button lands on.
+     scroll-margin keeps that heading clear of the viewport's top edge after
+     the jump. */
+  .route {
     margin-top: clamp(2rem, 6vh, 3.5rem);
     max-width: 60ch;
     scroll-margin-top: 2rem;
@@ -1230,7 +1378,7 @@
     color: var(--text-2);
   }
 
-  .iphone h3 {
+  .route h3 {
     margin: 0 0 0.5rem;
     font-family: var(--font-body);
     font-size: clamp(1.125rem, 1.8vw, 1.375rem);
@@ -1239,7 +1387,7 @@
     color: var(--text);
   }
 
-  .iphone p {
+  .route p {
     margin: 0;
   }
 
@@ -1257,13 +1405,6 @@
     font-weight: var(--weight-bold);
   }
 
-  .android {
-    margin-top: clamp(2rem, 6vh, 3.5rem);
-    font-size: 1.0625rem;
-    color: var(--text-2);
-    max-width: 60ch;
-  }
-
   /* A channel is a discrete thing a person picks between, so unlike a feature
      it does get a container - but the container is a rule, not a box. */
   .channels {
@@ -1271,7 +1412,7 @@
     grid-template-columns: repeat(2, minmax(min(19rem, 100%), 1fr));
     gap: 0;
     list-style: none;
-    margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;
+    margin: 0;
     padding: 0;
     /* A list between two hairlines with a hairline between its rows, which is
        the app's own flush list. */
@@ -1373,12 +1514,14 @@
 
 
   /* The heading stays on one line: the column grows to fit it. */
-  .support-section {
-    grid-template-columns: minmax(max-content, 0.6fr) minmax(0, 1.4fr);
-  }
+  @media (min-width: 60.01rem) {
+    .support-section {
+      grid-template-columns: minmax(max-content, 0.6fr) minmax(0, 1.4fr);
+    }
 
-  .support-section h2 {
-    white-space: nowrap;
+    .support-section h2 {
+      white-space: nowrap;
+    }
   }
 
   .question p,
@@ -1422,12 +1565,20 @@
 
     /* One cell to a row has no row to line up with, so a crop takes its own
        height instead of padding out to the tallest one's. */
-    .cell-shot {
+    .cells .cell-shot {
       aspect-ratio: auto;
     }
 
-    .cell-shot img {
-      height: auto;
+    .leads li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .leads li:nth-child(even) .lead-words {
+      order: 0;
+    }
+
+    .leads .cell-shot {
+      width: 100%;
     }
 
     .acquisition {
@@ -1439,6 +1590,7 @@
     }
 
     .channels {
+      margin-top: 1.5rem;
       grid-template-columns: minmax(0, 1fr);
     }
 
@@ -1465,11 +1617,7 @@
      have the corners outside it cut to transparent and the scrollbar gutter
      closed, so nothing is drawn around it here. */
   .screen {
-    --phone: min(62vw, 240px);
-    margin-top: 2.5rem;
-    margin-bottom: calc(-1 * clamp(2.5rem, 6vh, 4.5rem) - var(--phone) * 129 / 390);
-    justify-self: center;
-    width: var(--phone);
+    display: none;
   }
 
   .screen img {
@@ -1502,19 +1650,26 @@
     display: block;
   }
 
-  /* On a wide window it takes the second column, over the motif - it is a
-     picture, so the rule that keeps text off the stripes does not bind it -
-     and sits toward the column's far edge rather than its middle. */
-  @media (min-width: 60rem) {
+  /* It takes the second column, over the motif - it is a picture, so the rule
+     that keeps text off the stripes does not bind it - and sits toward the
+     column's far edge rather than its middle. */
+  @media (min-width: 48rem) {
     .screen {
+      --phone: clamp(200px, 22vw, 300px);
+      display: block;
       grid-column: 2;
       grid-row: 1 / span 2;
       align-self: end;
       justify-self: end;
-      --phone: clamp(240px, 22vw, 300px);
-      margin-top: 0;
+      width: var(--phone);
+      margin-bottom: calc(-1 * var(--splash-foot) - var(--phone) * 129 / 390);
       position: relative;
-      z-index: 1;
+      z-index: 3;
+    }
+
+    /* The picture's copy of the column: no phone in it, the same room. */
+    .splash-next .screen {
+      aspect-ratio: 390 / 844;
     }
   }
 </style>

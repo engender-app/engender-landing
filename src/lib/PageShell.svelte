@@ -4,7 +4,7 @@
   import FlagRail from '$lib/FlagRail.svelte';
   import Mark from '$lib/Mark.svelte';
 
-  import { flagCycle } from '$lib/flagCycle.svelte';
+  import { flagCycle, toggleCycle } from '$lib/flagCycle.svelte';
   import { startReveals } from '$lib/reveal';
   import {
     LANGUAGE_KEY,
@@ -64,14 +64,9 @@
      everywhere. */
   $effect(() => {
     const { light, dark } = flagCycle.flag.accent;
-    const { fill, ink } = flagCycle.flag.field;
     const root = document.documentElement;
     root.style.setProperty('--flag-accent-light', light);
     root.style.setProperty('--flag-accent-dark', dark);
-    /* The splash's field takes one value for both themes, so unlike the
-       accent there is nothing here for the cascade to pick between. */
-    root.style.setProperty('--field-flag', fill);
-    root.style.setProperty('--field-flag-ink', ink);
   });
 
   /* Only a person choosing a language is remembered, which is why this is on
@@ -85,7 +80,28 @@
       /* storage unavailable, this choice simply is not remembered */
     }
   }
+
+  /* A link into this same page scrolls there smoothly, and nothing else
+     does: see `data-scroll` in base.css. Caught on the way down, before the
+     router or the browser acts on the click. `scrollend` never fires when the
+     target is already where it should be, hence the timer. */
+  function smoothInPageLink(event: MouseEvent) {
+    const link = (event.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href*="#"]');
+    if (!link || link.pathname !== location.pathname || link.origin !== location.origin) return;
+    const root = document.documentElement;
+    root.dataset.scroll = 'smooth';
+    let timer: ReturnType<typeof setTimeout>;
+    const done = () => {
+      clearTimeout(timer);
+      document.removeEventListener('scrollend', done);
+      delete root.dataset.scroll;
+    };
+    timer = setTimeout(done, 1500);
+    document.addEventListener('scrollend', done);
+  }
 </script>
+
+<svelte:document onclickcapture={smoothInPageLink} />
 
 <svelte:head>
   <!-- The title is the page's name, followed on every page but the landing
@@ -189,13 +205,13 @@
     href={page === 'landing' ? undefined : pathFor(locale)}
   >
     <img class="brand-mark" src="/mark.svg" alt="" aria-hidden="true" width="28" height="28" />
-    {m.pageTitle}
+    <span class="brand-name">{m.pageTitle}</span>
   </svelte:element>
 
   <a class="bar-link" href={pathFor(locale, 'guide-getting-started')}>{m.footer.guide}</a>
-  <a class="bar-link" href={SOURCE_URL} rel="noopener">
+  <a class="bar-link source-link" href={SOURCE_URL} rel="noopener">
     <Mark name="github" size="1.05em" />
-    github
+    <span class="source-word">github</span>
   </a>
 
   <span class="bar-rights">{m.footer.rights}</span>
@@ -204,7 +220,6 @@
 
   {#if translated}
     <nav class="control language-control" aria-label={m.languageLabel} data-locale={locale}>
-      <span class="control-label">{m.languageLabel}</span>
       <div class="switch" role="group" aria-label={m.languageLabel}>
         {#each LOCALES as option (option)}
           <!-- The other language of this page, not of the site: somebody halfway
@@ -224,7 +239,8 @@
             aria-current={option === locale ? 'page' : undefined}
             onclick={() => remember(option)}
           >
-            {messages[option].languageName}
+            <span class="option-word">{messages[option].languageName}</span>
+            <span class="option-code" data-code={option.toUpperCase()} aria-hidden="true"></span>
           </a>
         {/each}
         <span class="switch-thumb" aria-hidden="true"></span>
@@ -233,4 +249,20 @@
   {/if}
 
   <ThemeControl {locale} />
+
+  <!-- The flags change every five seconds for as long as the page is open, so
+       a reader has to be able to stop them (WCAG 2.2.2). Here rather than on
+       the splash, because the section rules change with them all the way
+       down. -->
+  <div class="control">
+    <button type="button" class="cycle-button" aria-label={flagCycle.paused ? m.flagsPlay : m.flagsPause} onclick={toggleCycle}>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+        {#if flagCycle.paused}
+          <path d="M8 5v14l11-7z" />
+        {:else}
+          <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+        {/if}
+      </svg>
+    </button>
+  </div>
 </footer>

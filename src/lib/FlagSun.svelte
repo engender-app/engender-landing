@@ -117,6 +117,7 @@
   class:corner={placement === 'corner'}
   class:inline={placement === 'inline'}
   class:moving
+  class:paused={flagCycle.paused}
   style:--sun-size={size}
   aria-hidden="true"
 >
@@ -248,6 +249,11 @@
     .moving {
       animation: breathe var(--dur-breathe) ease-in-out infinite;
     }
+  }
+
+  /* Holds the breath where it is, so pausing moves nothing. */
+  .paused {
+    animation-play-state: paused;
   }
 
   @keyframes breathe {

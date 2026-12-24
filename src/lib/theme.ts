@@ -22,3 +22,60 @@ export function applyThemeChoice(choice: ThemeChoice): void {
     document.documentElement.dataset.theme = choice;
   }
 }
+
+export type Theme = 'light' | 'dark';
+
+/** The theme the page is painted in right now, chosen or the system's. */
+export function currentTheme(): Theme {
+  const chosen = document.documentElement.dataset.theme;
+  if (chosen === 'light' || chosen === 'dark') return chosen;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+/** Fetches and decodes the pictures only the other theme shows. They are lazy
+    and not displayed, so without this the swap paints a hole where the
+    splash's phone was until the file arrives. Called when a pointer or the
+    focus reaches the control, so the click itself rarely waits. */
+export function prepareTheme(): Promise<unknown> {
+  const pictures = [...document.querySelectorAll<HTMLImageElement>('img[data-themed]')];
+  return Promise.all(
+    pictures.map((picture) => {
+      picture.loading = 'eager';
+      return picture.decode().catch(() => {});
+    }),
+  );
+}
+
+/** How long a click waits for those pictures before the page swaps anyway. */
+const PICTURE_WAIT_MS = 400;
+
+/** Changes the theme as one crossfade of the whole page.
+ *
+ * Every element's own transition is off while the new page is captured
+ * (`data-theme-swap` in base.css), except the control's thumb and labels.
+ * Without that the page's colours changed in one frame while the buttons
+ * eased over 150ms, so for a few frames a label sat on the other theme's
+ * fill. */
+export async function switchTheme(next: Theme): Promise<void> {
+  if (next === currentTheme()) {
+    applyThemeChoice(next);
+    return;
+  }
+  await Promise.race([
+    prepareTheme(),
+    new Promise((resolve) => setTimeout(resolve, PICTURE_WAIT_MS)),
+  ]);
+  const root = document.documentElement;
+  root.dataset.themeSwap = '';
+  try {
+    if (document.startViewTransition) {
+      await document.startViewTransition(() => applyThemeChoice(next)).finished;
+    } else {
+      applyThemeChoice(next);
+      /* Read once, so the new colours are settled before transitions return. */
+      void root.offsetHeight;
+    }
+  } finally {
+    delete root.dataset.themeSwap;
+  }
+}

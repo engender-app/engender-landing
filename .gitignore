@@ -7,7 +7,6 @@ build/
 static/screens/
 static/guide/
 static/splash/
-src/lib/cellShots.json
 vite.config.ts.timestamp-*
 
 # What scripts/lhpl-setup.sh remembers between runs: the hosting account's

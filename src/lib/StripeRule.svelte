@@ -81,23 +81,26 @@
 </script>
 
 <div class="rule" aria-hidden="true">
-  <span class="layer">
-    {#each pinned ?? beneath as stripe, index (index)}
-      <i style:background={stripe}></i>
-    {/each}
-  </span>
-  {#if incoming}
-    <span
-      class="layer sweep"
-      class:sweeping
-      style:--sweep-delay="{ordinal * 110}ms"
-      onanimationend={landed}
-    >
-      {#each incoming as stripe, index (index)}
+  <!-- What the rule's arrival draws from the left (base.css). -->
+  <div class="ink">
+    <span class="layer">
+      {#each pinned ?? beneath as stripe, index (index)}
         <i style:background={stripe}></i>
       {/each}
     </span>
-  {/if}
+    {#if incoming}
+      <span
+        class="layer sweep"
+        class:sweeping
+        style:--sweep-delay="{ordinal * 110}ms"
+        onanimationend={landed}
+      >
+        {#each incoming as stripe, index (index)}
+          <i style:background={stripe}></i>
+        {/each}
+      </span>
+    {/if}
+  </div>
 </div>
 
 <style>
@@ -110,6 +113,10 @@
     position: relative;
     height: 3px;
     overflow: clip;
+  }
+
+  .ink {
+    height: 100%;
   }
 
   .layer {

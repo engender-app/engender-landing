@@ -20,8 +20,9 @@
      step number crossfades, and switching country fades the whole pack out
      and the next one in. Under reduced motion each of these is a short
      crossfade and nothing travels. */
-  import { onMount, tick } from 'svelte';
+  import { tick } from 'svelte';
   import { quintOut } from 'svelte/easing';
+  import { guardUnsent } from '$lib/unsent';
   import PageShell from '$lib/PageShell.svelte';
   import FlagSun from '$lib/FlagSun.svelte';
   import StripeRule from '$lib/StripeRule.svelte';
@@ -440,17 +441,12 @@
     sendHeading?.focus({ preventScroll: true });
   }
 
-  onMount(() => {
-    const guard = (event: BeforeUnloadEvent) => {
-      const unsent = Object.entries(drafts).some(([cc, d]) => {
-        const now = submissionText(submissionFrom(d, packFor(cc)));
-        return now !== opened[cc] && now !== sentText[cc];
-      });
-      if (unsent) event.preventDefault();
-    };
-    addEventListener('beforeunload', guard);
-    return () => removeEventListener('beforeunload', guard);
-  });
+  guardUnsent(() =>
+    Object.entries(drafts).some(([cc, d]) => {
+      const now = submissionText(submissionFrom(d, packFor(cc)));
+      return now !== opened[cc] && now !== sentText[cc];
+    }),
+  );
 </script>
 
 <PageShell {locale} page="packs" title={p.title}>

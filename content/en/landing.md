@@ -168,9 +168,9 @@ the Features heading.
 
 *Gate: shipped. The full page is `privacy.md` and this is only the handoff to it.*
 
-> Your journal stays on your device. There is no engender account, no server, and no
-> copy of your entries anywhere but where you put them. I cannot read your journal, but
-> I also cannot recover it.
+> Your journal stays on your device. There is no account, and no copy of your entries
+> anywhere but where you put them. I cannot read your journal, but I also cannot recover
+> it.
 >
 > On your device it is encrypted, and you choose what opens it: a passphrase, a PIN,
 > your fingerprint or face, or the device's own lock. On Android the app does not even
@@ -248,7 +248,8 @@ The sentence the old "What this is" section had that nothing else says.
 > earlier takes. Pitch, resonance and speaking rate describe the recording without
 > grading your voice.
 
-> **Clinician summary** Never forget a thing at your endo appointment again. Show your doses, labs, side effects and noticed changes on one printout, over a range you choose, with only the sections you choose.
+> **Clinician summary** Your doses, labs, side effects and noticed changes on one
+> printout for your endo appointment, with the dates and sections you choose.
 
 Checked against the Journal spec on 2026-09-29. There is a month heat map and no
 year one. On this day brings back only good days, from a month, six months and a
@@ -261,14 +262,19 @@ pitch figure may not be presented as a target.
 
 *Gate: shipped.*
 
-> Also in there: search across your notes and tags, milestones with countdowns ahead and
-> anniversaries behind, letters that open on a date you choose, a roadmap of the legal
-> steps in Poland with room for your own, the offices to update after a name change,
-> binder and tucking wear time, hair removal sessions, waiting lists, notes on the
-> people you see, what each visit or prescription cost, appointment prep, Safe space
-> with your good days and your own comfort list, a directory of trans organisations and
-> helplines you can read offline, one photo library across all of it, and a place for
-> referrals and court orders. If you already have a diary in Daylio, it imports.
+> **Letters** that open on a date you choose.
+>
+> **Transition steps.** The legal steps in Poland with room for your own, and the
+> offices to update after a name change.
+>
+> **Safe space.** Your good days, your own comfort list, and a directory of trans
+> organisations and helplines you can read offline.
+>
+> **Appointments.** Prep, waiting lists, referrals and what each visit cost.
+>
+> **Wear time** for binders and tucking, and hair removal sessions.
+>
+> **Daylio.** If you already have a diary there, it imports.
 
 ### If you need privacy
 
@@ -279,21 +285,20 @@ pitch figure may not be presented as a target.
 > use Disguise, which changes your lock screen, the app icon and its name in
 > the app drawer to neutral ones.
 >
-> **Access.** Use a passphrase, a PIN, your fingerprint or face, or your device's lock.
->
-> **Disguise.** The browser tab says Notes instead of engender. On Android, the app takes a
-> neutral name and icon. Once the journal is unlocked, nothing inside changes.
+> **Disguise.** The browser tab says Notes instead of engender. Once the journal is
+> unlocked, nothing inside changes.
 >
 > **Locking again.** The journal can lock as soon as you switch away, after one or five
 > minutes away, or only when the app restarts.
 >
-> **Photo metadata.** When you add a photo to the journal, engender saves a copy
-> without embedded location or device details.
+> **Photo metadata.** When you add a photo to the journal, engender saves a copy without
+> embedded location or device details.
 >
-> **Screen capture.** On Android, turn on Block screenshots to stop screenshots and
-> screen recording and hide the journal preview in Recents.
+> **Screen capture.** On Android, Block screenshots also stops screen recording and
+> hides the journal preview in Recents.
 >
-> **Encryption.** The whole journal, photos and recordings included, is encrypted. On Android, the phone's own key store protects the key.
+> **Encryption.** Photos and recordings are encrypted with the journal. On Android, the
+> phone's key store protects the key.
 
 ### How it looks
 
@@ -325,7 +330,7 @@ the two choices this origin remembers. It is the only action on the page, and a 
 counts the links in `main` rather than trusting anyone to keep it that way.
 
 **The order is an opinion, and the page owns it.** Google Play goes last, and the copy
-says it is last for a reason instead of leaving the position to hint. The other three
+says why on the Play entry itself, right where the position raises the question. The other three
 are alphabetical among themselves, because nothing separates them: the opinion held here
 is that all three beat Play, not that any one of them beats the other two.
 
@@ -372,7 +377,8 @@ here for the reason above.*
 
 Added on 2026-12-06 at Alicja's request. iPhone has no store build, so the
 hero's fourth button, Get it on iPhone, jumps to three steps for putting the web
-app on the Home Screen, placed before the Android paragraph. The steps use the
+app on the Home Screen, placed after the Android stores since 2026-12-24, in the order of the hero's
+own buttons. The steps use the
 Journal's install sheet wording (`install_ios_share`, `install_ios_add`), and
 the closing line is its Safari storage notice (`storage_notice_safari_ios_body`),
 which is the reason an iPhone reader has to do it at all. Step one names the
@@ -387,7 +393,8 @@ placement on 2026-12-04): a link to `https://demo.engender.app/`, the app opened
 a sample journal. It is a link and never a button, so Start today keeps the only
 filled shape on the page. On 2026-12-05 Alicja picked its present shape from three
 rendered options: an eye, the link in bold with an arrow, and a note under it,
-"a sample journal with 270 entries". She asked for "sample" over "made-up", in
+a sample journal with its number of entries. The number went on 2026-12-24: the
+sample is built around today's date, so it changes with the year. She asked for "sample" over "made-up", in
 Polish "przykładowy" or "testowy" over "zmyślony". The host serves its first build at
 the v1.3.0 release; `scripts/check-links.mjs` lists it as pending until then.
 
@@ -421,7 +428,7 @@ already says them.*
 > On your device, encrypted. engender has no account and no server that holds your entries, so I cannot read them.
 
 > **Does engender work on iPhone?**
-> Yes, in the browser. There is no iPhone app and none is planned, but the web version is essentially the same app, with almost the same features. Apple users can open it in Safari or put it on the Home Screen: tap Share, then Add to Home Screen.
+> Yes, in the browser. There is no iPhone app and none is planned, but the web app has almost all the same features. Open it in Safari, or add it to your Home Screen: tap Share, then Add to Home Screen.
 
 > **What happens if I lose my phone or forget my PIN?**
 > I cannot recover either. A journal on a lost phone is gone unless you exported a backup, an encrypted file you keep somewhere else. A forgotten PIN needs the recovery key, if you made one beforehand.
@@ -441,7 +448,7 @@ already says them.*
 *Gate: shipped. Ticket 10 retitled the section and put the person first.*
 
 > I'm Alicja Barankiewicz, a trans data engineer in Warsaw, and I make engender on my
-> own. There is no company behind it. It costs nothing, with no plan and no ads.
+> own. There is no company behind it.
 >
 > I also run nazwozbior.pl, which searches every name in the Polish PESEL registry for
 > anyone looking for the one that fits.
@@ -456,7 +463,11 @@ on it.
 *Gate: shipped. The Journal repository is public, so "go and look" is checkable in
 the most literal way this page has.*
 
-> Even if I drop the project, your data stays within reach. It lives on your device, and the Android app needs no server, so it keeps working. At any time you can export your journal to CSV, which any spreadsheet opens, or to JSON; an encrypted backup also carries your photos and recordings. The code and the backup format are public, so anyone can keep the app going or read your backup with their own tool. The licence cannot be taken back.
+> Even if I drop the project, your data stays within reach. The Android app needs no
+> server, so it keeps working. You can export your journal to CSV, which any spreadsheet
+> opens, or to JSON; an encrypted backup also carries your photos and recordings. The
+> code and the backup format are public, so anyone can keep the app going or read your
+> backup with their own tool. The GPLv3 licence cannot be taken back.
 
 No Ko-fi line. Settings has a Ko-fi row, but its link is not live yet, so a
 sentence pointing at it would be false. It can come back once the link works.
